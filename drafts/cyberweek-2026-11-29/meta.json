@@ -1,0 +1,37 @@
+{
+ "frueh": {
+  "subject": "Du bist früher dran: 2+1 auf alles ⚡",
+  "preheader": "Für dich ab jetzt – für alle anderen erst ab Mittwoch.",
+  "at": "2026-12-01T17:00:00Z",
+  "aud": "all",
+  "name": "Cyber Week 1 – Früher Zugang (Di 1.12. 18 Uhr)"
+ },
+ "live": {
+  "subject": "Jetzt live: 2+1 auf alles ⚡",
+  "preheader": "Jede 3. gratis – Peptide, Pens und Zubehör. Bis Nikolaus.",
+  "at": "2026-12-02T07:00:00Z",
+  "aud": "all",
+  "name": "Cyber Week 2 – Start (Mi 2.12. 8 Uhr)"
+ },
+ "nachkauf": {
+  "subject": "Leg nach – der 3. geht aufs Haus",
+  "preheader": "Danke für deine Black-Week-Bestellung. Jetzt Vorrat auffüllen mit 2+1.",
+  "at": "2026-12-03T17:00:00Z",
+  "aud": "bw",
+  "name": "Cyber Week 3 – Nachkauf Black-Week-Käufer (Do 3.12. 18 Uhr)"
+ },
+ "erinnerung": {
+  "subject": "Noch bis morgen: 2+1 auf alles",
+  "preheader": "Danach gelten wieder die normalen Preise.",
+  "at": "2026-12-05T10:00:00Z",
+  "aud": "nb",
+  "name": "Cyber Week 4 – Erinnerung (Sa 5.12. 11 Uhr)"
+ },
+ "nikolaus": {
+  "subject": "Nikolaus: heute letzter Tag 2+1 🎅",
+  "preheader": "Um 23:59 ist Schluss – jede 3. gratis.",
+  "at": "2026-12-06T09:00:00Z",
+  "aud": "all",
+  "name": "Cyber Week 5 – Nikolaus (So 6.12. 10 Uhr)"
+ }
+}
