@@ -27,6 +27,13 @@
   "aud": "nb",
   "name": "Cyber Week 4 – Erinnerung (Sa 5.12. 11 Uhr)"
  },
+ "letzte": {
+  "subject": "Noch 4 Stunden: 2+1 auf alles ⏳",
+  "preheader": "Um 23:59 ist Schluss – jetzt noch zugreifen.",
+  "at": "2026-12-06T19:00:00Z",
+  "aud": "all",
+  "name": "Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)"
+ },
  "nikolaus": {
   "subject": "Nikolaus: heute letzter Tag 2+1 🎅",
   "preheader": "Um 23:59 ist Schluss – jede 3. gratis.",

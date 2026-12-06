@@ -149,12 +149,25 @@ def m_nikolaus(local=False):
         + R(P('Es zählt deine Bestellung, nicht der Zahlungseingang.', th, 12.5, c=th['mu']), '8px 24px 26px', th))
 
 
+def m_letzte(local=False):
+    th = TH['dark']; L = utm('/alle-produkte/', 'cyberweek-letzte')
+    return th, L, (
+        R(H('Der Countdown läuft.', th, 24, 'center') + P('Nur noch heute bis <b style="color:#fff">23:59</b> gilt <b style="color:#fff">2+1 auf alles</b>: Leg 3 Artikel in den Warenkorb – '
+            'der günstigste geht aufs Haus. Danach gelten wieder die normalen Preise.', th), '26px 24px 6px', th)
+        + R(btn('Jetzt noch zugreifen', L, th), '18px 22px 6px', th)
+        + R(examples(EX_ALL, th, 'Deine Preise – nur heute'), '18px 22px 6px', th)
+        + R(bonus(th), '18px 20px 6px', th)
+        + R(btn('Rabatt jetzt sichern', L, th), '20px 22px 8px', th)
+        + R(P('Bei Vorkasse zählt deine Bestellung bis 23:59 – überweisen kannst du danach.', th, 12.5, c=th['mu']), '8px 24px 26px', th))
+
+
 MAILS = {
     #  key: (fn, Betreff, Preheader, Versand UTC, Zielgruppe, Name)
     'frueh': (m_frueh, 'Du bist früher dran: 2+1 auf alles ⚡', 'Für dich ab jetzt – für alle anderen erst ab Mittwoch.', '2026-12-01T17:00:00Z', 'all', 'Cyber Week 1 – Früher Zugang (Di 1.12. 18 Uhr)'),
     'live': (m_live, 'Jetzt live: 2+1 auf alles ⚡', 'Jede 3. gratis – Peptide, Pens und Zubehör. Bis Nikolaus.', '2026-12-02T07:00:00Z', 'all', 'Cyber Week 2 – Start (Mi 2.12. 8 Uhr)'),
     'nachkauf': (m_nachkauf, 'Leg nach – der 3. geht aufs Haus', 'Danke für deine Black-Week-Bestellung. Jetzt Vorrat auffüllen mit 2+1.', '2026-12-03T17:00:00Z', 'bw', 'Cyber Week 3 – Nachkauf Black-Week-Käufer (Do 3.12. 18 Uhr)'),
     'erinnerung': (m_erinnerung, 'Noch bis morgen: 2+1 auf alles', 'Danach gelten wieder die normalen Preise.', '2026-12-05T10:00:00Z', 'nb', 'Cyber Week 4 – Erinnerung (Sa 5.12. 11 Uhr)'),
+    'letzte': (m_letzte, 'Noch 4 Stunden: 2+1 auf alles ⏳', 'Um 23:59 ist Schluss – jetzt noch zugreifen.', '2026-12-06T19:00:00Z', 'all', 'Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)'),
     'nikolaus': (m_nikolaus, 'Nikolaus: heute letzter Tag 2+1 🎅', 'Um 23:59 ist Schluss – jede 3. gratis.', '2026-12-06T09:00:00Z', 'all', 'Cyber Week 5 – Nikolaus (So 6.12. 10 Uhr)'),
 }
 
