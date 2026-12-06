@@ -161,6 +161,36 @@ def m_letzte(local=False):
         + R(P('Bei Vorkasse zählt deine Bestellung bis 23:59 – überweisen kannst du danach.', th, 12.5, c=th['mu']), '8px 24px 26px', th))
 
 
+def deal(t, sub, a, b, tag, link, th, hot=''):
+    h = (f'<div style="display:inline-block;font-size:10px;font-weight:800;letter-spacing:.16em;color:#05070F;background:{th["ac"]};border-radius:999px;padding:5px 9px;margin-bottom:8px;">{hot}</div><br>' if hot else '')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:0 0 12px;"><tr><td style="background:{th["card"]};border:1px solid {th["line"]};border-radius:16px;padding:16px 18px;font-family:{F};">'
+            + h + f'<div style="font-size:16px;font-weight:800;color:{th["fg"]};">{t}</div><div style="font-size:12.5px;color:{th["ac"]};margin-top:3px;">{sub}</div>'
+            + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;"><tr><td style="font-family:{F};"><span style="font-size:13px;color:{th["mu"]};text-decoration:line-through;">{eur(a)}</span> <span style="font-size:24px;font-weight:800;color:{th["fg"]};">{eur(b)}</span>'
+            + f'<br><span style="font-size:12px;font-weight:700;color:#FF6B85;">du sparst {eur(a-b)}</span></td>'
+            + f'<td align="right" valign="middle"><a href="{link}" style="display:inline-block;background:{th["btnbg"]};color:{th["btnfg"]};text-decoration:none;font-family:{F};font-size:14px;font-weight:800;padding:12px 16px;border-radius:999px;white-space:nowrap;">{tag} &rarr;</a></td></tr></table></td></tr></table>')
+
+
+def m_letzte2(local=False):
+    th = TH['dark']; c = 'cyberweek-letzte'
+    L = utm('/alle-produkte/', c)
+    k = lambda q: utm('/warenkorb/?' + q, c)
+    d1 = k('add-to-cart=65&variation_id=555&attribute_volumen=10mg&quantity=3')
+    d2 = k('add-to-cart=65&variation_id=556&attribute_volumen=20mg&quantity=3')
+    d3 = k('add-to-cart=393&variation_id=547&attribute_volumen=20mg&quantity=3')
+    return th, L, (
+        R(H('Dein Warenkorb ist schon fertig.', th, 23, 'center') + P('Ein Klick – die Gratis-Flasche ist bereits abgezogen, die Geschenke liegen schon drin. '
+            'Du musst nur noch bestellen. <b style="color:#fff">Bis 23:59.</b>', th), '26px 24px 10px', th)
+        + R(deal('3× Retatrutide 10 mg', '1 Flasche gratis', 239.70, 159.80, 'Sichern', d1, th, 'MEISTGEKAUFT DIESE WOCHE')
+            + deal('3× Retatrutide 20 mg', '1 Flasche gratis + Injektionskit geschenkt', 449.70, 299.80, 'Sichern', d2, th)
+            + deal('3× Retatrutide-Pen 20 mg', '1 Pen gratis + Injektionskit, GHK-Cu & Retatrutide geschenkt', 794.70, 529.80, 'Sichern', d3, th, 'GRÖSSTE ERSPARNIS'), '8px 20px 6px', th)
+        + R(P('Lieber selbst zusammenstellen? Jede 3. ist gratis – auf <b style="color:#fff">alles</b>, frei kombinierbar.', th, 14), '8px 24px 6px', th)
+        + R(btn('Alle Produkte ansehen', L, th), '12px 22px 8px', th)
+        + R(bonus(th), '18px 20px 6px', th)
+        + R(f'<div style="font-family:{F};font-size:14px;line-height:1.6;color:{th["lt"]};text-align:left;border-left:3px solid #FF3B5C;padding:4px 0 4px 14px;">'
+            f'<b style="color:#fff">P.S.</b> Bei Vorkasse zählt nur, dass du bis 23:59 bestellst – überweisen kannst du morgen. '
+            f'Die nächste Aktion dieser Größe gibt es erst im neuen Jahr.</div>', '18px 24px 28px', th))
+
+
 MAILS = {
     #  key: (fn, Betreff, Preheader, Versand UTC, Zielgruppe, Name)
     'frueh': (m_frueh, 'Du bist früher dran: 2+1 auf alles ⚡', 'Für dich ab jetzt – für alle anderen erst ab Mittwoch.', '2026-12-01T17:00:00Z', 'all', 'Cyber Week 1 – Früher Zugang (Di 1.12. 18 Uhr)'),
@@ -168,6 +198,7 @@ MAILS = {
     'nachkauf': (m_nachkauf, 'Leg nach – der 3. geht aufs Haus', 'Danke für deine Black-Week-Bestellung. Jetzt Vorrat auffüllen mit 2+1.', '2026-12-03T17:00:00Z', 'bw', 'Cyber Week 3 – Nachkauf Black-Week-Käufer (Do 3.12. 18 Uhr)'),
     'erinnerung': (m_erinnerung, 'Noch bis morgen: 2+1 auf alles', 'Danach gelten wieder die normalen Preise.', '2026-12-05T10:00:00Z', 'nb', 'Cyber Week 4 – Erinnerung (Sa 5.12. 11 Uhr)'),
     'letzte': (m_letzte, 'Noch 4 Stunden: 2+1 auf alles ⏳', 'Um 23:59 ist Schluss – jetzt noch zugreifen.', '2026-12-06T19:00:00Z', 'all', 'Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)'),
+    'letzte2': (m_letzte2, '⏳ Ab 0 Uhr zahlst du wieder voll', 'Noch 4 Stunden 2+1 – dein Warenkorb ist mit 1 Klick fertig.', '2026-12-06T19:00:00Z', 'all', 'Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)'),
     'nikolaus': (m_nikolaus, 'Nikolaus: heute letzter Tag 2+1 🎅', 'Um 23:59 ist Schluss – jede 3. gratis.', '2026-12-06T09:00:00Z', 'all', 'Cyber Week 5 – Nikolaus (So 6.12. 10 Uhr)'),
 }
 

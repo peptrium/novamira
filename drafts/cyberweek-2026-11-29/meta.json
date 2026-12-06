@@ -34,6 +34,13 @@
   "aud": "all",
   "name": "Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)"
  },
+ "letzte2": {
+  "subject": "⏳ Ab 0 Uhr zahlst du wieder voll",
+  "preheader": "Noch 4 Stunden 2+1 – dein Warenkorb ist mit 1 Klick fertig.",
+  "at": "2026-12-06T19:00:00Z",
+  "aud": "all",
+  "name": "Cyber Week 6 – Letzte 4 Stunden (So 6.12. 20 Uhr)"
+ },
  "nikolaus": {
   "subject": "Nikolaus: heute letzter Tag 2+1 🎅",
   "preheader": "Um 23:59 ist Schluss – jede 3. gratis.",
