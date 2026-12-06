@@ -176,13 +176,15 @@ def m_letzte2(local=False):
     k = lambda q: utm('/warenkorb/?' + q, c)
     d1 = k('add-to-cart=65&variation_id=555&attribute_volumen=10mg&quantity=3')
     d2 = k('add-to-cart=65&variation_id=556&attribute_volumen=20mg&quantity=3')
-    d3 = k('add-to-cart=393&variation_id=547&attribute_volumen=20mg&quantity=3')
+    d3 = k('add-to-cart=393&variation_id=549&attribute_volumen=40mg&quantity=3')
     return th, L, (
         R(H('Dein Warenkorb ist schon fertig.', th, 23, 'center') + P('Ein Klick – die Gratis-Flasche ist bereits abgezogen, die Geschenke liegen schon drin. '
             'Du musst nur noch bestellen. <b style="color:#fff">Bis 23:59.</b>', th), '26px 24px 10px', th)
         + R(deal('3× Retatrutide 10 mg', '1 Flasche gratis', 239.70, 159.80, 'Sichern', d1, th, 'MEISTGEKAUFT DIESE WOCHE')
             + deal('3× Retatrutide 20 mg', '1 Flasche gratis + Injektionskit geschenkt', 449.70, 299.80, 'Sichern', d2, th)
-            + deal('3× Retatrutide-Pen 20 mg', '1 Pen gratis + Injektionskit, GHK-Cu & Retatrutide geschenkt', 794.70, 529.80, 'Sichern', d3, th, 'GRÖSSTE ERSPARNIS'), '8px 20px 6px', th)
+            , '8px 20px 0', th)
+        + img('nl-cw-letzte2-pens.jpg', d3, '3 Pens – du zahlst 2', th)
+        + R(deal('3× Retatrutide-Pen 40 mg', '1 Pen gratis + Injektionskit, GHK-Cu & Retatrutide geschenkt', 1019.70, 679.80, 'Sichern', d3, th, 'GRÖSSTE ERSPARNIS'), '12px 20px 6px', th)
         + R(P('Lieber selbst zusammenstellen? Jede 3. ist gratis – auf <b style="color:#fff">alles</b>, frei kombinierbar.', th, 14), '8px 24px 6px', th)
         + R(btn('Alle Produkte ansehen', L, th), '12px 22px 8px', th)
         + R(bonus(th), '18px 20px 6px', th)
