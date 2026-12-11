@@ -54,7 +54,7 @@ DOORS = [  # Tag, Geschenk, Bild, ab
     (19, 'Spritzen 10er', 'spr.png', 50), (20, 'Bac Water', 'bac.png', 50), (21, 'MOTS-c 10 mg', 'mots.png', 150),
     (22, 'GHK-Cu 50 mg', 'ghk.png', 150), (23, 'MT-2', 'mt2.png', 150), (24, 'Überraschung', None, 100),
 ]
-TIERS = [(150, 'Gratisversand'), (200, 'Injektionskit'), (250, 'MT-2'), (350, 'GHK-Cu'), (500, 'Reta 10 mg')]
+TIERS = [(150, 'Gratisversand'), (200, 'Injektionskit'), (350, 'GHK-Cu'), (500, 'Reta 10 mg')]
 
 # ---------------------------------------------------------------- Startseite (Handy)
 topbar = ('<div style="background:linear-gradient(90deg,#0E2350,#1C3566,#0E2350);padding:10px 14px;text-align:center;font:600 12px/1.35 Inter;color:#fff;position:relative;z-index:6">'
@@ -62,7 +62,7 @@ topbar = ('<div style="background:linear-gradient(90deg,#0E2350,#1C3566,#0E2350)
 hero = (f'<div class="w night" style="height:690px">{snow(80,690)}{hd("WINTERKALENDER")}'
         '<div style="position:relative;z-index:5;padding:6px 22px 0"><div class="pill">13.12. – 3.1.</div>'
         '<div class="h1" style="margin-top:16px">Jeden Tag<br>eine Tür.<br><span class="ice">Jeden Tag<br>gratis dazu.</span></div>'
-        '<div class="p" style="margin-top:14px;max-width:215px">Öffne jeden Tag eine Tür – das Geschenk dahinter kommt gratis mit ins Paket.</div></div>'
+        '<div class="p" style="margin-top:14px;max-width:215px">Hinter jeder Tür ein Gratis-Produkt – von GHK-Cu bis Retatrutide.</div></div>'
         '<img class="v" src="img/reta.png" style="right:50px;top:318px;height:190px;transform:rotate(6deg)">'
         '<img class="v" src="img/ghk.png" style="right:-10px;top:345px;height:165px;transform:rotate(14deg);opacity:.9">'
         # door card
@@ -161,22 +161,20 @@ page('kalender', kal)
 
 # ---------------------------------------------------------------- Warenkorb (Drawer)
 drawer = ('<div class="w" style="background:#fff;color:#0B1630;padding-bottom:20px">'
-          '<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px;border-bottom:1px solid #E6EBF3"><b style="font:800 18px Inter">Warenkorb (5)</b><span style="font-size:20px;color:#6B7A93">✕</span></div>'
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px;border-bottom:1px solid #E6EBF3"><b style="font:800 18px Inter">Warenkorb (3)</b><span style="font-size:20px;color:#6B7A93">✕</span></div>'
           '<div style="margin:14px 14px 0;padding:14px 16px;border-radius:16px;background:radial-gradient(120% 120% at 80% 0%,#1C3566,#0B1630);color:#fff;position:relative;overflow:hidden">'
           + snow(18, 160) +
           '<div style="position:relative;z-index:4"><div style="font:700 10px Inter;letter-spacing:.2em;color:#F2D08A">WINTER-GESCHENKE</div>'
-          '<div style="font:800 16px/1.3 Inter;margin-top:6px">Noch 40,40 € bis <span class="gold">MT-2 gratis</span></div>'
-          + ladder(209.6, True).replace('color:#fff', 'color:#fff') + '</div></div>'
+          '<div style="font:800 16px/1.3 Inter;margin-top:6px">Noch 30,30 € bis <span class="gold">Injektionskit gratis</span></div>'
+          + ladder(169.7, True).replace('color:#fff', 'color:#fff') + '</div></div>'
           + ''.join(f'<div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEF2F7"><div class="tile" style="width:62px;height:62px;{"background:#0B1630" if dk else ""}"><img src="img/{i}" style="{"object-fit:contain;height:56px" if dk else ""}"></div>'
                     f'<div style="flex:1"><div style="font:700 14px Inter">{n}</div><div style="font:500 12px Inter;color:{c}">{s}</div></div><div style="font:800 14px Inter;text-align:right">{p}</div></div>'
                     for i, n, s, p, c, dk in [('reta.png', 'Retatrutide 10 mg', '2× · Menge −/+', '159,80 €', '#6B7A93', 1),
-                                              ('ghk.png', 'GHK-Cu 50 mg', '1×', '39,90 €', '#6B7A93', 1),
                                               ('bac.png', 'Bac Water', '1×', '9,90 €', '#6B7A93', 0),
-                                              ('nad.webp', 'Pen Nadeln', '🎄 Tür 15 · Geschenk', '<s style="color:#9AA7BD;font-weight:500">9,90 €</s><br>0,00 €', '#B07A12', 0),
-                                              ('spr.png', 'Injektionskit', '🎁 Winter-Geschenk ab 200 €', '<s style="color:#9AA7BD;font-weight:500">12,90 €</s><br>0,00 €', '#B07A12', 0)]) +
-          '<div style="margin:14px 18px 0;padding:12px 14px;border-radius:14px;background:#F3F6FB;display:flex;gap:10px;align-items:center;font:500 12.5px/1.4 Inter;color:#46546E"><span style="font-size:20px">❄️</span><span><b style="color:#0B1630">20,96 € Januar-Guthaben</b> bekommst du für diese Bestellung (10 %).</span></div>'
-          '<div style="display:flex;justify-content:space-between;padding:16px 18px 6px;font:600 14px Inter"><span>Zwischensumme</span><span>209,60 €</span></div>'
-          '<div style="display:flex;justify-content:space-between;padding:0 18px 14px;font:600 13px Inter;color:#2FA36B"><span>Du bekommst gratis</span><span>22,80 €</span></div>'
+                                              ('ghk.png', 'GHK-Cu 50 mg', '🎄 Tür 15 · Geschenk ab 100 €', '<s style="color:#9AA7BD;font-weight:500">39,90 €</s><br>0,00 €', '#B07A12', 1)]) +
+          '<div style="margin:14px 18px 0;padding:12px 14px;border-radius:14px;background:#F3F6FB;display:flex;gap:10px;align-items:center;font:500 12.5px/1.4 Inter;color:#46546E"><span style="font-size:20px">❄️</span><span><b style="color:#0B1630">16,97 € Januar-Guthaben</b> bekommst du für diese Bestellung (10 %).</span></div>'
+          '<div style="display:flex;justify-content:space-between;padding:16px 18px 6px;font:600 14px Inter"><span>Zwischensumme</span><span>169,70 €</span></div>'
+          '<div style="display:flex;justify-content:space-between;padding:0 18px 14px;font:600 13px Inter;color:#2FA36B"><span>Du bekommst gratis</span><span>39,90 €</span></div>'
           '<div style="padding:0 18px"><div style="background:#0B1630;color:#fff;text-align:center;border-radius:999px;padding:18px;font:800 16px Inter">🔒 Zur Kasse</div>'
           '<div style="text-align:center;font:500 11.5px Inter;color:#6B7A93;margin-top:10px">✓ Gratisversand ✓ Vor Heiligabend da bei Bestellung bis Fr 18.12.</div></div></div>')
 page('warenkorb', drawer)
@@ -215,7 +213,7 @@ mail('mail-1-teaser', 'Morgen öffnet sich Tür 13 🎄', '22 Türen bis Neujahr
      f'<div class="night" style="position:relative;height:560px;overflow:hidden">{snow(70,560)}{hd("WINTERKALENDER")}'
      '<div style="position:relative;z-index:5;text-align:center;padding:30px 22px 0"><div class="pill">AB MORGEN · SO 13.12.</div>'
      '<div style="font:800 46px/1 Sora;letter-spacing:-.045em;margin-top:18px">22 Türen.<br><span class="ice">22 Geschenke.</span></div>'
-     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Neujahr jeden Tag eine Tür. Was dahinter steckt, kommt gratis zu deiner Bestellung. Und an einem Tag wartet die Goldene Tür.</div></div>'
+     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Neujahr jeden Tag eine Tür. Dahinter: ganze Flaschen GHK-Cu, MOTS-c, BPC-157 – bis zu Retatrutide. Gratis zu deiner Bestellung.</div></div>'
      # mini doors row
      '<div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:8px;z-index:5">'
      + ''.join(f'<div style="width:52px;height:68px;border-radius:12px;background:{"linear-gradient(135deg,#F7DE9E,#C99A3D)" if d==13 else "linear-gradient(160deg,#16305F,#0C1A38)"};border:1px solid rgba(156,195,255,.3);display:flex;align-items:center;justify-content:center;font:800 20px Sora;color:{"#2A1C05" if d==13 else "#fff"};{"box-shadow:0 0 26px rgba(242,208,138,.55);transform:translateY(-8px)" if d==13 else ""}">{d}</div>' for d in [13, 14, 15, 16, 17, 18]) +
@@ -223,8 +221,8 @@ mail('mail-1-teaser', 'Morgen öffnet sich Tür 13 🎄', '22 Türen bis Neujahr
      '<div style="padding:26px 22px 0"><div class="ey">SO FUNKTIONIERT’S</div>'
      + ''.join(f'<div style="display:flex;gap:12px;padding:10px 0"><div style="width:30px;height:30px;border-radius:50%;background:#F2D08A;color:#2A1C05;font:800 14px/30px Inter;text-align:center;flex:none">{n}</div><div><div style="font:700 15px Inter">{a}</div><div style="font:500 13px/1.45 Inter;color:#8FA3C7">{b}</div></div></div>'
                for n, a, b in [('1', 'Jeden Tag eine neue Tür', 'Auf peptrium.com/winterkalender – antippen und sie geht auf.'),
-                               ('2', 'Ab 50 € bestellen', 'Das Geschenk von heute ist für dich reserviert.'),
-                               ('3', 'Je größer, desto mehr', 'Ab 150 € kommen die Winter-Geschenke dazu.')]) +
+                               ('2', 'Geschenk ist reserviert', 'Bestellst du am selben Tag ab dem Mindestwert der Tür, ist es gratis dabei.'),
+                               ('3', 'Eine Tür ist golden', 'Wann? Verraten wir nicht. Schau jeden Tag rein.')]) +
      '</div><div style="padding:14px 22px 0"><div style="padding:14px 16px;border-radius:16px;background:#0D1A36;border:1px solid #1A2C55;font:500 13px/1.5 Inter;color:#C9D6EE">🎁 <b style="color:#fff">Tipp für den Vorrat über die Feiertage:</b> Bestellungen bis Fr 18.12. sind sicher vor Heiligabend bei dir.</div></div>'
      '<div style="padding:22px 22px 26px"><a class="btn">Kalender ansehen</a></div>')
 
@@ -233,7 +231,7 @@ mail('mail-2-start', 'Tür 13 ist offen – was steckt dahinter? 👀', 'Plus Wi
      f'<div class="night" style="position:relative;height:600px;overflow:hidden">{snow(80,600)}{hd("WINTER BEI PEPTRIUM")}'
      '<div style="position:relative;z-index:5;padding:14px 22px 0"><div class="pill">TÜR 13 · HEUTE OFFEN</div>'
      '<div style="font:800 48px/.98 Sora;letter-spacing:-.05em;margin-top:16px">Der Winter<br><span class="ice">ist eröffnet.</span></div>'
-     '<div class="p" style="margin-top:12px;max-width:230px">22 Türen bis Neujahr. Hinter jeder ein Geschenk – öffne heute die erste.</div></div>'
+     '<div class="p" style="margin-top:12px;max-width:230px">Hinter jeder Tür ein Gratis-Produkt – bis zu Retatrutide. Öffne heute die erste.</div></div>'
      '<img class="v" src="img/reta.png" style="left:34px;top:330px;height:230px;transform:rotate(-5deg)">'
      '<img class="v" src="img/pen.png" style="left:118px;top:400px;width:250px;transform:rotate(-14deg)">'
      '<div style="position:absolute;right:20px;top:250px;z-index:7;width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#F7DE9E,#C99A3D);color:#2A1C05;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);box-shadow:0 0 40px rgba(242,208,138,.5)"><small style="font:800 9px Inter;letter-spacing:.16em">JEDEN TAG</small><b style="font:800 25px/1 Sora;margin:3px 0">GRATIS</b><small style="font:800 9px Inter;letter-spacing:.14em">DAZU</small></div>'

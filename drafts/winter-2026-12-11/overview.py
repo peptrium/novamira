@@ -46,25 +46,36 @@ def shot(name, title, sub=''):
     return (f'<figure><div class="ph"><img loading="lazy" src="{img(name)}"></div><figcaption><b>{title}</b>{"<span>"+sub+"</span>" if sub else ""}</figcaption></figure>')
 
 
-DOORS = [('13', 'Bac Water', 'ab 50 €'), ('14', 'Spritzen 10er', 'ab 50 €'), ('15', 'Pen Nadeln', 'ab 50 €'), ('16', 'Bac Water', 'ab 50 €'),
-         ('17', 'Gratisversand', 'ohne Mindestwert'), ('18', 'Bac Water + Spritzen', 'ab 50 €'), ('19', 'Spritzen 10er', 'ab 50 €'), ('20', 'Bac Water', 'ab 50 €'),
-         ('21', 'MOTS-c 10 mg', 'ab 150 €'), ('22', 'GHK-Cu 50 mg', 'ab 150 €'), ('23', 'MT-2', 'ab 150 €'), ('24 Heiligabend', 'Paket: Bac Water + Spritzen + MT-2', 'ab 100 €'),
-         ('25', 'Weihnachts-Code −20 %', 'bis 26.12.'), ('26', '−20 % + Bac Water', 'letzter Tag'), ('27', 'Bac Water', 'ab 50 €'), ('28', 'Spritzen 10er', 'ab 50 €'),
-         ('29', 'Gratisversand', 'ohne Mindestwert'), ('30', 'MT-2', 'ab 150 €'), ('31 Silvester', 'Neujahrs-Code −15 %', 'bis 3.1.'), ('1.1.', '−15 % + Pen Nadeln', 'ab 50 €'),
-         ('2.1.', '−15 % + Bac Water', 'ab 50 €'), ('3.1.', 'Finale: GHK-Cu 50 mg (−15 % gilt weiter)', 'ab 150 €')]
-doors = ''.join(f'<tr><td class="d">{d}</td><td>{g}</td><td class="m">{h}</td></tr>' for d, g, h in DOORS)
+EKR = {'Retatrutide 10 mg': 8.79, 'Retatrutide 20 mg': 11.29, 'GHK-Cu 50 mg': 3.05, 'GHK-Cu 100 mg': 6.02, 'MOTS-c 10 mg': 6.57, 'BPC-157': 6.02,
+       'MT-2': 4.63, 'GLOW 70 mg': 16.66, 'Bac Water + Spritzen': 3.97, 'Gratisversand + Bac Water': 7.66}
+VK = {'Retatrutide 10 mg': 79.90, 'Retatrutide 20 mg': 149.90, 'GHK-Cu 50 mg': 39.90, 'GHK-Cu 100 mg': 74.90, 'MOTS-c 10 mg': 34.90, 'BPC-157': 39.90,
+      'MT-2': 29.90, 'GLOW 70 mg': 139.90, 'Bac Water + Spritzen': 19.80, 'Gratisversand + Bac Water': 14.80}
+DOORS = [('So 13', 'Start', 'Retatrutide 10 mg', 180), ('Mo 14', '', 'Bac Water + Spritzen', 60), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80),
+         ('Do 17', '', 'Gratisversand + Bac Water', 50), ('Fr 18', 'Last Call', 'MOTS-c 10 mg', 100), ('Sa 19', '', 'BPC-157', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 300),
+         ('Mo 21', '', 'GHK-Cu 100 mg', 180), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'Bac Water + Spritzen', 60), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 180),
+         ('Fr 25', '1. Feiertag', 'GHK-Cu 50 mg', 100), ('Sa 26', '2. Feiertag', 'MOTS-c 10 mg', 100), ('So 27', '', 'BPC-157', 100), ('Mo 28', '', 'Gratisversand + Bac Water', 50),
+         ('Di 29', '', 'MT-2', 80), ('Mi 30', '', 'GHK-Cu 100 mg', 180), ('Do 31', 'Silvester', 'GLOW 70 mg', 300), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
+         ('Sa 2.1.', '', 'MOTS-c 10 mg', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 180)]
+
+
+def eur(x): return f"{x:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.')
+
+
+doors = ('<tr><td class="m">Tag</td><td class="m">Geschenk</td><td class="m">ab Warenwert</td></tr>'
+         + ''.join(f'<tr><td class="d">{d}{"<div class=m>"+n+"</div>" if n else ""}</td><td>{g}<div class="m">Wert {eur(VK[g])}</div></td>'
+                   f'<td><b style="white-space:nowrap">{t} €</b><div class="m" style="white-space:nowrap">EK {eur(EKR[g])}*</div></td></tr>' for d, n, g, t in DOORS))
 
 MAILS = [('Sa 12.12. · 18:00', 'Alle', 'Teaser: „Morgen öffnet sich Tür 13 🎄“', 'm'),
          ('So 13.12. · 10:00', 'Alle', 'Start: „Tür 13 ist offen – was steckt dahinter? 👀“', 'm'),
          ('So 13.12. · 18:00', '~41 fällige Kunden', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen', 'm'),
          ('Di 15.12. · 18:00', 'Abonnenten ohne Bestellung (~95)', '„Dein 10-%-Code läuft am 31.12. ab“', 'm'),
          ('Fr 18.12. · 18:00', 'Alle', 'Last Call: „Bis So bestellen = vor Heiligabend da“', 'n'),
-         ('Mo 21.12. · 18:00', 'Alle', '„Ab heute die großen Türen“', 'n'),
-         ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + Tür 24 + −20 %-Code', 'n'),
-         ('Sa 26.12. · 11:00', 'Nicht-Käufer seit 24.', '„Heute letzter Tag −20 %“', 'n'),
+         ('Mo 21.12. · 18:00', 'Alle', '„Tür 21: was steckt dahinter?“ + ehrlicher Liefer-Hinweis', 'n'),
+         ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + Heiligabend-Tür', 'n'),
+         ('Sa 26.12. · 11:00', 'Nicht-Käufer seit 13.', '„Zwischen den Jahren: deine Tür wartet“', 'n'),
          ('Di 29.12. · 18:00', 'Einmal-Käufer', '„Deine 2. Bestellung“ + Januar-Guthaben', 'n'),
-         ('Do 31.12. · 11:00', 'Alle', 'Silvester: Neujahrs-Code −15 %', 'n'),
-         ('So 3.1. · 11:00', 'Nicht-Käufer seit 31.', 'Finale: „Letzte Tür, Code endet heute“', 'n'),
+         ('Do 31.12. · 11:00', 'Alle', 'Silvester-Tür (große Tür)', 'n'),
+         ('So 3.1. · 11:00', 'Alle', 'Finale: „Die letzte Tür – heute noch einmal groß“', 'n'),
          ('Mo 4.1. · 10:00', 'Dezember-Käufer', '„Dein Januar-Guthaben ist da“', 'n')]
 mails = ''.join(f'<tr><td class="d">{w}</td><td>{t}<div class="m">{a}</div></td><td class="m">{"Entwurf unten ✓" if s=="m" else "2. Runde"}</td></tr>' for w, a, t, s in MAILS)
 
@@ -110,15 +121,15 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <div class="kp">
 <div><b>🎄 22 Türen bis Neujahr</b><span>Jeden Tag eine Tür antippen → Geschenk wird aufgedeckt und für heute reserviert.</span></div>
-<div><b>✨ Goldene Tür</b><span>An einem geheimen Tag steckt Retatrutide 10 mg dahinter (ab 150 €). Grund, täglich reinzuschauen.</span></div>
-<div><b>🎁 Winter-Geschenke</b><span>150 € Versand · 200 € Injektionskit · <u>250 € MT-2 (neu)</u> · 350 € GHK-Cu · 500 € Reta 10 mg.</span></div>
+<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 300 € Warenwert.</span></div>
+<div><b>✨ Goldene Tür</b><span>An einem geheimen Tag: Retatrutide 20 mg (Wert 149,90 €) ab 300 €. Grund, täglich reinzuschauen.</span></div>
 <div><b>❄️ 10 % zurück für Januar</b><span>Jede Dezember-Bestellung bekommt einen Guthaben-Code, einlösbar 4.–31.1.</span></div>
-<div><b>🎅 Code-Tage</b><span>25.–26.12. −20 % · 31.12.–3.1. −15 % (als Türen im Kalender).</span></div>
+<div><b>💰 Marge bleibt</b><span>Ein Tür-Geschenk kostet dich 3–17 € Einkauf (meist 3–6 % vom Mindestwert). Ein −20-%-Code auf 200 € würde 40 € kosten – deshalb keine Rabatt-Codes mehr.</span></div>
 <div><b>🏆 Partner-Challenge</b><span>Ab 5 Bestellungen +5 %, je 2 weitere +1 %, max +10 %, rückwirkend.</span></div>
 </div>
 <div class="tl">
 <div><b>Sa 12.12.</b>Teaser-Mail, Partner-Info</div><div><b>So 13.12.</b>Start, Tür 13</div><div><b>bis Fr 18.12.</b>sicher vor Heiligabend da</div>
-<div><b>Mo 21.–23.</b>große Türen</div><div><b>24.12.</b>Heiligabend-Paket</div><div><b>25.–26.</b>−20 %</div><div><b>31.12.–3.1.</b>−15 % + Finale</div><div><b>4.1.</b>alles aus, Januar-Guthaben</div>
+<div><b>So 20.12.</b>Goldene Tür (geheim)</div><div><b>24.12.</b>Heiligabend: Retatrutide</div><div><b>31.12.</b>Silvester: GLOW</div><div><b>3.1.</b>Finale: Retatrutide</div><div><b>4.1.</b>alles aus, Januar-Guthaben</div>
 </div>
 
 <section><div class="sec-h"><span class="n">1</span><h2>Der Kalender – zum Ausprobieren</h2></div>
@@ -131,8 +142,8 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <p class="hint">Dazu (ohne Bild): Schnee-Effekt, Hinweis in Produktkarten und Kaufbox, Zeile in der Kasse, „Du sparst“-Box auf der Danke-Seite und in der Bestellmail. Wer die Tür noch nicht geöffnet hat, sieht im Warenkorb „🎁 Tür noch zu – jetzt öffnen“.</p></section>
 
 <section><div class="sec-h"><span class="n">3</span><h2>Die Türen</h2></div>
-<div class="tw"><table>{doors}</table>
-<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde.<br>• 1 Tür-Geschenk pro Bestellung, kommt automatisch in den Warenkorb.<br>• Tür-Geschenk + Winter-Geschenke + Januar-Guthaben gelten zusammen.<br>• Code-Tage: −20 % / −15 % auf alles außer Guthaben-Aufladung, statt Mengenrabatt (der bessere gilt).<br>• Goldene Tür: wird erst am Tag selbst aufgedeckt.</div></div></div></div></section>
+<div class="tw"><div style="overflow-x:auto"><table>{doors}</table><p class="hint">* EK = dein Einkaufspreis laut Umsatz &amp; Marge. Der Shop-Wert ist das, was der Kunde sieht. Bestellt jemand mit einem Pen (ab 264,90 €), ist er bei jeder Tür außer den 300-€-Türen automatisch dabei.</p></div>
+<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde – geht in einem Tipp, auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: niemand weiß vorher, wann.</div></div></div></div></section>
 
 <section><div class="sec-h"><span class="n">4</span><h2>Mails</h2></div>
 <table>{mails}</table>
@@ -142,13 +153,24 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <section><div class="sec-h"><span class="n">5</span><h2>Partner-Challenge</h2></div>
 <div class="gal">{shot('partner-konto','Im Partnerkonto','Fortschritt live, rückwirkender Bonus')}{shot('partner-info','Info zum Weiterleiten','geht Sa 12.12. an alle Partner')}</div></section>
 
-<section><div class="sec-h"><span class="n">6</span><h2>Freigabe</h2></div>
+<section><div class="sec-h"><span class="n">6</span><h2>Aus Kundensicht geprüft</h2></div>
+<div class="kp">
+<div><b>„Lohnt sich das für mich?“</b><span>Vorher war Bac Water das größte Geschenk – das lockt niemanden. Jetzt steht überall „bis zu Retatrutide 20 mg“, ohne die Tür von heute zu verraten.</span></div>
+<div><b>„Wie viel muss ich bestellen?“</b><span>Der Warenkorb zeigt „Noch 12,40 € bis zum Tür-Geschenk“. Die Mindestwerte liegen knapp über typischen Bestellungen (z. B. 2× Reta 10 = 159,80 → Tür ab 180 €).</span></div>
+<div><b>„Ich zahle per Vorkasse – zählt das?“</b><span>Ja, es zählt der Bestelltag. Steht in Warenkorb und Kasse.</span></div>
+<div><b>„Ich habe die Tür vergessen“</b><span>Im Warenkorb erscheint „Tür noch zu – jetzt öffnen“. Niemand verliert sein Geschenk durch einen fehlenden Klick.</span></div>
+<div><b>„Ich kaufe Pens“</b><span>Mit einem Pen ist man bei fast jeder Tür dabei – das sagen wir Pen-Kunden auch so.</span></div>
+<div><b>„Kommt es vor Weihnachten?“</b><span>Klare Frist überall: bis Fr 18.12. sicher, Sa/So mit Echtzeitüberweisung oder Krypto meistens noch.</span></div>
+<div><b>„Morgen wieder?“</b><span>Danke-Seite und Bestellmail: „Morgen öffnet sich Tür 16“ – man darf jeden Tag wieder bestellen.</span></div>
+<div><b>„Wo finde ich den Kalender?“</b><span>Kleiner Geschenk-Knopf „🎁 Tür 15“ auf jeder Seite, Banner oben, Startseite.</span></div>
+</div></section>
+
+<section><div class="sec-h"><span class="n">7</span><h2>Freigabe</h2></div>
 <div class="ok">
 <label><input type="checkbox">Winterkalender 13.12.–3.1. mit Tür-Öffnen-Spiel<small>Geschenk nur mit geöffneter Tür</small></label>
-<label><input type="checkbox">Goldene Tür (Retatrutide 10 mg ab 150 €)<small>Tag wird vorher nicht verraten – ich schlage So 20.12. vor</small></label>
-<label><input type="checkbox">Neue Geschenkstufe ab 250 €: MT-2</label>
+<label><input type="checkbox">Türen mit ganzen Flaschen wie in der Tabelle<small>Bitte prüfen: reicht dein Vorrat? Grob geschätzt 3–6 Geschenke pro Tag.</small></label>
+<label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 300 € am So 20.12.</label>
 <label><input type="checkbox">10 % Januar-Guthaben für Dezember-Bestellungen</label>
-<label><input type="checkbox">−20 % am 25.–26.12. und −15 % vom 31.12.–3.1.</label>
 <label><input type="checkbox">Partner-Challenge wie im Bild</label>
 <label><input type="checkbox">Mails 1–4 so einplanen</label>
 </div>

@@ -4,17 +4,17 @@ I = json.load(open(sys.argv[1]))
 
 # Tag, Label, Geschenk, Bild, Hinweis, Typ (s=klein, g=groß, c=Code)
 DOORS = [
-    ('13', '13', 'Bac Water', 'bac', 'ab 50 €', 's'), ('14', '14', 'Spritzen 10er', 'spr', 'ab 50 €', 's'),
-    ('15', '15', 'Pen Nadeln', 'nad', 'ab 50 €', 's'), ('16', '16', 'Bac Water', 'bac', 'ab 50 €', 's'),
-    ('17', '17', 'Gratisversand', None, 'ohne Mindestwert', 's'), ('18', '18', 'Bac Water + Spritzen', 'spr', 'ab 50 €', 's'),
-    ('19', '19', 'Spritzen 10er', 'spr', 'ab 50 €', 's'), ('20', '20', 'Bac Water', 'bac', 'ab 50 €', 's'),
-    ('21', '21', 'MOTS-c 10 mg', 'mots', 'ab 150 €', 'g'), ('22', '22', 'GHK-Cu 50 mg', 'ghk', 'ab 150 €', 'g'),
-    ('23', '23', 'MT-2', 'mt2', 'ab 150 €', 'g'), ('24', '24', 'Heiligabend-Paket', 'reta', 'ab 100 €', 'g'),
-    ('25', '25', '−20 % Weihnachts-Code', None, 'bis 26.12.', 'c'), ('26', '26', '−20 % + Bac Water', 'bac', 'letzter Tag', 'c'),
-    ('27', '27', 'Bac Water', 'bac', 'ab 50 €', 's'), ('28', '28', 'Spritzen 10er', 'spr', 'ab 50 €', 's'),
-    ('29', '29', 'Gratisversand', None, 'ohne Mindestwert', 's'), ('30', '30', 'MT-2', 'mt2', 'ab 150 €', 'g'),
-    ('31', '31', '−15 % Neujahrs-Code', None, 'bis 3.1.', 'c'), ('1', '1.1.', '−15 % + Pen Nadeln', 'nad', 'Neujahr', 'c'),
-    ('2', '2.1.', '−15 % + Bac Water', 'bac', 'ab 50 €', 'c'), ('3', '3.1.', 'Finale: GHK-Cu 50 mg', 'ghk', 'ab 150 € · −15 %', 'g'),
+    ('13', '13', 'Retatrutide 10 mg', 'reta', 'ab 180 €', 'g'), ('14', '14', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'),
+    ('15', '15', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'), ('16', '16', 'MT-2', 'mt2', 'ab 80 €', 's'),
+    ('17', '17', 'Gratisversand + Bac Water', 'bac', 'ab 50 €', 's'), ('18', '18', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'),
+    ('19', '19', 'BPC-157', 'bpc', 'ab 100 €', 's'), ('20', '20', 'GOLDENE TÜR: Retatrutide 20 mg', 'reta', 'ab 300 €', 's'),
+    ('21', '21', 'GHK-Cu 100 mg', 'ghk', 'ab 180 €', 's'), ('22', '22', 'MT-2', 'mt2', 'ab 80 €', 's'),
+    ('23', '23', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'), ('24', '24', 'Retatrutide 10 mg', 'reta', 'ab 180 €', 'g'),
+    ('25', '25', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'), ('26', '26', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'),
+    ('27', '27', 'BPC-157', 'bpc', 'ab 100 €', 's'), ('28', '28', 'Gratisversand + Bac Water', 'bac', 'ab 50 €', 's'),
+    ('29', '29', 'MT-2', 'mt2', 'ab 80 €', 's'), ('30', '30', 'GHK-Cu 100 mg', 'ghk', 'ab 180 €', 's'),
+    ('31', '31', 'GLOW 70 mg', 'glow', 'ab 300 €', 's'), ('1', '1.1.', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'),
+    ('2', '2.1.', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'), ('3', '3.1.', 'Finale: Retatrutide 10 mg', 'reta', 'ab 180 €', 's'),
 ]
 TODAY = 2  # Index von Tür 15
 data = [dict(d=d, l=l, g=g, i=(I[i] if i else ''), h=h, t=t) for d, l, g, i, h, t in DOORS]
@@ -93,7 +93,7 @@ h1{font:800 34px/1.05 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#9FB2D3;font-size:22px;cursor:pointer}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 .reset{display:block;margin:26px auto 0;background:none;border:1px solid rgba(255,255,255,.2);color:#9FB2D3;border-radius:999px;padding:9px 16px;font:600 12px Inter}
-.legend{display:flex;justify-content:center;gap:14px;margin-top:14px;font:600 11px Inter;color:#9FB2D3}
+.legend{text-align:center;margin-top:14px;font:600 12.5px/1.45 Inter;color:#F2D08A}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style></head><body>
 <canvas id="snow"></canvas><canvas id="fx"></canvas>
@@ -102,7 +102,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
  <div class="top"><div class="pill">13.12. – 3.1. · JEDEN TAG EINE TÜR</div>
  <h1>Was steckt heute<br><span class="ice">hinter der Tür?</span></h1>
  <p class="sub">Tippe auf die leuchtende Tür, um sie zu öffnen. Das Geschenk dahinter gehört dir – bei deiner Bestellung heute kommt es automatisch mit.</p></div>
- <div class="legend"><span><i style="background:#17325F"></i>Geschenk</span><span><i style="background:#3A2A0C;border:1px solid #F2D08A"></i>große Tür</span><span><i style="background:#3B1630"></i>Code-Tag</span></div>
+ <div class="legend"><span>Hinter jeder Tür eine ganze Flasche oder ein Extra – bis zu Retatrutide 20 mg. Eine Tür ist golden.</span></div>
  <div class="grid" id="g"></div>
  <p class="hint">Morgen öffnet sich die nächste Tür. Vergangene Türen siehst du aufgedeckt.</p>
  <button class="reset" onclick="localStorage.removeItem('spw_open');location.reload()">Prototyp zurücksetzen</button>
@@ -121,11 +121,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 <script>
 const D=__DATA__,T=__TODAY__;
 const g=document.getElementById('g');let opened=false;try{opened=localStorage.getItem('spw_open')==='1'}catch(e){}
-D.forEach((d,i)=>{const el=document.createElement('div');el.className='door '+d.t+(i<T?' past':'')+(i==T?' today':'')+((d.d=='23'||d.d=='24')?' big':'');
+D.forEach((d,i)=>{const el=document.createElement('div');el.className='door '+d.t+(i<T?' past':'')+(i==T?' today':'')+((d.d=='13'||d.d=='24')?' big':'');
  const inner=d.i?'<img src="'+d.i+'">':'<div class="cd">'+(d.t=='c'?(d.g.match(/−\d+ %/)||[''])[0]:'🚚')+'</div>';
  el.innerHTML='<div class="light"></div><div class="in">'+inner+'<div class="gn">'+d.g+'</div><div class="gh">'+d.h+'</div></div>'+
   '<div class="leaf l"><span class="knob"></span></div><div class="leaf r"><span class="knob"></span></div>'+
-  '<div class="num"><b>'+d.l+'</b><small>'+(i==T?'HEUTE · TIPPEN':(d.d=='24'?'Heiligabend':d.d=='31'?'Silvester':d.t=='g'?'✦ große Tür':d.t=='c'?'✦ Code-Tag':'❄'))+'</small></div>';
+  '<div class="num"><b>'+d.l+'</b><small>'+(i==T?'HEUTE · TIPPEN':(d.d=='13'?'Start':d.d=='24'?'Heiligabend':d.d=='31'?'Silvester':d.d=='3'?'Finale':'❄'))+'</small></div>';
  if(i==T&&opened)el.classList.add('open');
  el.onclick=()=>tap(el,i);g.appendChild(el)});
 function tap(el,i){
@@ -141,7 +141,7 @@ function reveal(i,fx){const d=D[i];
  document.getElementById('rey').textContent='TÜR '+d.l+' · GEÖFFNET';
  document.getElementById('rimg').innerHTML=d.i?'<img src="'+d.i+'">':'<div class="big">'+(d.t=='c'?(d.g.match(/−\d+ %/)||[''])[0]:'🚚')+'</div>';
  document.getElementById('rtit').textContent=d.g+(d.t=='c'?'':' gratis!');
- document.getElementById('rtxt').textContent='Bestell heute '+d.h+' – das Geschenk liegt automatisch mit im Paket.';
+ document.getElementById('rtxt').textContent='Bestell heute '+d.h+' Warenwert – das Geschenk liegt automatisch mit im Paket.';
  document.getElementById('ov').classList.add('on');if(fx)setTimeout(confetti,350)}
 function closeOv(){document.getElementById('ov').classList.remove('on')}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
