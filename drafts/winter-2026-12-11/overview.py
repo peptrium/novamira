@@ -10,6 +10,36 @@ def img(name):
 
 
 proto = open('tuer-spiel.html').read()
+import re
+_css = proto.split('<style>')[1].split('</style>')[0]
+_body = proto.split('<body>')[1].split('<script>')[0]
+_js = proto.split('<script>')[1].split('</script>')[0]
+
+
+def scope(css, pre='#kal '):
+    out, i, depth, inkf = [], 0, 0, False
+    buf = ''
+    for ch in css:
+        if ch == '{':
+            sel = buf.strip()
+            if depth == 0:
+                inkf = sel.startswith('@keyframes')
+                if not sel.startswith('@'):
+                    sel = ','.join(('#kal' if x.strip() in ('html', 'body', 'html,body', ':root') else pre + x.strip()) for x in sel.split(','))
+            elif depth == 1 and not inkf:
+                sel = ','.join(pre + x.strip() for x in sel.split(','))
+            out.append(sel + '{'); buf = ''; depth += 1
+        elif ch == '}':
+            out.append(buf + '}'); buf = ''; depth -= 1
+        else:
+            buf += ch
+    return ''.join(out)
+
+
+KAL_CSS = scope(_css).replace('#kal canvas#fx', 'canvas#fx').replace('#kal #snow', '#snow')
+KAL_HTML = _body
+KAL_JS = '{' + _js + '}'
+
 
 
 def shot(name, title, sub=''):
@@ -39,9 +69,9 @@ MAILS = [('Sa 12.12. · 18:00', 'Alle', 'Teaser: „Morgen öffnet sich Tür 13 
 mails = ''.join(f'<tr><td class="d">{w}</td><td>{t}<div class="m">{a}</div></td><td class="m">{"Entwurf unten ✓" if s=="m" else "2. Runde"}</td></tr>' for w, a, t, s in MAILS)
 
 CSS = '''
-:root{--bg:#050A16;--card:#0D1A36;--line:#1A2C55;--mu:#9FB2D3;--gold:#F2D08A}
+:root{color-scheme:dark;--bg:#050A16;--card:#0D1A36;--line:#1A2C55;--mu:#9FB2D3;--gold:#F2D08A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.w{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.w{max-width:980px;margin:0 auto;padding-block:22px 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 h1{font:800 32px/1.08 Sora,Inter,sans-serif;letter-spacing:-.03em;margin:10px 0 0}
 h2{font:800 22px/1.2 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .ey{font:700 10.5px Inter;letter-spacing:.24em;color:var(--gold)}
@@ -56,7 +86,7 @@ figure{margin:0;flex:0 0 300px;scroll-snap-align:start}
 .ph{height:560px;overflow-y:auto;border-radius:20px;border:1px solid var(--line);background:#000}
 .ph img{display:block;width:100%}
 figcaption{margin-top:8px;font-size:13.5px}figcaption span{display:block;color:var(--mu);font-size:12.5px;margin-top:2px;line-height:1.4}
-.phone{width:100%;max-width:400px;height:760px;border:1px solid var(--line);border-radius:28px;overflow:hidden;margin:16px auto 0;display:block;background:#050A16}
+.phone{width:100%;max-width:420px;border:1px solid var(--line);border-radius:28px;margin:16px auto 0;display:block;background:radial-gradient(120% 60% at 70% 0%,#1C3566,#0B1630 45%,#050A16);overflow:hidden}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.d{font-weight:800;white-space:nowrap;color:var(--gold);width:1%}td .m,.m{color:var(--mu);font-size:12.5px}
@@ -72,8 +102,8 @@ td.d{font-weight:800;white-space:nowrap;color:var(--gold);width:1%}td .m,.m{colo
 '''
 
 page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winterkalender – Übersicht</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>{CSS}</style></head><body><div class="w">
+<title>Winterkalender Übersicht</title><meta name="claude:search" content="Übersichtsseite einer Winteraktion für einen Online-Shop: ein klickbarer Adventskalender mit 22 Türen zum Öffnen, Entwürfe für Startseite, Warenkorb, Mails und eine Partner-Challenge, dazu eine Freigabe-Checkliste. Dunkles Nachtblau mit Gold und Schnee."><meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>{CSS}{KAL_CSS}</style></head><body><div class="w">
 <div class="ey">PEPTRIUM · WINTERAKTION 13.12. – 3.1.</div>
 <h1>Winterkalender – alles auf einer Seite</h1>
 <p class="lead">Alle Entwürfe zum Freigeben. Nichts davon ist live. Ganz unten kannst du abhaken, was passt.</p>
@@ -93,7 +123,7 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <section><div class="sec-h"><span class="n">1</span><h2>Der Kalender – zum Ausprobieren</h2></div>
 <p class="hint">Tippe auf die leuchtende Tür 15. Zukünftige Türen sind gesperrt, vergangene aufgedeckt. „Prototyp zurücksetzen“ unten im Kalender schließt die Tür wieder.</p>
-<iframe class="phone" srcdoc="{H.escape(proto)}"></iframe></section>
+<div id="kal" class="phone">{KAL_HTML}</div></section>
 
 <section><div class="sec-h"><span class="n">2</span><h2>Shop im Winter-Look</h2></div>
 <p class="hint">Bilder wischen →, im Bild scrollen ↓</p>
@@ -123,6 +153,6 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <label><input type="checkbox">Mails 1–4 so einplanen</label>
 </div>
 <p class="hint">Schreib mir einfach „alles passt“ oder was geändert werden soll. Danach baue ich alles in der Vorschau, du bekommst einen Testlink, Start So 13.12.</p></section>
-</div></body></html>'''
+</div><script>{KAL_JS}</script></body></html>'''
 open('winter-uebersicht.html', 'w').write(page)
 print(len(page) // 1024, 'KB')
