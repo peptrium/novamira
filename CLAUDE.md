@@ -176,6 +176,8 @@ building a whole new page's rich layout from scratch.
      it's suggested once a relevant product is already in the cart.
   Remember the variable-product variation-ID gotcha above when wiring #3.
 
+- **2026-12-11: the user has NO wp-admin access for now — orders are managed through Claude.** Workflow: list open orders (`wc_get_orders` on-hold/processing/pending, skip `_sp_is_test`); "bezahlt" → `set_date_paid` + `update_status('processing')`; shipped → `sp_tracking_set_number($order,$nr,true)` (sets completed → completed mail with DHL link). The user sends DHL Privat screenshots (recipient + Sendungsnummer) → match by full billing/shipping name. Late shipment confirmations (paid + already shipped, customer got nothing): in ONE execute-php run disable `woocommerce_email_enabled_customer_processing_order`, override the completed subject ('Dein Paket ist unterwegs – sorry für die späte Info (Bestellung N)') + heading, and add the yellow apology box via `woocommerce_email_before_order_table` prio 1 (draft `drafts/versand-nachtrag-entwurf.png`, approved). Done for #3385–#3389, #3392–#3394 on 2026-12-11. Open: Memo/Mehmet Karacali (#3348/#3347, one parcel 358103470747) and 'Jessica Dully' (358103470668, no order found).
+
 ## Mu-plugins this session has directly read or modified
 
 (Not an exhaustive list of every file in `wp-content/mu-plugins/` — just the
