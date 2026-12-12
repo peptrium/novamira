@@ -52,7 +52,7 @@ WHY = ('<p><b>1 abgeholte Tür = 1 Schneeflocke.</b> Bestellst du mit einem Part
        '<table><tr><td>3 Flocken</td><td><b>Bac Water</b> gratis</td></tr><tr><td>5 Flocken</td><td><b>20 %</b> Januar-Guthaben</td></tr>'
        '<tr><td>7 Flocken</td><td><b>GHK-Cu 50 mg</b> gratis</td></tr><tr><td>10 Flocken</td><td><b>Wunschflasche</b> + 25 %</td></tr></table>'
        '<p>Die Geschenke kommen automatisch in deine nächste Bestellung ab 99 € (bis 31.1.). Die Wunschflasche suchst du dir im Warenkorb aus.</p>'
-       '<p><b>Januar-Guthaben:</b> 10 % vom Wert deiner Kalender-Bestellungen (14.–24.12.), ab 5 Flocken 20 %, ab 10 Flocken 25 % – max. 50 €. Kommt am 4.1. als Code per Mail, einlösbar bis 31.1. ab 100 € Bestellwert.</p>'
+       '<p><b>Januar-Guthaben:</b> 10 % vom Wert deiner Kalender-Bestellungen (13.–24.12.), ab 5 Flocken 20 %, ab 10 Flocken 25 % – max. 50 €. Kommt am 4.1. als Code per Mail, einlösbar bis 31.1. ab 100 € Bestellwert.</p>'
        '<p><b>Wo finde ich meine Flocken?</b> Hier im Kalender und in deinem Kundenkonto unter „Winterkalender“. Gespeichert werden sie mit deiner E-Mail – auf jedem Gerät gleich.</p>')
 body = re.sub(r'(<details class="why"><summary>.*?</summary><div>).*?(</div></details>)', lambda m: m.group(1) + WHY + m.group(2), body, count=1, flags=re.S)
 body = body.replace('Geschenk gilt bei Bestellung am selben Tag ab dem Mindestwert.', 'Das Geschenk gilt bei Bestellung am selben Tag ab 99 € Warenwert.')
@@ -102,7 +102,7 @@ function claim(v){const c=document.getElementById('claim'),b=document.getElement
  .catch(()=>{c.disabled=false;if(b)b.disabled=false;toast('Keine Verbindung – bitte nochmal.')})}
 """, js, count=1, flags=re.S)
 assert "function claim(v)" in js and "würde jetzt" not in js
-js += "\nif(!(window.SPWK||{}).tag){const s=document.createElement('div');s.className='soon';s.textContent='🔒 Der Kalender startet am Montag, 14.12. um 0 Uhr – Tür 14 wartet schon auf dich.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}"
+js += "\nif(!(window.SPWK||{}).tag){const s=document.createElement('div');s.className='soon';s.textContent='🔒 Der Kalender startet am Sonntag, 13.12. um 0 Uhr – Tür 13 wartet schon auf dich.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}"
 js += "\nif(((window.SPWK||{}).tag||0)>24){const s=document.createElement('div');s.className='soon';s.textContent='Der Winterkalender ist vorbei – danke fürs Mitmachen! Deine Flocken-Geschenke kannst du bis 31.1. einlösen.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}"
 frag = '<style id="sp-wk-css">' + C + '</style><div id="sp-wk">' + body + '</div><script>{' + js + '}</script>'
 open(os.path.join(H, 'kalender.html'), 'w').write(frag)

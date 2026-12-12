@@ -1,20 +1,21 @@
-# Klickbarer Prototyp v5: Adventskalender 14.–24.12. (Türen der Reihe nach, Größe je nach Geschenk, Gutschein-Türen, E-Mail erst beim Abholen) + Rubbel-Los mit 6 Feldern + Bonusfeld -> tuer-spiel.html
+# Klickbarer Prototyp v5: Adventskalender 13.–24.12. (Türen der Reihe nach, Größe je nach Geschenk, Gutschein-Türen, E-Mail erst beim Abholen) + Rubbel-Los mit 6 Feldern + Bonusfeld -> tuer-spiel.html
 import json, sys, random
 I = json.load(open(sys.argv[1]))
 
 # Tag, Geschenk, Bild oder Gutschein-Betrag, Mindestwert, Besonderheit, Form, Farbe, Größe, Rasterplatz (Spalte, Zeile)
 DOORS = [
-    ('14', 'Retatrutide 10 mg', 'reta', 99, 'Start', 'rect', 0, 'l', '1 / 3', '1'),
-    ('15', '10 € Gutschein', 10, 99, '', 'ball', 3, 's', '3', '1'),
-    ('16', 'MT-2', 'mt2', 99, '', 'star', 1, 'm', '1', '2'),
-    ('17', 'GHK-Cu 50 mg', 'ghk', 99, '', 'arch', 2, 'm', '2', '2'),
-    ('18', '10 € Gutschein', 10, 99, 'Last Call', 'circle', 4, 's', '3', '2'),
-    ('19', 'MOTS-c 10 mg', 'mots', 99, '', 'rect', 3, 'm', '1', '3'),
-    ('20', 'Retatrutide 20 mg', 'reta', 99, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
-    ('21', 'BPC-157', 'bpc', 99, '', 'ball', 0, 'm', '1', '4'),
-    ('22', '10 € Gutschein', 10, 99, '', 'star', 2, 's', '1', '5'),
-    ('23', 'Retatrutide 10 mg', 'reta', 99, '', 'gift', 4, 'l', '2 / 4', '5'),
-    ('24', 'GLOW 70 mg', 'glow', 99, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
+    ('13', 'GHK-Cu 50 mg', 'ghk', 99, 'Start', 'rect', 2, 'm', '1 / 4', '1'),
+    ('14', 'Retatrutide 10 mg', 'reta', 99, '', 'rect', 0, 'l', '1 / 3', '2'),
+    ('15', '10 € Gutschein', 10, 99, '', 'ball', 3, 's', '3', '2'),
+    ('16', 'MT-2', 'mt2', 99, '', 'star', 1, 'm', '1', '3'),
+    ('17', 'GHK-Cu 50 mg', 'ghk', 99, '', 'arch', 2, 'm', '2', '3'),
+    ('18', '10 € Gutschein', 10, 99, 'Last Call', 'circle', 4, 's', '3', '3'),
+    ('19', 'MOTS-c 10 mg', 'mots', 99, '', 'rect', 3, 'm', '1', '4'),
+    ('20', 'Retatrutide 20 mg', 'reta', 99, 'gold', 'house', 1, 'xl', '2 / 4', '4 / 6'),
+    ('21', 'BPC-157', 'bpc', 99, '', 'ball', 0, 'm', '1', '5'),
+    ('22', '10 € Gutschein', 10, 99, '', 'star', 2, 's', '1', '6'),
+    ('23', 'Retatrutide 10 mg', 'reta', 99, '', 'gift', 4, 'l', '2 / 4', '6'),
+    ('24', 'GLOW 70 mg', 'glow', 99, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '7 / 9'),
 ]
 ORDER = [d[0] for d in DOORS]
 TODAY = '16'  # Demo: 14 + 15 schon offen
@@ -145,11 +146,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 <canvas id="snow"></canvas><canvas id="fx"></canvas>
 <div class="wrap">
  <div class="hd"><div class="lg"><img src="__LOGO__"><b>PEPTRIUM</b></div><span>WINTERKALENDER</span></div>
- <div class="top"><div class="pill">14. – 24.12. · ADVENTSKALENDER</div>
+ <div class="top"><div class="pill">13. – 24.12. · ADVENTSKALENDER</div>
  <h1>Jeden Tag eine Tür.<br><span class="ice">Rubbel dein Geschenk frei.</span></h1>
  <p class="sub">Tür von heute öffnen, Los freirubbeln, Geschenk abholen. Je größer die Tür, desto größer das Geschenk.</p>
  <div class="hook">Ab 99 € steckt hinter jeder Tür dein Geschenk – ganze Flaschen oder Gutscheine. Eine Tür ist golden.</div></div>
- <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 Schneeflocken</b><small id="fls"></small></div><div class="pct" id="flp">10 %</div></div><div class="fl" id="fl"></div><div class="leg"></div><details class="why"><summary>Wofür sind Schneeflocken? <span>▾</span></summary><div><p><b>1 abgeholte Tür = 1 Schneeflocke.</b> Je mehr Flocken, desto mehr bekommst du im Januar zurück – als Guthaben auf deine Kalender-Bestellungen (14.–24.12.):</p><table><tr><td>0–4 Flocken</td><td><b>10 %</b> zurück</td></tr><tr><td>ab 5 Flocken</td><td><b>20 %</b> zurück</td></tr><tr><td>ab 10 Flocken</td><td><b>25 %</b> zurück</td></tr></table><p>Beispiel: 200 € bestellt + 5 Flocken = <b>40 € Guthaben</b> (max. 50 €).</p><p><b>Wo finde ich meine Flocken?</b> Hier im Kalender und in deinem Kundenkonto unter „Winterkalender“. Gespeichert werden sie mit deiner E-Mail – auf jedem Gerät gleich.</p><p><b>Wann bekomme ich das Guthaben?</b> Am 4.1. als Code per Mail und im Kundenkonto. Einmal einlösbar bis 31.1., ab 100 € Bestellwert.</p></div></details></div>
+ <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 Schneeflocken</b><small id="fls"></small></div><div class="pct" id="flp">10 %</div></div><div class="fl" id="fl"></div><div class="leg"></div><details class="why"><summary>Wofür sind Schneeflocken? <span>▾</span></summary><div><p><b>1 abgeholte Tür = 1 Schneeflocke.</b> Je mehr Flocken, desto mehr bekommst du im Januar zurück – als Guthaben auf deine Kalender-Bestellungen (13.–24.12.):</p><table><tr><td>0–4 Flocken</td><td><b>10 %</b> zurück</td></tr><tr><td>ab 5 Flocken</td><td><b>20 %</b> zurück</td></tr><tr><td>ab 10 Flocken</td><td><b>25 %</b> zurück</td></tr></table><p>Beispiel: 200 € bestellt + 5 Flocken = <b>40 € Guthaben</b> (max. 50 €).</p><p><b>Wo finde ich meine Flocken?</b> Hier im Kalender und in deinem Kundenkonto unter „Winterkalender“. Gespeichert werden sie mit deiner E-Mail – auf jedem Gerät gleich.</p><p><b>Wann bekomme ich das Guthaben?</b> Am 4.1. als Code per Mail und im Kundenkonto. Einmal einlösbar bis 31.1., ab 100 € Bestellwert.</p></div></details></div>
  <div class="scene" id="sc"><svg class="bg" viewBox="0 0 360 900" preserveAspectRatio="none" style="z-index:0">
   <g fill="#fff">__STARS__</g>
   <path d="M0 830 Q60 790 130 815 T260 805 T360 812 V900 H0Z" fill="#1A2E58"/>

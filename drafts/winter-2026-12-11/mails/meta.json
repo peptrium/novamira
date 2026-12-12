@@ -1,20 +1,20 @@
 {
  "teaser": {
-  "subject": "Morgen öffnet sich die erste Tür 🎄",
-  "preheader": "11 Türen bis Heiligabend – ab 99 € steckt hinter jeder ein Geschenk.",
-  "at": "2026-12-13T09:00:00Z",
+  "subject": "Heute Nacht öffnet sich die erste Tür 🎄",
+  "preheader": "12 Türen bis Heiligabend – ab 99 € steckt hinter jeder ein Geschenk.",
+  "at": "2026-12-12T17:00:00Z",
   "aud": "all",
-  "name": "Winterkalender 1 – Teaser (So 13.12. 10 Uhr)"
+  "name": "Winterkalender 1 – Teaser (Sa 12.12. 18 Uhr)"
  },
  "start": {
-  "subject": "Hinter Tür 14 steckt was 👀",
+  "subject": "Hinter Tür 13 steckt was 👀",
   "preheader": "Öffne sie heute – freirubbeln, Geschenk abholen. Ab 99 € gratis dabei.",
-  "at": "2026-12-14T09:00:00Z",
+  "at": "2026-12-13T09:00:00Z",
   "aud": "all_but_due",
-  "name": "Winterkalender 2 – Start (Mo 14.12. 10 Uhr)"
+  "name": "Winterkalender 2 – Start (So 13.12. 10 Uhr)"
  },
  "nachkauf": {
-  "subject": "Zeit für Nachschub? Tür 14 ist offen 🎄",
+  "subject": "Zeit für Nachschub? Tür 13 ist offen 🎄",
   "preheader": "Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.",
   "at": "2026-12-14T09:00:00Z",
   "aud": "due",

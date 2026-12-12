@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name: SP Winterkalender 2026
- * Description: (2026-12-12) Adventskalender 14.–24.12.: Seite /winterkalender/ (Tür öffnen, Los rubbeln, mit E-Mail abholen),
+ * Description: (2026-12-12) Adventskalender 13.–24.12.: Seite /winterkalender/ (Tür öffnen, Los rubbeln, mit E-Mail abholen),
  *   Tagesgeschenk ab 99 € Warenwert (Flasche als Gratis-Zeile bzw. 10-€-Gutschein als Gebühr), 0:30 Kulanz, 1 Geschenk pro Person/Tag
  *   (E-Mail + Adresse), Schneeflocken pro E-Mail (Tabelle wp_sp_wk: kind door|partner|r3|r7|r10),
  *   Partner-Code/-Link: im Kalender kein 10-%-Rabatt, dafür +1 Flocke pro bezahlter Bestellung (max 1/Tag),
- *   Flocken-Leiter: 3 = Bac Water, 7 = GHK-Cu 50 mg (Wunschflasche bei 10 folgt), Winter-Look (Leiste, Hero, Button, Warenkorb-Box).
- *   Vorschau (Tag simulieren, auch Warenkorb-Logik): /?sp_wk=vorschau&k=<sp_wkv_token>&tag=14..24 ; /?sp_wk=aus beendet.
+ *   Flocken-Leiter: 3 = Bac Water, 7 = GHK-Cu 50 mg 10 = Wunschflasche (Auswahl im Warenkorb), 5/10 Flocken = 20/25 % Januar-Guthaben (Codes am 4.1.), 19-Uhr-Erinnerung (Omnisend-Event sp_wk_erinnerung), Winter-Look (Leiste, Hero, Button, Warenkorb-Box).
+ *   Vorschau (Tag simulieren, auch Warenkorb-Logik): /?sp_wk=vorschau&k=<sp_wkv_token>&tag=12..24 (12 = Teaser) ; /?sp_wk=aus beendet.
  *   Quelle: drafts/winter-2026-12-11/shop/live.py (+ sp-winter.tpl.php). Spiel: mu-plugins/sp-winter/kalender.html.
  */
 if (!defined('ABSPATH')) exit;
@@ -26,17 +26,17 @@ function sp_wk_pv_day() {
     $c = isset($_COOKIE['sp_wk_pv']) ? (string) $_COOKIE['sp_wk_pv'] : '';
     if (preg_match('/^(\d{2})-([a-f0-9]{10})$/', $c, $m) && hash_equals(sp_wk_sig('wkpv' . $m[1], 10), $m[2])) {
         $d = (int) $m[1];
-        if ($d >= 13 && $d <= 25) return $d;
+        if ($d >= 12 && $d <= 25) return $d;
     }
     return 0;
 }
-/** 0 = vor dem Start, 14..24 = Kalendertag, 25 = vorbei. */
+/** 0 = vor dem Start, 13..24 = Kalendertag, 25 = vorbei. */
 function sp_wk_day() {
     $pv = sp_wk_pv_day();
-    if ($pv) return $pv === 13 ? 0 : $pv;
+    if ($pv) return $pv === 12 ? 0 : $pv;
     $n = sp_wk_now();
     $ymd = (int) $n->format('Ymd');
-    if ($ymd < 20261214) return 0;
+    if ($ymd < 20261213) return 0;
     if ($ymd > 20261224) return 25;
     return (int) $n->format('j');
 }
@@ -47,13 +47,13 @@ function sp_wk_grace_day() {
     if ((int) $n->format('G') !== 0 || (int) $n->format('i') >= 30) return 0;
     $y = (clone $n)->modify('-1 day');
     $ymd = (int) $y->format('Ymd');
-    return ($ymd >= 20261214 && $ymd <= 20261224) ? (int) $y->format('j') : 0;
+    return ($ymd >= 20261213 && $ymd <= 20261224) ? (int) $y->format('j') : 0;
 }
-function sp_wk_active() { $d = sp_wk_day(); return $d >= 14 && $d <= 24; }
+function sp_wk_active() { $d = sp_wk_day(); return $d >= 13 && $d <= 24; }
 
 function sp_wk_doors() {
     return [
-        14 => ['p', 65, 555, 'Retatrutide 10 mg'], 15 => ['v', 10, 0, '10-€-Gutschein'], 16 => ['p', 1053, 0, 'MT-2'],
+        13 => ['p', 68, 1011, 'GHK-Cu 50 mg'], 14 => ['p', 65, 555, 'Retatrutide 10 mg'], 15 => ['v', 10, 0, '10-€-Gutschein'], 16 => ['p', 1053, 0, 'MT-2'],
         17 => ['p', 68, 1011, 'GHK-Cu 50 mg'], 18 => ['v', 10, 0, '10-€-Gutschein'], 19 => ['p', 71, 0, 'MOTS-c 10 mg'],
         20 => ['p', 65, 556, 'Retatrutide 20 mg'], 21 => ['p', 428, 0, 'BPC-157'], 22 => ['v', 10, 0, '10-€-Gutschein'],
         23 => ['p', 65, 555, 'Retatrutide 10 mg'], 24 => ['p', 1055, 0, 'GLOW 70 mg'],
@@ -177,9 +177,9 @@ add_action('template_redirect', function () {
     global $wp_query;
     $wp_query->is_404 = false;
     status_header(200);
-    add_filter('pre_get_document_title', function () { return 'Winterkalender – 11 Türen bis Heiligabend | Peptrium'; }, 99);
+    add_filter('pre_get_document_title', function () { return 'Winterkalender – 12 Türen bis Heiligabend | Peptrium'; }, 99);
     add_action('wp_head', function () {
-        echo '<meta name="description" content="Der Peptrium-Winterkalender: vom 14. bis 24.12. jeden Tag eine Tür – Los freirubbeln, Geschenk abholen, ab 99 € gratis dabei.">';
+        echo '<meta name="description" content="Der Peptrium-Winterkalender: vom 13. bis 24.12. jeden Tag eine Tür – Los freirubbeln, Geschenk abholen, ab 99 € gratis dabei.">';
         echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap">';
     }, 5);
     $email = sp_wk_visitor_email();
@@ -204,7 +204,7 @@ add_action('wp_ajax_sp_wk_claim', 'sp_wk_ajax_claim');
 add_action('wp_ajax_nopriv_sp_wk_claim', 'sp_wk_ajax_claim');
 function sp_wk_ajax_claim() {
     $day = sp_wk_day();
-    if ($day < 14 || $day > 24) wp_send_json(['ok' => 0, 'msg' => 'Der Kalender ist gerade nicht geöffnet.']);
+    if ($day < 13 || $day > 24) wp_send_json(['ok' => 0, 'msg' => 'Der Kalender ist gerade nicht geöffnet.']);
     if (!empty($_POST['website'])) wp_send_json(['ok' => 0]);
     if (!wp_verify_nonce(isset($_POST['n']) ? (string) $_POST['n'] : '', 'sp_wk')) wp_send_json(['ok' => 0, 'msg' => 'Bitte lade die Seite neu und versuch es nochmal.']);
     if (isset($_POST['day']) && (int) $_POST['day'] !== $day) wp_send_json(['ok' => 0, 'msg' => 'Es ist schon ein neuer Tag – bitte lade die Seite neu.']);
@@ -249,7 +249,7 @@ function sp_wk_eligible() {
     $memo = false;
     $days = [];
     $d = sp_wk_day();
-    if ($d >= 14 && $d <= 24) $days[] = $d;
+    if ($d >= 13 && $d <= 24) $days[] = $d;
     $g = sp_wk_grace_day();
     if ($g) $days[] = $g;
     if (!$days) return null;
@@ -292,7 +292,7 @@ function sp_wk_reward_due($email) {
     }
     return $out;
 }
-function sp_wk_rewards_open() { $d = (int) sp_wk_now()->format('Ymd'); return ($d >= 20261214 && $d <= 20270131) || sp_wk_pv_day(); }
+function sp_wk_rewards_open() { $d = (int) sp_wk_now()->format('Ymd'); return ($d >= 20261213 && $d <= 20270131) || sp_wk_pv_day(); }
 
 /* Preis 0 VOR Mengenrabatt (20) und Geschenkstufen (30), damit sie nicht mitzählen */
 add_action('woocommerce_before_calculate_totals', function ($cart) {
@@ -311,12 +311,18 @@ add_action('woocommerce_before_calculate_totals', function ($cart) {
     if ($el && $el[1][0] === 'p' && $basis >= SP_WK_MIN) $want['g' . $el[0]] = [$el[1][1], $el[1][2], ['sp_wk_gift' => $el[0]]];
     if (sp_wk_rewards_open() && $basis >= SP_WK_MIN) {
         foreach (sp_wk_reward_due(sp_wk_cart_email()) as $k => $r) $want['r' . $k] = [$r[1], $r[2], ['sp_wk_reward' => $k]];
+        $pk = sp_wk_r10_pick();
+        if ($pk && sp_wk_r10_due(sp_wk_cart_email())) {
+            $pp = wc_get_product($pk);
+            if ($pp) $want['rr10'] = [$pp->get_parent_id() ?: $pk, $pp->get_parent_id() ? $pk : 0, ['sp_wk_reward' => 'r10']];
+        }
     }
     $have = [];
     foreach ($cart->get_cart() as $key => $it) {
         if (!sp_wk_is_line($it)) continue;
         $k = !empty($it['sp_wk_gift']) ? 'g' . $it['sp_wk_gift'] : 'r' . $it['sp_wk_reward'];
         if (!isset($want[$k]) || isset($have[$k])) { $cart->remove_cart_item($key); continue; }
+        if ($k === 'rr10' && (int) ($it['variation_id'] ?: $it['product_id']) !== (int) ($want[$k][1] ?: $want[$k][0])) { $cart->remove_cart_item($key); continue; }
         if ((int) $it['quantity'] !== 1) $cart->set_quantity($key, 1, false);
         $have[$k] = 1;
     }
@@ -344,7 +350,7 @@ add_action('woocommerce_cart_calculate_fees', function ($cart) {
 }, 40);
 add_filter('woocommerce_get_item_data', function ($d, $it) {
     if (!empty($it['sp_wk_gift'])) $d[] = ['key' => 'Geschenk', 'value' => '🎄 Winterkalender · Tür ' . (int) $it['sp_wk_gift']];
-    if (!empty($it['sp_wk_reward'])) $d[] = ['key' => 'Geschenk', 'value' => '❄ Schneeflocken-Geschenk'];
+    if (!empty($it['sp_wk_reward'])) $d[] = ['key' => 'Geschenk', 'value' => $it['sp_wk_reward'] === 'r10' ? '❄ Deine Wunschflasche (10 Flocken)' : '❄ Schneeflocken-Geschenk'];
     return $d;
 }, 10, 2);
 add_filter('woocommerce_cart_item_remove_link', function ($l, $key) {
@@ -373,7 +379,7 @@ function sp_wk_set_order_meta($order) {
     foreach (WC()->cart->get_cart() as $it) if (!empty($it['sp_wk_reward'])) $rw[] = $it['sp_wk_reward'];
     if ($rw) $order->update_meta_data('_sp_wk_rewards', implode(',', $rw));
     $d = sp_wk_day();
-    if ($d >= 14 && $d <= 24) $order->update_meta_data('_sp_wk_cal', (string) $d);
+    if ($d >= 13 && $d <= 24) $order->update_meta_data('_sp_wk_cal', (string) $d);
 }
 add_action('woocommerce_checkout_create_order', 'sp_wk_set_order_meta', 25);
 add_action('woocommerce_store_api_checkout_update_order_meta', 'sp_wk_set_order_meta', 25);
@@ -429,8 +435,8 @@ function sp_wk_partner_flake($order) {
     $loc = (new DateTime('@' . $d->getTimestamp()))->setTimezone(sp_wk_tz());
     $ymd = (int) $loc->format('Ymd');
     $pv = (int) $order->get_meta('_sp_wk_cal');
-    if ($ymd >= 20261214 && $ymd <= 20261224) $day = (int) $loc->format('j');
-    elseif ($pv >= 14 && $pv <= 24 && $order->get_meta('_sp_wk_pvtest')) $day = $pv;
+    if ($ymd >= 20261213 && $ymd <= 20261224) $day = (int) $loc->format('j');
+    elseif ($pv >= 13 && $pv <= 24 && $order->get_meta('_sp_wk_pvtest')) $day = $pv;
     else return;
     $partner = false;
     foreach ($order->get_coupon_codes() as $c) if (sp_wk_is_partner_code($c)) $partner = true;
@@ -447,14 +453,177 @@ function sp_wk_partner_flake($order) {
     $order->add_order_note('Winterkalender: Partner-Bestellung → +1 Schneeflocke (Tag ' . $day . ').');
 }
 
+
+/* ---------- Flocke 10: Wunschflasche (Auswahl im Warenkorb) ---------- */
+function sp_wk_r10_options() {
+    $o = get_transient('sp_wk_r10_opts_v1');
+    if (is_array($o)) return $o;
+    $o = [];
+    $pre = function_exists('sp_preorder_product_ids') ? array_map('intval', (array) sp_preorder_product_ids()) : [];
+    $ids = wc_get_products(['status' => 'publish', 'limit' => 80, 'return' => 'ids', 'visibility' => 'catalog', 'stock_status' => 'instock']);
+    foreach ($ids as $pid) {
+        $p = wc_get_product($pid);
+        if (!$p || in_array($pid, [729, 745, 817, 908, 74, 80, 393, 395, 396], true) || in_array($pid, $pre, true)) continue;
+        if (has_term(20, 'product_cat', $pid) || preg_match('/\bPen\b/i', $p->get_name())) continue;
+        if ($p->is_type('variable')) {
+            foreach ($p->get_children() as $vid) {
+                $v = wc_get_product($vid);
+                if (!$v || !$v->is_purchasable() || !$v->is_in_stock() || $v->get_status() !== 'publish') continue;
+                $at = implode(' ', array_map('strval', $v->get_variation_attributes()));
+                $o[$vid] = trim($p->get_name() . ' ' . preg_replace('/(\d)mg/i', '$1 mg', $at));
+            }
+        } elseif ($p->is_purchasable()) {
+            $o[$pid] = $p->get_name();
+        }
+    }
+    asort($o);
+    set_transient('sp_wk_r10_opts_v1', $o, 10 * MINUTE_IN_SECONDS);
+    return $o;
+}
+add_action('woocommerce_product_set_stock_status', function () { delete_transient('sp_wk_r10_opts_v1'); });
+add_action('save_post_product', function () { delete_transient('sp_wk_r10_opts_v1'); });
+function sp_wk_r10_due($email) {
+    global $wpdb;
+    if (!$email || !sp_wk_rewards_open() || sp_wk_flakes($email) < 10) return false;
+    $row = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . sp_wk_table() . " WHERE email=%s AND day=0 AND kind='r10'", $email));
+    return !($row && $row->order_id && !sp_wk_order_void($row->order_id));
+}
+function sp_wk_r10_pick() {
+    if (!function_exists('WC') || !WC()->session) return 0;
+    $id = (int) WC()->session->get('sp_wk_r10');
+    return ($id && isset(sp_wk_r10_options()[$id])) ? $id : 0;
+}
+add_action('wp_ajax_sp_wk_r10', 'sp_wk_ajax_r10');
+add_action('wp_ajax_nopriv_sp_wk_r10', 'sp_wk_ajax_r10');
+function sp_wk_ajax_r10() {
+    if (!function_exists('WC') || !WC()->session) wp_send_json(['due' => 0]);
+    $email = sp_wk_cart_email();
+    if (!sp_wk_r10_due($email)) wp_send_json(['due' => 0]);
+    $opts = sp_wk_r10_options();
+    if (isset($_POST['pick'])) {
+        $id = (int) $_POST['pick'];
+        if (!isset($opts[$id])) wp_send_json(['due' => 1, 'err' => 1]);
+        if (!WC()->session->has_session()) WC()->session->set_customer_session_cookie(true);
+        WC()->session->set('sp_wk_r10', $id);
+        if (WC()->cart) WC()->cart->calculate_totals();
+    }
+    $list = [];
+    foreach ($opts as $id => $l) $list[] = [$id, $l];
+    wp_send_json(['due' => 1, 'picked' => sp_wk_r10_pick(), 'opts' => $list, 'basis' => WC()->cart ? round(sp_wk_basis(WC()->cart), 2) : 0]);
+}
+
+/* ---------- Januar-Guthaben (10 % / ab 5 Flocken 20 % / ab 10 Flocken 25 %, max 50 €) ---------- */
+function sp_wk_jan_pct($flakes) { return $flakes >= 10 ? 25 : ($flakes >= 5 ? 20 : 10); }
+/** [email => ['sum'=>Warenwert, 'orders'=>[ids]]] aller bezahlten Kalender-Bestellungen 13.–24.12. */
+function sp_wk_jan_orders() {
+    $ids = wc_get_orders(['limit' => -1, 'return' => 'ids', 'status' => ['processing', 'completed'], 'meta_query' => [['key' => '_sp_wk_cal', 'compare' => 'EXISTS']]]);
+    $out = [];
+    foreach ($ids as $id) {
+        $o = wc_get_order($id);
+        if (!$o || $o->get_meta('_sp_is_test')) continue;
+        $e = sp_wk_norm($o->get_billing_email());
+        if (!is_email($e)) continue;
+        $sum = 0.0;
+        foreach ($o->get_items() as $it) {
+            if ($it->get_meta('Geschenk') || (int) $it->get_product_id() === 729) continue;
+            $sum += (float) $it->get_total() + (float) $it->get_total_tax();
+        }
+        foreach ($o->get_fees() as $f) if ((float) $f->get_total() < 0) $sum += (float) $f->get_total();
+        if (!isset($out[$e])) $out[$e] = ['sum' => 0.0, 'orders' => []];
+        $out[$e]['sum'] += max(0, $sum);
+        $out[$e]['orders'][] = $id;
+    }
+    return $out;
+}
+function sp_wk_jan_preview() {
+    $r = [];
+    foreach (sp_wk_jan_orders() as $e => $d) {
+        $f = sp_wk_flakes($e); $p = sp_wk_jan_pct($f);
+        $r[$e] = ['sum' => round($d['sum'], 2), 'flakes' => $f, 'pct' => $p, 'amount' => min(50, round($d['sum'] * $p / 100, 2))];
+    }
+    return $r;
+}
+/** Erstellt am 4.1. die Codes (WINTER-XXXXXX, fester Betrag, an die E-Mail gebunden, ab 100 €, bis 31.1.). */
+function sp_wk_jan_run() {
+    $map = (array) get_option('sp_wk_jan', []);
+    $exp = (new DateTime('2027-01-31 23:59:59', sp_wk_tz()))->getTimestamp();
+    foreach (sp_wk_jan_preview() as $e => $d) {
+        if (isset($map[$e]) || $d['amount'] < 1) continue;
+        $code = 'WINTER-' . strtoupper(wp_generate_password(6, false, false));
+        $c = new WC_Coupon();
+        $c->set_code($code); $c->set_discount_type('fixed_cart'); $c->set_amount($d['amount']);
+        $c->set_individual_use(false); $c->set_usage_limit(1); $c->set_usage_limit_per_user(1);
+        $c->set_email_restrictions([$e]); $c->set_minimum_amount(100); $c->set_date_expires($exp);
+        $c->set_excluded_product_ids([729]);
+        $c->update_meta_data('_sp_gutschrift', 1); $c->update_meta_data('_sp_wk_jan', $e);
+        $c->set_description('Winterkalender Januar-Guthaben ' . $d['pct'] . ' % von ' . $d['sum'] . ' €');
+        $cid = $c->save();
+        $map[$e] = ['id' => $cid, 'code' => $code, 'amount' => $d['amount'], 'pct' => $d['pct'], 'sent' => 0];
+        update_option('sp_wk_jan', $map, false);
+    }
+    if (get_option('sp_wk_jan_send') && function_exists('sp_os_event')) {
+        foreach ($map as $e => $m) {
+            if (!empty($m['sent'])) continue;
+            $ok = sp_os_event($e, 'sp_wk_guthaben', ['wk_code' => $m['code'], 'wk_betrag' => number_format($m['amount'], 2, ',', '.') . ' €', 'wk_prozent' => $m['pct'] . ' %', 'wk_bis' => '31.01.2027'], 'nonSubscribed');
+            if ($ok === true) { $map[$e]['sent'] = time(); update_option('sp_wk_jan', $map, false); }
+        }
+    }
+}
+add_action('sp_wk_jan_run', 'sp_wk_jan_run');
+add_action('init', function () {
+    if (get_option('sp_wk_jan_cron') === '1') return;
+    $ts = (new DateTime('2027-01-04 10:00:00', sp_wk_tz()))->getTimestamp();
+    if (!wp_next_scheduled('sp_wk_jan_run')) wp_schedule_single_event($ts, 'sp_wk_jan_run');
+    update_option('sp_wk_jan_cron', '1', false);
+});
+
+/* ---------- 19-Uhr-Erinnerung: heute reserviert, noch nicht bestellt ---------- */
+function sp_wk_door_img($door) {
+    if ($door[0] === 'p') {
+        $u = get_the_post_thumbnail_url($door[1], 'woocommerce_thumbnail');
+        if ($u) return $u;
+    }
+    return content_url('uploads/sp-email/nl-logo-88.png');
+}
+function sp_wk_abend_run($dry = false) {
+    global $wpdb;
+    $day = sp_wk_day();
+    if ($day < 13 || $day > 24) return [];
+    if (!$dry && !get_option('sp_wk_abend_on')) return [];
+    $doors = sp_wk_doors(); $door = $doors[$day];
+    $sent = (array) get_option('sp_wk_abend_sent', []);
+    $start = (new DateTime('today', sp_wk_tz()))->getTimestamp();
+    $rows = $wpdb->get_col($wpdb->prepare('SELECT email FROM ' . sp_wk_table() . " WHERE day=%d AND kind='door' AND order_id=0", $day));
+    $out = [];
+    foreach ($rows as $e) {
+        if (isset($sent[$day][$e])) continue;
+        $has = wc_get_orders(['limit' => 1, 'return' => 'ids', 'billing_email' => $e, 'date_created' => '>=' . $start, 'status' => ['pending', 'on-hold', 'processing', 'completed']]);
+        if ($has) continue;
+        $out[] = $e;
+        if ($dry) continue;
+        $props = ['kal_link' => home_url('/alle-produkte/'), 'kal_bild' => sp_wk_door_img($door), 'kal_tuer' => (string) $day, 'kal_geschenk' => $door[3]];
+        $ok = function_exists('sp_os_event') ? sp_os_event($e, 'sp_wk_erinnerung', $props, 'nonSubscribed') : false;
+        if ($ok === true) $sent[$day][$e] = time();
+    }
+    if (!$dry) update_option('sp_wk_abend_sent', $sent, false);
+    return $out;
+}
+add_action('sp_wk_abend', function () { sp_wk_abend_run(false); });
+add_action('init', function () {
+    if (wp_next_scheduled('sp_wk_abend')) return;
+    $t = new DateTime('today 19:00', sp_wk_tz());
+    if ($t->getTimestamp() <= time()) $t->modify('+1 day');
+    wp_schedule_event($t->getTimestamp(), 'daily', 'sp_wk_abend');
+});
+
 /* ---------- Seiten-Cache um Mitternacht leeren (Tageswechsel) ---------- */
 add_action('init', function () {
-    if (get_option('sp_wk_cron_v') === '1') return;
+    if (get_option('sp_wk_cron_v') === '2') return;
     for ($d = 13; $d <= 25; $d++) {
         $ts = (new DateTime(sprintf('2026-12-%02d 00:00:20', $d), sp_wk_tz()))->getTimestamp();
         if ($ts > time() && !wp_next_scheduled('sp_wk_purge', [$d])) wp_schedule_single_event($ts, 'sp_wk_purge', [$d]);
     }
-    update_option('sp_wk_cron_v', '1', false);
+    update_option('sp_wk_cron_v', '2', false);
 });
 add_action('sp_wk_purge', function () { update_option('sp_pc_gen', (int) get_option('sp_pc_gen') + 1); });
 
@@ -530,21 +699,21 @@ body.sp-cd-on #wk-fab,body.sp-bar-on #wk-fab{display:none}
 </style>
 <script id="sp-wk-js">
 (function(){var C=<?php echo wp_json_encode($cfg); ?>;
-function berlinDay(){try{var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value;});var ymd=+(o.year+o.month+o.day);if(ymd===20261213)return 13;if(ymd<20261213)return 0;if(ymd>20261224)return 25;return +o.day;}catch(e){return 0;}}
-var T=C.pv||berlinDay();if(T<13||T>24)return;var TEASER=T===13;
+function berlinDay(){try{var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value;});var ymd=+(o.year+o.month+o.day);if(ymd===20261212)return 12;if(ymd<20261212)return 0;if(ymd>20261224)return 25;return +o.day;}catch(e){return 0;}}
+var T=C.pv||berlinDay();if(T<12||T>24)return;var TEASER=T===12;
 function fm(n){return n.toFixed(2).replace('.',',')+' €';}
 function cdTxt(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.max(0,Math.floor((m-n)/1000));function p(v){return (v<10?'0':'')+v;}return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
 function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}
 function claimed(){return +ck('sp_wk_d')===T;}
-function pv(){if(!C.pv||document.getElementById('wk-pv'))return;var d=document.createElement('div');d.id='wk-pv';var g='';for(var i=13;i<=24;i++)g+='<a class="'+(i==T?'on':'')+'" href="'+C.base+i+(C.page?'&zu=kalender':'')+'">'+(i==13?'Vor':i+'.')+'</a>';
- d.innerHTML='<button type="button">❄ VORSCHAU · '+(TEASER?'13.12.':T+'.12.')+' ▾</button><div class="dd"><p>Tag simulieren (nur für dich, auch Warenkorb):</p><div class="g">'+g+'</div><a class="o" href="'+C.off+'">Vorschau beenden ✕</a></div>';document.body.appendChild(d);d.querySelector('button').onclick=function(){d.classList.toggle('on');};}
-function banner(){var tb=document.getElementById('sp-top-banner');if(!tb)return;tb.classList.add('wk');if(!tb.querySelector('.wk-tb')){var a=document.createElement('a');a.className='wk-tb';a.href='/winterkalender/';a.innerHTML=TEASER?'❄ <b>Morgen startet der Winterkalender</b> · 11 Türen →':'❄ <b>Tür '+T+' ist offen</b> · ab 99 € gratis →';tb.appendChild(a);}}
-function fab(){if(C.page||C.co||document.getElementById('wk-fab'))return;var a=document.createElement('a');a.id='wk-fab';a.href='/winterkalender/';a.innerHTML=TEASER?'<b>14</b><small>MORGEN</small>':'<b>'+T+'</b><small>ÖFFNEN</small>';a.setAttribute('aria-label','Winterkalender');document.body.appendChild(a);}
+function pv(){if(!C.pv||document.getElementById('wk-pv'))return;var d=document.createElement('div');d.id='wk-pv';var g='';for(var i=12;i<=24;i++)g+='<a class="'+(i==T?'on':'')+'" href="'+C.base+i+(C.page?'&zu=kalender':'')+'">'+(i==12?'Vor':i+'.')+'</a>';
+ d.innerHTML='<button type="button">❄ VORSCHAU · '+(TEASER?'12.12.':T+'.12.')+' ▾</button><div class="dd"><p>Tag simulieren (nur für dich, auch Warenkorb):</p><div class="g">'+g+'</div><a class="o" href="'+C.off+'">Vorschau beenden ✕</a></div>';document.body.appendChild(d);d.querySelector('button').onclick=function(){d.classList.toggle('on');};}
+function banner(){var tb=document.getElementById('sp-top-banner');if(!tb)return;tb.classList.add('wk');if(!tb.querySelector('.wk-tb')){var a=document.createElement('a');a.className='wk-tb';a.href='/winterkalender/';a.innerHTML=TEASER?'❄ <b>Morgen startet der Winterkalender</b> · 12 Türen →':'❄ <b>Tür '+T+' ist offen</b> · ab 99 € gratis →';tb.appendChild(a);}}
+function fab(){if(C.page||C.co||document.getElementById('wk-fab'))return;var a=document.createElement('a');a.id='wk-fab';a.href='/winterkalender/';a.innerHTML=TEASER?'<b>13</b><small>MORGEN</small>':'<b>'+T+'</b><small>ÖFFNEN</small>';a.setAttribute('aria-label','Winterkalender');document.body.appendChild(a);}
 function snow(cv){var x=cv.getContext('2d'),k=devicePixelRatio||1,f=[];function rs(){cv.width=cv.offsetWidth*k;cv.height=cv.offsetHeight*k;f=[];for(var i=0;i<46;i++)f.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.8+.6)*k,v:(Math.random()*.5+.2)*k,o:Math.random()*.6+.25});}rs();addEventListener('resize',rs);
  (function a(){x.clearRect(0,0,cv.width,cv.height);f.forEach(function(p){p.y+=p.v;p.x+=Math.sin(p.y/40)*.3;if(p.y>cv.height){p.y=-4;p.x=Math.random()*cv.width;}x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='#fff';x.fill();});requestAnimationFrame(a);})();}
-function heroHtml(){var n=TEASER?14:T,gold=T==20,xmas=T==24;var h1=TEASER?'Ab morgen:<br><span>11 Türen bis Heiligabend.</span>':(xmas||gold?'Heute öffnest du':'Hinter Tür '+T)+'<br><span>'+(xmas?'die letzte Tür.':gold?'die goldene Tür.':'wartet dein Geschenk.')+'</span>';
- var cta=TEASER?'Kalender ansehen →':'Tür '+T+' öffnen 🎁',cd=TEASER?'Tür 14 öffnet sich um 0 Uhr':'Nur heute · noch <b class="c">'+cdTxt()+'</b>';
- return '<canvas></canvas><div class="in"><div><span class="pl">❄ WINTERKALENDER · 14.–24.12.</span><h2>'+h1+'</h2><div class="sb">Jeden Tag eine Tür: öffnen, Los freirubbeln, Geschenk abholen – ab 99 € Bestellwert gratis dabei.</div><div class="bt"><a class="cta" href="/winterkalender/">'+cta+'</a><div class="cd">'+cd+'</div><div class="fk">❄ Schneeflocken sammeln → Extra-Geschenke bis zur Wunschflasche</div></div></div>'
+function heroHtml(){var n=TEASER?13:T,gold=T==20,xmas=T==24;var h1=TEASER?'Ab morgen:<br><span>12 Türen bis Heiligabend.</span>':(xmas||gold?'Heute öffnest du':'Hinter Tür '+T)+'<br><span>'+(xmas?'die letzte Tür.':gold?'die goldene Tür.':'wartet dein Geschenk.')+'</span>';
+ var cta=TEASER?'Kalender ansehen →':'Tür '+T+' öffnen 🎁',cd=TEASER?'Tür 13 öffnet sich um 0 Uhr':'Nur heute · noch <b class="c">'+cdTxt()+'</b>';
+ return '<canvas></canvas><div class="in"><div><span class="pl">❄ WINTERKALENDER · 13.–24.12.</span><h2>'+h1+'</h2><div class="sb">Jeden Tag eine Tür: öffnen, Los freirubbeln, Geschenk abholen – ab 99 € Bestellwert gratis dabei.</div><div class="bt"><a class="cta" href="/winterkalender/">'+cta+'</a><div class="cd">'+cd+'</div><div class="fk">❄ Schneeflocken sammeln → Extra-Geschenke bis zur Wunschflasche</div></div></div>'
  +'<div class="sc"><img class="va" src="'+C.v1+'" alt=""><img class="vb" src="'+C.v2+'" alt=""><div class="dr"><i></i><b>'+n+'</b></div><div class="hl2"></div><div class="hl"></div></div></div>';}
 function heroM(){if(!C.home)return;var h=document.querySelector('.sp-hero2');if(!h||h.offsetParent===null)return;var w=h.querySelector('.sp-hero2-img-wrap');if(!w)return;h.classList.add('wk');var x=w.querySelector('.wkh');
  if(!x){x=document.createElement('div');x.className='wkh';x.innerHTML=heroHtml();var sc=x.querySelector('.sc'),bt=x.querySelector('.bt');x.querySelector('.in').appendChild(sc);x.querySelector('.in').appendChild(bt);
@@ -572,7 +741,17 @@ function drawer(){if(TEASER)return;var dr=document.getElementById('sp-cart-drawe
  else h='<div class="r"><span class="n">'+T+'</span><span class="t">Noch '+fm(C.min-sum)+' bis zu deinem Geschenk<small>Ab 99 € ist das Geschenk hinter Tür '+T+' gratis dabei.</small></span>'+(cl?'':'<a href="/winterkalender/">Tür öffnen</a>')+'</div>';
  h+='<div class="bar"><i style="width:'+(got?100:pc).toFixed(0)+'%"></i></div>';
  box.classList.toggle('ok',got||ok);if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;}}
-function run(){try{pv();banner();fab();heroD();heroM();strip();buybox();drawer();}catch(e){}}
+var R10=null,r10t=0;function r10(){var dr=document.getElementById('sp-cart-drawer');if(!dr||!document.body.classList.contains('sp-cd-on'))return;var it=document.getElementById('sp-cd-items');if(!it)return;
+ if(!R10||Date.now()-r10t>20000){if(r10t&&Date.now()-r10t<3000)return;r10t=Date.now();fetch('/wp-admin/admin-ajax.php',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'sp_wk_r10'})}).then(function(r){return r.json();}).then(function(j){R10=j;r10t=Date.now();r10draw();}).catch(function(){});return;}r10draw();}
+function r10draw(){var dr=document.getElementById('sp-cart-drawer');if(!dr)return;var b=dr.querySelector('.wk-r10');if(!R10||!R10.due){if(b)b.remove();return;}var it=document.getElementById('sp-cd-items');
+ if(!b){b=document.createElement('div');b.className='wk-cbox ok wk-r10';it.parentNode.insertBefore(b,it.nextSibling);}
+ var o=R10.opts.map(function(x){return '<option value="'+x[0]+'"'+(x[0]==R10.picked?' selected':'')+'>'+x[1]+'</option>';}).join('');
+ var h='<div class="r"><span class="n">❄</span><span class="t">'+(R10.picked?'✓ Wunschflasche gewählt':'Du hast 10 Schneeflocken!')+'<small>'+(R10.picked?(R10.basis>=C.min?'Liegt gratis in deinem Warenkorb.':'Kommt ab 99 € Warenwert gratis dazu.'):'Such dir eine Flasche aus – sie kommt ab 99 € gratis dazu.')+'</small></span></div>'
+  +'<div style="display:flex;gap:8px;margin-top:10px"><select class="wk-r10s" style="flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid #2B4479;background:#0B1630;color:#fff;padding:0 10px;font:600 13px Inter,sans-serif">'+(R10.picked?'':'<option value="">Flasche wählen …</option>')+o+'</select><button type="button" class="wk-r10b" style="height:40px;border-radius:10px;border:0;background:#F2D08A;color:#1A1205;font:800 13px Inter,sans-serif;padding:0 14px;box-shadow:none">'+(R10.picked?'Ändern':'Übernehmen')+'</button></div>';
+ if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h;b.querySelector('.wk-r10b').onclick=function(){var v=b.querySelector('.wk-r10s').value;if(!v)return;this.disabled=true;
+  fetch('/wp-admin/admin-ajax.php',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'sp_wk_r10',pick:v})}).then(function(r){return r.json();}).then(function(j){R10=j;r10t=Date.now();b.dataset.h='';r10draw();if(window.jQuery)jQuery(document.body).trigger('added_to_cart',[{},'',null]);}).catch(function(){});};}}
+if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart',function(){r10t=Date.now()-17000;});
+function run(){try{pv();banner();fab();heroD();heroM();strip();buybox();drawer();r10();}catch(e){}}
 run();document.addEventListener('DOMContentLoaded',run);setInterval(run,800);
 })();
 </script>

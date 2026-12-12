@@ -24,9 +24,9 @@ def logo(): return f'<img src="{LOGO}" width="44" height="44" alt="Peptrium" sty
 # Kopf als ECHTER Text (sofort sichtbar), nur die Szene darunter ist ein kleines Bild.
 HB = '#0B1630'
 HEADS = {
-    'teaser': ('WINTERKALENDER', 'AB MORGEN · MO 14.12.', '11 Türen.', '11 Geschenke.', '#CFE0FF', 'Ab 99 € steckt hinter jeder Tür eine ganze Flasche oder ein Gutschein.'),
-    'start': ('TÜR 14 · HEUTE', 'TÜR 14 IST OFFEN', 'Hinter Tür 14', 'steckt was.', '#F2D08A', 'Öffne sie, rubbel dein Los frei und hol dir dein Geschenk.'),
-    'nachkauf': ('NACHBESTELLEN', 'TÜR 14 · AB 99 €', 'Zeit für', 'Nachschub?', '#CFE0FF', 'Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.'),
+    'teaser': ('WINTERKALENDER', 'AB MORGEN · SO 13.12.', '12 Türen.', '12 Geschenke.', '#CFE0FF', 'Ab 99 € steckt hinter jeder Tür eine ganze Flasche oder ein Gutschein.'),
+    'start': ('TÜR 13 · HEUTE', 'TÜR 13 IST OFFEN', 'Hinter Tür 13', 'steckt was.', '#F2D08A', 'Öffne sie, rubbel dein Los frei und hol dir dein Geschenk.'),
+    'nachkauf': ('NACHBESTELLEN', 'TÜR 13 · AB 99 €', 'Zeit für', 'Nachschub?', '#CFE0FF', 'Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.'),
     'code': ('DEIN CODE', 'GILT BIS 3.1.', 'Dein Code', 'wartet noch.', '#CFE0FF', '10 % auf deine erste Bestellung – plus das Geschenk hinter der Tür.'),
     'abend': ('TÜR VON HEUTE', 'NOCH BIS MITTERNACHT', 'Dein Geschenk', 'wartet noch.', '#F2D08A', 'Du hast es heute reserviert – um 0 Uhr öffnet sich die nächste Tür.'),
 }
@@ -44,7 +44,7 @@ def head(k, link):
            f'<span style="display:inline-block;border:1px solid #8A7444;border-radius:999px;padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:.24em;color:#F2D08A;">❄&nbsp; {pill}</span>'
            f'<div style="font-size:38px;line-height:1.04;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;margin-top:18px;">{l1}<br><span style="color:{c2};">{l2}</span></div>'
            f'<div style="font-size:15px;line-height:1.5;color:#C9D6EE;margin:12px auto 0;max-width:320px;">{sub}</div></td></tr>')
-    sc = img(f'nl-wk3-{k}.jpg', link, l1 + ' ' + l2, TH['dark']) if k in SCENE else ''
+    sc = img(f'nl-wk5-{k}.jpg', link, l1 + ' ' + l2, TH['dark']) if k in SCENE else ''
     return top + txt + sc
 # Bilder: 800 px breit, JPEG q72 (≈50–80 KB). Zelle in Bildfarbe + feste Höhe -> kein weißes Aufblitzen, kein Springen beim Laden.
 IMGH = {}
@@ -53,7 +53,7 @@ try:
     for _k in ['teaser', 'start', 'nachkauf', 'abend', 'strip']:
         _f = 'strip' if _k == 'strip' else 's-' + _k
         _w, _h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hero', _f + '.png')).size
-        IMGH[('nl-wk2-' if _k == 'strip' else 'nl-wk3-') + _k + '.jpg'] = round(_h * 600 / _w)
+        IMGH[('nl-wk2-' if _k == 'strip' else 'nl-wk5-') + _k + '.jpg'] = round(_h * 600 / _w)
 except Exception:
     pass
 def img(name, link, alt, th): return f'<tr><td bgcolor="#0B1630" style="padding:0;line-height:0;background:#0B1630;"><a href="{link}" style="display:block;line-height:0;"><img src="{E}{name}" width="600"{(" height=%d" % IMGH[name]) if name in IMGH else ""} alt="{alt}" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#0B1630;"></a></td></tr>'
@@ -98,7 +98,7 @@ def info(th, txt): return f'<div style="font-family:{F};font-size:13.5px;line-he
 def m_teaser():
     th = TH['dark']; c = 'winter-teaser'; L = utm(K, c)
     return th, L, (
-        R(H('Morgen geht’s los.', th, 23, 'center') + P('Vom <b style="color:#fff">14. bis 24. Dezember</b> öffnet sich jeden Tag eine Tür. Dahinter: ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, GLOW – oder ein Gutschein. '
+        R(H('Morgen geht’s los.', th, 23, 'center') + P('Vom <b style="color:#fff">13. bis 24. Dezember</b> öffnet sich jeden Tag eine Tür. Dahinter: ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, GLOW – oder ein Gutschein. '
             '<b style="color:#fff">Ab 99 € Bestellwert</b> ist das Geschenk von heute gratis dabei.', th), '26px 24px 6px', th)
         + img('nl-wk4-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(EY('SO FUNKTIONIERT’S', th) + steps(th, [('Tür von heute öffnen', 'Auf peptrium.com/winterkalender – antippen, dann geht sie auf.'),
@@ -108,15 +108,15 @@ def m_teaser():
         + R(flakes(th), '14px 20px 6px', th)
         + R(info(th, '<b style="color:#fff">Vor Heiligabend da:</b> Bestellungen bis Fr 18.12. sind sicher rechtzeitig bei dir – Versand in 2 Werktagen, diskret verpackt.'), '20px 24px 6px', th)
         + R(btn('Kalender ansehen →', L, th), '20px 22px 8px', th)
-        + R(P('Tür 14 öffnet sich morgen um 0 Uhr.', th, 12.5, c=th['mu']), '6px 24px 26px', th))
+        + R(P('Tür 13 öffnet sich heute Nacht um 0 Uhr.', th, 12.5, c=th['mu']), '6px 24px 26px', th))
 
 
 def m_start():
     th = TH['dark']; c = 'winter-start'; L = utm(K, c)
     return th, L, (
-        R(P('Der Winterkalender ist offen. Hinter <b style="color:#fff">Tür 14</b> wartet heute ein Geschenk auf dich – was es ist, siehst du erst beim Freirubbeln. '
+        R(P('Der Winterkalender ist offen. Hinter <b style="color:#fff">Tür 13</b> wartet heute ein Geschenk auf dich – was es ist, siehst du erst beim Freirubbeln. '
             '<b style="color:#fff">Bestellst du heute ab 99 €</b>, ist es automatisch mit im Paket.', th), '26px 24px 6px', th)
-        + R(btn('Tür 14 öffnen 🎁', L, th), '18px 22px 6px', th)
+        + R(btn('Tür 13 öffnen 🎁', L, th), '18px 22px 6px', th)
         + R(P('Nur heute bis 23:59 – morgen wartet Tür 15.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
         + img('nl-wk4-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(flakes(th), '18px 20px 6px', th)
@@ -135,7 +135,7 @@ def m_nachkauf():
             f'<div style="font-size:13px;color:#9FB2D3;margin-top:3px;">[[contact.custom_properties.nachkauf_info_1]]</div>'
             f'<a href="{L}" style="display:inline-block;margin-top:12px;background:#FFFFFF;color:#0B1630;text-decoration:none;font-size:14px;font-weight:800;padding:11px 16px;border-radius:999px;">Nochmal bestellen →</a></td></tr></table>')
     rows = ''.join(f'<tr><td width="38" valign="top" style="padding:11px 0;border-bottom:1px solid {th["line"]};font-size:20px;">{e}</td><td style="padding:11px 0;border-bottom:1px solid {th["line"]};font-family:{F};text-align:left;"><div style="font-size:14.5px;font-weight:700;color:{th["fg"]};">{a}</div><div style="font-size:12.5px;color:{th["mu"]};">{b}</div></td></tr>'
-                   for e, a, b in [('🎄', 'Tür 14: ein Geschenk gratis', 'ab 99 € Bestellwert – Tür öffnen, freirubbeln, abholen'),
+                   for e, a, b in [('🎄', 'Tür 13: ein Geschenk gratis', 'ab 99 € Bestellwert – Tür öffnen, freirubbeln, abholen'),
                                    ('❄️', 'Schneeflocken sammeln', 'ab 3 Flocken Extra-Geschenke, ab 10 eine Wunschflasche'),
                                    ('🚚', 'Gratisversand ab 150 €', 'in 2 Werktagen bei dir, diskret verpackt')])
     return th, L, (
@@ -143,7 +143,7 @@ def m_nachkauf():
         + R(prod, '14px 20px 6px', th)
         + R(EY('DAZU BEKOMMST DU HEUTE', th) + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows}</table>', '20px 22px 6px', th)
         + R(btn('Jetzt nachbestellen →', L, th), '20px 22px 8px', th)
-        + R(f'<a href="{utm(K, c)}" style="font-family:{F};font-size:14px;font-weight:700;color:{th["fg"]};">Erst Tür 14 öffnen 🎁</a>', '10px 24px 6px', th, 'center')
+        + R(f'<a href="{utm(K, c)}" style="font-family:{F};font-size:14px;font-weight:700;color:{th["fg"]};">Erst Tür 13 öffnen 🎁</a>', '10px 24px 6px', th, 'center')
         + R(P('Bei Vorkasse zählt das Bestelldatum – überweisen kannst du danach.', th, 12.5, c=th['mu']), '10px 24px 26px', th))
 
 
@@ -185,9 +185,9 @@ def m_abend():
 
 
 MAILS = {
-    'teaser': (m_teaser, 'Morgen öffnet sich die erste Tür 🎄', '11 Türen bis Heiligabend – ab 99 € steckt hinter jeder ein Geschenk.', '2026-12-13T09:00:00Z', 'all', 'Winterkalender 1 – Teaser (So 13.12. 10 Uhr)'),
-    'start': (m_start, 'Hinter Tür 14 steckt was 👀', 'Öffne sie heute – freirubbeln, Geschenk abholen. Ab 99 € gratis dabei.', '2026-12-14T09:00:00Z', 'all_but_due', 'Winterkalender 2 – Start (Mo 14.12. 10 Uhr)'),
-    'nachkauf': (m_nachkauf, 'Zeit für Nachschub? Tür 14 ist offen 🎄', 'Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.', '2026-12-14T09:00:00Z', 'due', 'Winterkalender 3 – Nachkauf fällige Kunden (Mo 14.12. 10 Uhr)'),
+    'teaser': (m_teaser, 'Heute Nacht öffnet sich die erste Tür 🎄', '12 Türen bis Heiligabend – ab 99 € steckt hinter jeder ein Geschenk.', '2026-12-12T17:00:00Z', 'all', 'Winterkalender 1 – Teaser (Sa 12.12. 18 Uhr)'),
+    'start': (m_start, 'Hinter Tür 13 steckt was 👀', 'Öffne sie heute – freirubbeln, Geschenk abholen. Ab 99 € gratis dabei.', '2026-12-13T09:00:00Z', 'all_but_due', 'Winterkalender 2 – Start (So 13.12. 10 Uhr)'),
+    'nachkauf': (m_nachkauf, 'Zeit für Nachschub? Tür 13 ist offen 🎄', 'Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.', '2026-12-14T09:00:00Z', 'due', 'Winterkalender 3 – Nachkauf fällige Kunden (Mo 14.12. 10 Uhr)'),
     'code': (m_code, 'Dein 10-%-Code gilt jetzt bis 3.1.', 'Noch nicht eingelöst – und der Winterkalender legt ein Geschenk obendrauf.', '2026-12-15T17:00:00Z', 'nobuy', 'Winterkalender 4 – Code verlängert (Di 15.12. 18 Uhr)'),
     'abend': (m_abend, 'Dein Geschenk wartet nur noch bis Mitternacht ⏳', 'Heute reserviert – bis 23:59 bestellen, dann ist es mit im Paket.', 'automation 19:00', 'event', 'Winterkalender – Erinnerung 19 Uhr (Automation)'),
 }
@@ -203,7 +203,7 @@ if __name__ == '__main__':
         body = wrap(head(k, L) + rows, th)
         open(k + '.body', 'w').write(body)
         meta[k] = dict(subject=s, preheader=ph, at=at, aud=aud, name=nm)
-        prev = body.replace(f'{E}nl-wk3-{k}.jpg', f'hero/s-{k}.png').replace(LOGO, 'hero/logo.png').replace(f'{E}nl-wk4-strip.jpg', 'hero/strip.png')
+        prev = body.replace(f'{E}nl-wk5-{k}.jpg', f'hero/s-{k}.png').replace(LOGO, 'hero/logo.png').replace(f'{E}nl-wk4-strip.jpg', 'hero/strip.png')
         for a, b in SAMPLE.items(): prev = prev.replace(a, b)
         open(f'm-{k}.html', 'w').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0;background:%s">'
                                         '<div style="background:#fff;padding:12px 16px;border-bottom:1px solid #e5e5e5;font:14px -apple-system,Inter"><b>Peptrium</b><div style="font-weight:700;margin-top:3px">%s</div><div style="color:#6b7076;font-size:13px">%s</div></div>%s</body>' % (th['bg'], s, ph, prev))
