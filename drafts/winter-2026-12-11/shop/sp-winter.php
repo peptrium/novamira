@@ -664,7 +664,7 @@ add_action('wp_footer', function () {
 .wkh .cta,.wkh .cta:hover{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;background:linear-gradient(90deg,#F7DE9E,#E7B85A);color:#2A1C05!important;font:800 16px/1 Sora,sans-serif;text-decoration:none!important;max-width:420px;margin:0 auto}
 .wkh .cd{font:600 12.5px/1 Sora,sans-serif;color:#9FB2D3;margin-top:13px;font-variant-numeric:tabular-nums}.wkh .cd b{color:#fff}
 .wkh .fk{font:500 12.5px/1.45 Sora,sans-serif;color:#B9CCEE;margin-top:10px}
-.wkh.wkd{min-height:0;padding-top:46px}.wkh.wkd .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:40px;text-align:left}
+.wkh.wkd{min-height:0;padding-top:178px;padding-bottom:34px}.wkh.wkd .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:40px;text-align:left}
 .wkh.wkd .in>div:first-child{flex:1}.wkh.wkd .sb{margin-left:0}.wkh.wkd .sc{flex:0 0 420px;height:340px}.wkh.wkd .bt{background:none;margin:22px 0 0;padding:0}.wkh.wkd .cta{margin:0;max-width:340px}
 .wkh.wkd h2{font-size:58px!important}
 .sp-hero2.wk .sp-hero2-img-wrap>picture,.sp-hero2.wk .sp-hero2-text,.sp-hero2.wk .sp-hero2-cta-wrap{display:none!important}

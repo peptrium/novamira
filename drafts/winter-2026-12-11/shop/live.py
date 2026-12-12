@@ -104,9 +104,14 @@ function claim(v){const c=document.getElementById('claim'),b=document.getElement
 assert "function claim(v)" in js and "würde jetzt" not in js
 js += "\nif(!(window.SPWK||{}).tag){const s=document.createElement('div');s.className='soon';s.textContent='🔒 Der Kalender startet am Sonntag, 13.12. um 0 Uhr – Tür 13 wartet schon auf dich.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}"
 js += "\nif(((window.SPWK||{}).tag||0)>24){const s=document.createElement('div');s.className='soon';s.textContent='Der Winterkalender ist vorbei – danke fürs Mitmachen! Deine Flocken-Geschenke kannst du bis 31.1. einlösen.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}"
+js = js.replace("function rs(){sc0.width=innerWidth*devicePixelRatio;sc0.height=innerHeight*devicePixelRatio;fl=Array.from({length:70}", "function rs(){const k=Math.min(devicePixelRatio,2),hh=Math.min(sc0.offsetHeight||innerHeight,6000);sc0.width=(sc0.offsetWidth||innerWidth)*k;sc0.height=hh*k;fl=Array.from({length:Math.round(70*hh/innerHeight)}")
+assert "hh=Math.min" in js
+js += "\nsetTimeout(rs,1200);addEventListener('load',rs);"
 frag = '<style id="sp-wk-css">' + C + '</style><div id="sp-wk">' + body + '</div><script>{' + js + '}</script>'
 open(os.path.join(H, 'kalender.html'), 'w').write(frag)
 
 PHP = open(os.path.join(H, 'sp-winter.tpl.php')).read().replace('/*LOOKCSS*/', LOOKCSS)
+assert '.wkh.wkd{min-height:0;padding-top:46px}' in PHP
+PHP = PHP.replace('.wkh.wkd{min-height:0;padding-top:46px}', '.wkh.wkd{min-height:0;padding-top:178px;padding-bottom:34px}')
 open(os.path.join(H, 'sp-winter.php'), 'w').write(PHP)
 print('ok', len(frag), len(PHP))

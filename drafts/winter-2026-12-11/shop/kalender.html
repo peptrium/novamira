@@ -139,7 +139,7 @@ let tt;window.toast=function(s){const t=document.getElementById('t');t.textConte
 setInterval(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1000);const p=v=>String(v).padStart(2,'0');
  document.getElementById('cd').textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)},1000);
 const sc0=document.getElementById('snow'),sx=sc0.getContext('2d');let fl=[];
-function rs(){sc0.width=innerWidth*devicePixelRatio;sc0.height=innerHeight*devicePixelRatio;fl=Array.from({length:70},()=>({x:Math.random()*sc0.width,y:Math.random()*sc0.height,r:(Math.random()*2+.6)*devicePixelRatio,v:(Math.random()*.6+.25)*devicePixelRatio,o:Math.random()*.6+.25}))}
+function rs(){const k=Math.min(devicePixelRatio,2),hh=Math.min(sc0.offsetHeight||innerHeight,6000);sc0.width=(sc0.offsetWidth||innerWidth)*k;sc0.height=hh*k;fl=Array.from({length:Math.round(70*hh/innerHeight)},()=>({x:Math.random()*sc0.width,y:Math.random()*sc0.height,r:(Math.random()*2+.6)*devicePixelRatio,v:(Math.random()*.6+.25)*devicePixelRatio,o:Math.random()*.6+.25}))}
 rs();addEventListener('resize',rs);
 (function sn(){sx.clearRect(0,0,sc0.width,sc0.height);for(const f of fl){f.y+=f.v;f.x+=Math.sin(f.y/40)*.3;if(f.y>sc0.height){f.y=-5;f.x=Math.random()*sc0.width}sx.globalAlpha=f.o;sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fillStyle='#fff';sx.fill()}requestAnimationFrame(sn)})();
 const fc=document.getElementById('fx'),fx=fc.getContext('2d');let P=[];
@@ -153,4 +153,5 @@ function confetti(){const k=devicePixelRatio,cols=['#F2D08A','#FFFFFF','#9CC3FF'
 }
 
 if(!(window.SPWK||{}).tag){const s=document.createElement('div');s.className='soon';s.textContent='🔒 Der Kalender startet am Sonntag, 13.12. um 0 Uhr – Tür 13 wartet schon auf dich.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}
-if(((window.SPWK||{}).tag||0)>24){const s=document.createElement('div');s.className='soon';s.textContent='Der Winterkalender ist vorbei – danke fürs Mitmachen! Deine Flocken-Geschenke kannst du bis 31.1. einlösen.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}}</script>
+if(((window.SPWK||{}).tag||0)>24){const s=document.createElement('div');s.className='soon';s.textContent='Der Winterkalender ist vorbei – danke fürs Mitmachen! Deine Flocken-Geschenke kannst du bis 31.1. einlösen.';const t=document.querySelector('#sp-wk .top');if(t)t.appendChild(s)}
+setTimeout(rs,1200);addEventListener('load',rs);}</script>
