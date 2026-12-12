@@ -84,11 +84,11 @@ def steps(th, items):
 def flakes(th):
     rows = ''.join(f'<tr><td style="padding:7px 0;border-bottom:1px solid {th["line"]};font-family:{F};font-size:13.5px;color:{th["lt"]};text-align:left;">{a}</td>'
                    f'<td align="right" style="padding:7px 0;border-bottom:1px solid {th["line"]};font-family:{F};font-size:14px;font-weight:800;color:{th["ac"]};">{b}</td></tr>'
-                   for a, b in [('0–4 Schneeflocken', '10 % zurück'), ('ab 5 Schneeflocken', '20 % zurück'), ('ab 10 Schneeflocken', '25 % zurück')])
+                   for a, b in [('3 Schneeflocken', 'Bac Water gratis'), ('5 Schneeflocken', '20 % Januar-Guthaben'), ('7 Schneeflocken', 'GHK-Cu 50 mg gratis'), ('10 Schneeflocken', 'Wunschflasche + 25 %')])
     return card(EY('❄ SCHNEEFLOCKEN SAMMELN', th)
-                + f'<div style="font-size:14px;line-height:1.55;color:{th["lt"]};">Jede Tür, die du öffnest und abholst, bringt dir <b style="color:{th["fg"]}">eine Schneeflocke</b>. Je mehr Flocken, desto mehr bekommst du im Januar als Guthaben zurück:</div>'
+                + f'<div style="font-size:14px;line-height:1.55;color:{th["lt"]};">Jede Tür, die du öffnest und abholst, bringt dir <b style="color:{th["fg"]}">eine Schneeflocke</b>. Mit jeder Stufe gibt’s mehr:</div>'
                 + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">{rows}</table>'
-                + f'<div style="font-size:12.5px;line-height:1.5;color:{th["mu"]};margin-top:10px;">Gilt für deine Kalender-Bestellungen 14.–24.12. (max. 50 €). Deine Flocken siehst du im Kalender und im Kundenkonto.</div>', th)
+                + f'<div style="font-size:12.5px;line-height:1.5;color:{th["mu"]};margin-top:10px;">Geschenke kommen automatisch in deine nächste Bestellung ab 99 € (bis 31.1.). Januar-Guthaben: 10 % vom Wert deiner Kalender-Bestellungen, ab 5 Flocken 20 %, ab 10 Flocken 25 % (max. 50 €). Deine Flocken siehst du im Kalender und im Kundenkonto.</div>', th)
 
 
 def info(th, txt): return f'<div style="font-family:{F};font-size:13.5px;line-height:1.6;color:{th["lt"]};text-align:left;border-left:3px solid {th["ac"]};padding:4px 0 4px 14px;">{txt}</div>'
@@ -100,11 +100,11 @@ def m_teaser():
     return th, L, (
         R(H('Morgen geht’s los.', th, 23, 'center') + P('Vom <b style="color:#fff">14. bis 24. Dezember</b> öffnet sich jeden Tag eine Tür. Dahinter: ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, GLOW – oder ein Gutschein. '
             '<b style="color:#fff">Ab 99 € Bestellwert</b> ist das Geschenk von heute gratis dabei.', th), '26px 24px 6px', th)
-        + img('nl-wk2-strip.jpg', L, 'Was hinter den Türen steckt', th)
+        + img('nl-wk4-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(EY('SO FUNKTIONIERT’S', th) + steps(th, [('Tür von heute öffnen', 'Auf peptrium.com/winterkalender – antippen, dann geht sie auf.'),
                                                       ('Los freirubbeln', '6 Felder – finde 3 gleiche, dann siehst du dein Geschenk.'),
                                                       ('Geschenk abholen', 'Mit deiner E-Mail reservieren. Bestellst du heute ab 99 €, liegt es automatisch mit im Paket.'),
-                                                      ('Schneeflocken sammeln', 'Jede abgeholte Tür = 1 Flocke – bis zu 25 % zurück im Januar.')]), '22px 22px 6px', th)
+                                                      ('Schneeflocken sammeln', 'Jede abgeholte Tür = 1 Flocke – ab 3 Flocken gibt’s Extra-Geschenke, ab 10 eine Wunschflasche.')]), '22px 22px 6px', th)
         + R(flakes(th), '14px 20px 6px', th)
         + R(info(th, '<b style="color:#fff">Vor Heiligabend da:</b> Bestellungen bis Fr 18.12. sind sicher rechtzeitig bei dir – Versand in 2 Werktagen, diskret verpackt.'), '20px 24px 6px', th)
         + R(btn('Kalender ansehen →', L, th), '20px 22px 8px', th)
@@ -118,7 +118,7 @@ def m_start():
             '<b style="color:#fff">Bestellst du heute ab 99 €</b>, ist es automatisch mit im Paket.', th), '26px 24px 6px', th)
         + R(btn('Tür 14 öffnen 🎁', L, th), '18px 22px 6px', th)
         + R(P('Nur heute bis 23:59 – morgen wartet Tür 15.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
-        + img('nl-wk2-strip.jpg', L, 'Was hinter den Türen steckt', th)
+        + img('nl-wk4-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(flakes(th), '18px 20px 6px', th)
         + R(info(th, '<b style="color:#fff">Vor Heiligabend da:</b> Bestell bis Fr 18.12. – wir versenden in 2 Werktagen, diskret verpackt. Bei Vorkasse zählt der Bestelltag.'), '20px 24px 6px', th)
         + R(btn2('Alle Produkte ansehen', utm('https://peptrium.com/alle-produkte/', c), th), '20px 22px 28px', th))
@@ -136,7 +136,7 @@ def m_nachkauf():
             f'<a href="{L}" style="display:inline-block;margin-top:12px;background:#FFFFFF;color:#0B1630;text-decoration:none;font-size:14px;font-weight:800;padding:11px 16px;border-radius:999px;">Nochmal bestellen →</a></td></tr></table>')
     rows = ''.join(f'<tr><td width="38" valign="top" style="padding:11px 0;border-bottom:1px solid {th["line"]};font-size:20px;">{e}</td><td style="padding:11px 0;border-bottom:1px solid {th["line"]};font-family:{F};text-align:left;"><div style="font-size:14.5px;font-weight:700;color:{th["fg"]};">{a}</div><div style="font-size:12.5px;color:{th["mu"]};">{b}</div></td></tr>'
                    for e, a, b in [('🎄', 'Tür 14: ein Geschenk gratis', 'ab 99 € Bestellwert – Tür öffnen, freirubbeln, abholen'),
-                                   ('❄️', 'Bis zu 25 % zurück im Januar', 'mit jeder abgeholten Tür eine Schneeflocke mehr'),
+                                   ('❄️', 'Schneeflocken sammeln', 'ab 3 Flocken Extra-Geschenke, ab 10 eine Wunschflasche'),
                                    ('🚚', 'Gratisversand ab 150 €', 'in 2 Werktagen bei dir, diskret verpackt')])
     return th, L, (
         R(P('Deine letzte Bestellung ist eine Weile her – wahrscheinlich wird es bald knapp. Mit einem Klick liegt alles wieder im Warenkorb.', th, al='left'), '24px 24px 6px', th)
@@ -181,7 +181,7 @@ def m_abend():
         + R(gift, '16px 20px 6px', th)
         + R(btn('Jetzt bestellen – Geschenk sichern →', L, th), '18px 22px 6px', th)
         + R(P('Ab 99 € liegt es automatisch im Warenkorb. Bei Vorkasse zählt der Bestelltag.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
-        + R(info(th, '❄ Mit dieser Bestellung zählt deine Schneeflocke von heute fürs Januar-Guthaben – bis zu 25 % zurück.'), '18px 24px 28px', th))
+        + R(info(th, '❄ Deine Schneeflocke von heute ist schon gespeichert – ab 3 Flocken gibt’s Extra-Geschenke, ab 10 eine Wunschflasche.'), '18px 24px 28px', th))
 
 
 MAILS = {
@@ -203,7 +203,7 @@ if __name__ == '__main__':
         body = wrap(head(k, L) + rows, th)
         open(k + '.body', 'w').write(body)
         meta[k] = dict(subject=s, preheader=ph, at=at, aud=aud, name=nm)
-        prev = body.replace(f'{E}nl-wk3-{k}.jpg', f'hero/s-{k}.png').replace(LOGO, 'hero/logo.png').replace(f'{E}nl-wk2-strip.jpg', 'hero/strip.png')
+        prev = body.replace(f'{E}nl-wk3-{k}.jpg', f'hero/s-{k}.png').replace(LOGO, 'hero/logo.png').replace(f'{E}nl-wk4-strip.jpg', 'hero/strip.png')
         for a, b in SAMPLE.items(): prev = prev.replace(a, b)
         open(f'm-{k}.html', 'w').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0;background:%s">'
                                         '<div style="background:#fff;padding:12px 16px;border-bottom:1px solid #e5e5e5;font:14px -apple-system,Inter"><b>Peptrium</b><div style="font-weight:700;margin-top:3px">%s</div><div style="color:#6b7076;font-size:13px">%s</div></div>%s</body>' % (th['bg'], s, ph, prev))
