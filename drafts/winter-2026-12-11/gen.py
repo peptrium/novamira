@@ -343,3 +343,41 @@ pinfo = (f'<div class="w night" style="height:760px">{snow(80,760)}{hd("FÜR PAR
          '</div><div style="position:relative;z-index:5;padding:14px 22px 0;font:500 11px/1.5 Inter;color:#7186AD">* bei 20 % Basis-Provision. Fortschritt live im Partnerkonto unter „Bestellungen“.</div></div>')
 page('partner-info', pinfo)
 print('ok')
+
+
+# ---------------------------------------------------------------- Kundenkonto: Winterkalender
+def krow(d, g_, st_, c):
+    return (f'<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #DCE4F0">'
+            f'<div><div style="font:700 14px Inter">Tür {d} · {g_}</div><div style="font:500 12px Inter;color:#5D6C88">{st_}</div></div>'
+            f'<div style="font:700 12px Inter;color:{c}">❄ +1</div></div>')
+konto = (f'<div class="w lt" style="padding:0 0 26px">'
+         '<div style="background:#0B1630;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center"><b style="font:800 11px Inter;letter-spacing:.3em">MEIN KONTO</b><span style="font:600 12px Inter;color:#9FB2D3">Anna</span></div>'
+         '<div style="display:flex;gap:8px;padding:12px 16px;overflow:hidden">' + ''.join(f'<div style="flex:none;padding:8px 13px;border-radius:999px;font:700 12px Inter;{"background:#0B1630;color:#fff" if t=="❄ Winterkalender" else "background:#fff;color:#46546E;border:1px solid #DCE4F0"}">{t}</div>' for t in ['Übersicht', '❄ Winterkalender', 'Bestellungen', 'Guthaben']) + '</div>'
+         f'<div class="night" style="color:#fff;position:relative;overflow:hidden;margin:4px 16px 0;border-radius:22px;padding:20px 18px">{snow(30,260)}'
+         '<div style="position:relative;z-index:5"><div class="ey" style="color:#F2D08A">DEINE SCHNEEFLOCKEN</div>'
+         '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:8px"><div style="font:800 40px/1 Sora">6 <span style="font:700 16px Inter;color:#9FB2D3">von 10</span></div><div style="font:800 22px Sora;color:#F2D08A">20 %</div></div>'
+         '<div style="display:flex;justify-content:space-between;margin-top:14px">' + ''.join(f'<span style="width:25px;height:25px;border-radius:50%;text-align:center;font:13px/25px Inter;{"background:radial-gradient(circle,#E9F2FF,#9CC3FF);color:#0B1630" if k<6 else "background:#13244A;border:1px solid #2A4270;color:#4A6390"}">❄</span>' for k in range(10)) + '</div>'
+         '<div style="display:flex;justify-content:space-between;font:800 10px Inter;color:#F2D08A;margin-top:6px;padding:0 0 0 46%"><span>ab 5: 20 %</span><span>ab 10: 25 %</span></div>'
+         '<div style="margin-top:14px;font:500 13px/1.5 Inter;color:#C9D6EE">Noch <b style="color:#fff">4 Türen</b> bis 25 %. Jede abgeholte Tür bringt eine Flocke.</div></div></div>'
+         '<div style="margin:14px 16px 0;padding:16px;border-radius:18px;background:#fff;border:1px solid #DCE4F0">'
+         '<div class="ey" style="color:#3A63B8">DEIN JANUAR-GUTHABEN BISHER</div>'
+         '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px"><div style="font:800 30px Sora">39,62 €</div><div style="font:600 12px Inter;color:#5D6C88">20 % von 198,10 €</div></div>'
+         '<div style="font:500 12.5px/1.5 Inter;color:#46546E;margin-top:8px">Aus deinen Kalender-Bestellungen #3412 und #3420. Der Code kommt am <b>4.1.</b> per Mail und erscheint hier – einmal einlösbar bis 31.1., ab 100 € Bestellwert, max. 50 €.</div></div>'
+         '<div style="margin:14px 16px 0;padding:6px 16px 4px;border-radius:18px;background:#fff;border:1px solid #DCE4F0"><div class="ey" style="color:#3A63B8;padding-top:10px">DEINE TÜREN</div>'
+         + krow('14', 'Retatrutide 10 mg', 'abgeholt · bestellt #3412 ✓', '#2FA36B') + krow('15', '10 € Gutschein', 'abgeholt · nicht bestellt', '#2FA36B')
+         + krow('16', 'MT-2', 'abgeholt · bestellt #3420 ✓', '#2FA36B') + krow('17', 'GHK-Cu 50 mg', 'abgeholt · nicht bestellt', '#2FA36B')
+         + krow('18', '10 € Gutschein', 'abgeholt', '#2FA36B') + krow('19', 'MOTS-c 10 mg', 'heute · abgeholt, noch bis 23:59 einlösbar', '#2FA36B') +
+         '<div style="padding:12px 0;font:700 13px Inter;color:#3A63B8">Morgen öffnet sich Tür 20 →</div></div>'
+         '<div style="margin:14px 16px 0;padding:14px 16px;border-radius:16px;background:#E9EEF7;font:500 12.5px/1.5 Inter;color:#46546E"><b style="color:#0B1630">So funktioniert’s:</b> 1 abgeholte Tür = 1 Flocke. Am 24.12. um 23:59 zählt dein Stand: 0–4 Flocken 10 %, ab 5 Flocken 20 %, ab 10 Flocken 25 % deiner bezahlten Kalender-Bestellungen kommen als Januar-Guthaben zurück.</div></div>')
+page('konto', konto, 'html,body{background:#F3F6FB}')
+
+# Danke-Seite + Bestellmail (Ausschnitt)
+danke = (f'<div class="w lt" style="padding:18px 16px 24px">'
+         '<div style="background:#0B1630;color:#fff;border-radius:22px;padding:22px 18px;text-align:center"><div style="font-size:30px">✓</div><div style="font:800 26px Sora;margin-top:6px">Danke, Anna!</div><div style="font:500 13px Inter;color:#9FB2D3;margin-top:4px">Bestellung #3420 · 104,80 €</div></div>'
+         f'<div class="night" style="color:#fff;position:relative;overflow:hidden;margin-top:12px;border-radius:20px;padding:16px">{snow(20,200)}<div style="position:relative;z-index:5">'
+         '<div style="display:flex;gap:12px;align-items:center"><img src="img/mt2.png" style="height:64px"><div><div class="ey" style="color:#F2D08A">🎁 TÜR 16 IST MIT DABEI</div><div style="font:800 17px Inter;margin-top:5px">MT-2 gratis</div><div style="font:500 12px Inter;color:#9FB2D3">kommt mit deinem Paket</div></div></div>'
+         '<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(156,195,255,.2);display:flex;justify-content:space-between;align-items:center"><div style="font:700 13.5px Inter">❄ 6 Schneeflocken</div><div style="font:700 13px Inter;color:#F2D08A">= 20 % Januar-Guthaben</div></div>'
+         '<div style="font:500 12.5px/1.5 Inter;color:#C9D6EE;margin-top:6px">Bisher gesammelt: <b style="color:#fff">39,62 €</b> für Januar. Code kommt am 4.1. – alles im Kundenkonto unter „Winterkalender“.</div>'
+         '<div style="margin-top:12px;background:#fff;color:#0B1630;border-radius:999px;text-align:center;padding:13px;font:800 14px Inter">Morgen öffnet sich Tür 17 →</div></div></div>'
+         '<div style="font:500 11.5px Inter;color:#5D6C88;text-align:center;margin-top:10px">Die gleiche Box steht auch in der Bestellbestätigung per Mail.</div></div>')
+page('danke', danke, 'html,body{background:#F3F6FB}')
