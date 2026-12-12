@@ -66,9 +66,9 @@ doors = ('<tr><td class="m">Tag</td><td class="m">Geschenk</td><td class="m">ab 
                    f'<td><b style="white-space:nowrap">{t} €</b><div class="m" style="white-space:nowrap">EK {eur(EKR[g])}*</div></td></tr>' for d, n, g, t in DOORS))
 
 MAILS = [('Sa 12.12. · 18:00', 'Alle', 'Teaser: „Morgen öffnet sich Tür 13 🎄“', 'm'),
-         ('So 13.12. · 10:00', 'Alle', 'Start: „Tür 13 ist offen – was steckt dahinter? 👀“', 'm'),
-         ('So 13.12. · 18:00', '~41 fällige Kunden', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen', 'm'),
-         ('Di 15.12. · 18:00', 'Abonnenten ohne Bestellung (~95)', '„Dein 10-%-Code läuft am 31.12. ab“', 'm'),
+         ('So 13.12. · 10:00', 'Alle außer den fälligen Kunden', 'Start: „Hinter Tür 13 steckt eine ganze Flasche 👀“', 'm'),
+         ('So 13.12. · 10:00', '~41 fällige Kunden (bekommen nur diese)', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen + Tür 13', 'm'),
+         ('Di 15.12. · 18:00', 'Abonnenten ohne Bestellung (~95)', '„Dein 10-%-Code läuft bald ab“ – Codes werden bis 3.1. verlängert', 'm'),
          ('Fr 18.12. · 18:00', 'Alle', 'Last Call: „Bis So bestellen = vor Heiligabend da“', 'n'),
          ('Mo 21.12. · 18:00', 'Alle', '„Tür 21: was steckt dahinter?“ + ehrlicher Liefer-Hinweis', 'n'),
          ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + Heiligabend-Tür', 'n'),
@@ -147,7 +147,8 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <section><div class="sec-h"><span class="n">4</span><h2>Mails</h2></div>
 <table>{mails}</table>
-<div class="gal">{shot('mail-1-teaser','Teaser · Sa 12.12.','an alle')}{shot('mail-2-start','Start · So 13.12.','an alle')}{shot('mail-3-nachkauf','Persönlicher Nachkauf · So 13.12.','an fällige Kunden, mit echtem Vornamen + Produkt')}{shot('mail-4-code','Code läuft ab · Di 15.12.','an Abonnenten ohne Bestellung, mit ihrem echten Code')}</div>
+<div class="gal">{shot('mail-1-teaser','Teaser · Sa 12.12.','an alle')}{shot('mail-2-start','Start · So 13.12.','an alle')}{shot('mail-3-nachkauf','Persönlicher Nachkauf · So 13.12.','statt der Start-Mail an fällige Kunden, mit echtem Vornamen + Produkt')}{shot('mail-4-code','Code läuft ab · Di 15.12.','an Abonnenten ohne Bestellung, mit ihrem echten Code')}</div>
+<div class="ok" style="padding:14px 16px;margin-bottom:10px"><b>Was ich an den Mails verbessert habe</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Jede Mail zeigt jetzt, was hinter den Türen steckt (ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, BPC-157) – vorher wusste man nicht, warum man klicken soll.<br>• Start-Betreff „Hinter Tür 13 steckt eine ganze Flasche 👀“ statt nur „Tür 13 ist offen“: macht neugierig und zeigt den Wert.<br>• Die 41 fälligen Kunden bekommen am Sonntag NUR ihre persönliche Mail statt zwei Mails am selben Tag.<br>• Nachkauf-Mail: „mit 2× bist du schon bei 159,80 € → Gratisversand + Tür 13“ statt 3× – realistischer.<br>• Code-Mail: alle unbenutzten HALLO-Codes laufen bis 3.1. (Aktionsende), damit „gilt bis 3.1.“ für jeden stimmt; dazu Vertrauens-Zeile (2 Werktage, diskret, HPLC, Vorkasse/Krypto) für Erstkäufer.<br>• Teaser: Hinweis „Tür 13 geht um 0 Uhr auf“ und die Lieferfrist vor Heiligabend.<br>• Keine Mail verrät das Geschenk des Tages – das sieht man erst beim Öffnen auf der Seite.</div></div>
 <p class="hint">Während der Aktion zusätzlich: Willkommens- und Warenkorb-Mails zeigen „Tür von heute“. Normale Nachkauf-/Rückgewinnungs-Mails pausieren 13.–20.12., damit niemand doppelt Post bekommt.</p></section>
 
 <section><div class="sec-h"><span class="n">5</span><h2>Partner-Challenge</h2></div>
