@@ -4,17 +4,17 @@ I = json.load(open(sys.argv[1]))
 
 # Tag, Geschenk, Bild oder Gutschein-Betrag, Mindestwert, Besonderheit, Form, Farbe, Größe, Rasterplatz (Spalte, Zeile)
 DOORS = [
-    ('14', 'Retatrutide 10 mg', 'reta', 150, 'Start', 'rect', 0, 'l', '1 / 3', '1'),
-    ('15', '5 € Gutschein', 5, 50, '', 'ball', 3, 's', '3', '1'),
-    ('16', 'MT-2', 'mt2', 80, '', 'star', 1, 'm', '1', '2'),
-    ('17', 'GHK-Cu 50 mg', 'ghk', 100, '', 'arch', 2, 'm', '2', '2'),
-    ('18', '10 € Gutschein', 10, 80, 'Last Call', 'circle', 4, 's', '3', '2'),
-    ('19', 'MOTS-c 10 mg', 'mots', 100, '', 'rect', 3, 'm', '1', '3'),
-    ('20', 'Retatrutide 20 mg', 'reta', 250, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
-    ('21', 'BPC-157', 'bpc', 100, '', 'ball', 0, 'm', '1', '4'),
-    ('22', '10 € Gutschein', 10, 80, '', 'star', 2, 's', '1', '5'),
-    ('23', 'GHK-Cu 100 mg', 'ghk', 150, '', 'gift', 4, 'l', '2 / 4', '5'),
-    ('24', 'GLOW 70 mg', 'glow', 200, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
+    ('14', 'Retatrutide 10 mg', 'reta', 99, 'Start', 'rect', 0, 'l', '1 / 3', '1'),
+    ('15', '10 € Gutschein', 10, 99, '', 'ball', 3, 's', '3', '1'),
+    ('16', 'MT-2', 'mt2', 99, '', 'star', 1, 'm', '1', '2'),
+    ('17', 'GHK-Cu 50 mg', 'ghk', 99, '', 'arch', 2, 'm', '2', '2'),
+    ('18', '10 € Gutschein', 10, 99, 'Last Call', 'circle', 4, 's', '3', '2'),
+    ('19', 'MOTS-c 10 mg', 'mots', 99, '', 'rect', 3, 'm', '1', '3'),
+    ('20', 'Retatrutide 20 mg', 'reta', 150, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
+    ('21', 'BPC-157', 'bpc', 99, '', 'ball', 0, 'm', '1', '4'),
+    ('22', '10 € Gutschein', 10, 99, '', 'star', 2, 's', '1', '5'),
+    ('23', 'GHK-Cu 100 mg', 'ghk', 99, '', 'gift', 4, 'l', '2 / 4', '5'),
+    ('24', 'GLOW 70 mg', 'glow', 150, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
 ]
 ORDER = [d[0] for d in DOORS]
 TODAY = '16'  # Demo: 14 + 15 schon offen
@@ -146,7 +146,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
  <div class="top"><div class="pill">14. – 24.12. · ADVENTSKALENDER</div>
  <h1>Jeden Tag eine Tür.<br><span class="ice">Rubbel dein Geschenk frei.</span></h1>
  <p class="sub">Tür von heute öffnen, Los freirubbeln, Geschenk abholen. Je größer die Tür, desto größer das Geschenk.</p>
- <div class="hook">Ganze Flaschen und Gutscheine – bis zu GLOW an Heiligabend. Eine Tür ist golden.</div></div>
+ <div class="hook">Ab 99 € steckt hinter jeder Tür dein Geschenk – ganze Flaschen oder Gutscheine. Eine Tür ist golden.</div></div>
  <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 Schneeflocken</b><small id="fls"></small></div><div class="pct" id="flp">10 %</div></div><div class="fl" id="fl"></div><div class="leg"></div></div>
  <div class="scene" id="sc"><svg class="bg" viewBox="0 0 360 900" preserveAspectRatio="none" style="z-index:0">
   <g fill="#fff">__STARS__</g>

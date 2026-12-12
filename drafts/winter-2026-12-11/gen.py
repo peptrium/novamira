@@ -182,7 +182,7 @@ drawer = ('<div class="w" style="background:#fff;color:#0B1630;padding-bottom:20
                     f'<div style="flex:1"><div style="font:700 14px Inter">{n}</div><div style="font:500 12px Inter;color:{c}">{s}</div></div><div style="font:800 14px Inter;text-align:right">{p}</div></div>'
                     for i, n, s, p, c, dk in [('reta.png', 'Retatrutide 10 mg', '2× · Menge −/+', '159,80 €', '#6B7A93', 1),
                                               ('bac.png', 'Bac Water', '1×', '9,90 €', '#6B7A93', 0),
-                                              ('ghk.png', 'GHK-Cu 50 mg', '🎄 Tür 15 · Geschenk ab 100 €', '<s style="color:#9AA7BD;font-weight:500">39,90 €</s><br>0,00 €', '#B07A12', 1)]) +
+                                              ('ghk.png', 'GHK-Cu 50 mg', '🎄 Tür 17 · Geschenk ab 99 €', '<s style="color:#9AA7BD;font-weight:500">39,90 €</s><br>0,00 €', '#B07A12', 1)]) +
           '<div style="margin:14px 18px 0;padding:12px 14px;border-radius:14px;background:#F3F6FB;display:flex;gap:10px;align-items:center;font:500 12.5px/1.4 Inter;color:#46546E"><span style="font-size:20px">❄️</span><span><b style="color:#0B1630">16,97 € Januar-Guthaben</b> bekommst du für diese Bestellung (10 %).</span></div>'
           '<div style="display:flex;justify-content:space-between;padding:16px 18px 6px;font:600 14px Inter"><span>Zwischensumme</span><span>169,70 €</span></div>'
           '<div style="display:flex;justify-content:space-between;padding:0 18px 14px;font:600 13px Inter;color:#2FA36B"><span>Du bekommst gratis</span><span>39,90 €</span></div>'
@@ -214,7 +214,7 @@ def tiers_mail():
     return f'<div style="padding:24px 22px 0"><div class="ey">OBENDRAUF: WINTER-GESCHENKE</div><div style="margin-top:8px;border-top:1px solid #1A2C55">{rows}</div></div>'
 
 
-def strip(title='WAS HINTER DEN TÜREN STECKT', sub='Ganze Flaschen gratis zu deiner Bestellung – je nach Tür ab 50 € Warenwert. Dazu ein paar 5- und 10-€-Gutscheine.'):
+def strip(title='WAS HINTER DEN TÜREN STECKT', sub='Ganze Flaschen gratis zu deiner Bestellung – ab 99 € Warenwert. Dazu ein paar 10-€-Gutscheine.'):
     items = [('reta.png', 'Retatrutide', '10 &amp; 20 mg'), ('ghk.png', 'GHK-Cu', '50 &amp; 100 mg'), ('mots.png', 'MOTS-c', '10 mg'), ('bpc.png', 'BPC-157', '10 mg')]
     cards = ''.join(f'<div style="flex:1;border-radius:14px;background:#0D1A36;border:1px solid #1A2C55;overflow:hidden;text-align:center"><div style="height:96px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(circle at 50% 30%,#24407A,#0D1A36)"><img src="img/{i}" style="height:88px"></div><div style="padding:8px 4px 10px"><div style="font:700 12px Inter">{n}</div><div style="font:500 10.5px Inter;color:#9FB2D3">{m}</div></div></div>' for i, n, m in items)
     return (f'<div style="padding:24px 22px 0"><div class="ey">{title}</div><div style="font:500 13.5px/1.5 Inter;color:#C9D6EE;margin-top:8px">{sub}</div>'
@@ -278,7 +278,7 @@ mail('mail-3-nachkauf', 'Anna, dein Retatrutide müsste bald leer sein', 'Mit ei
      '<div style="position:relative;z-index:4;padding:10px 16px 14px;font:500 11.5px Inter;color:#9FB2D3;border-top:1px solid #1A2C55">Ein Klick legt es in den Warenkorb – Menge kannst du dort ändern.</div></div>'
      '<div style="padding:22px 22px 0"><div class="ey" style="color:#3A63B8">DAZU BEKOMMST DU</div>'
      + ''.join(f'<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #DCE4F0"><div style="font-size:22px;width:30px;text-align:center">{e}</div><div><div style="font:700 14.5px Inter">{a}</div><div style="font:500 12.5px Inter;color:#5D6C88">{b}</div></div></div>'
-               for e, a, b in [('🎄', 'Tür 14: eine ganze Flasche gratis', 'ab 150 € Warenwert – öffnen, dann ist sie für dich reserviert'),
+               for e, a, b in [('🎄', 'Tür 14: eine ganze Flasche gratis', 'ab 99 € Warenwert – öffnen, dann ist sie für dich reserviert'),
                                ('🚚', 'Ab 150 € auch Gratisversand', 'mit 2× bist du schon bei 159,80 €'),
                                ('❄️', 'Bis zu 25 % zurück für Januar', 'als Guthaben-Code – je mehr Türen du öffnest, desto mehr')]) +
      '</div><div style="padding:22px 22px 26px"><div style="background:#0B1630;color:#fff;text-align:center;border-radius:999px;padding:18px;font:800 16px Inter">Retatrutide nachbestellen →</div>'
