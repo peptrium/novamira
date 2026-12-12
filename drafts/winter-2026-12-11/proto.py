@@ -10,11 +10,11 @@ DOORS = [
     ('17', 'GHK-Cu 50 mg', 'ghk', 99, '', 'arch', 2, 'm', '2', '2'),
     ('18', '10 € Gutschein', 10, 99, 'Last Call', 'circle', 4, 's', '3', '2'),
     ('19', 'MOTS-c 10 mg', 'mots', 99, '', 'rect', 3, 'm', '1', '3'),
-    ('20', 'Retatrutide 20 mg', 'reta', 150, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
+    ('20', 'Retatrutide 20 mg', 'reta', 99, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
     ('21', 'BPC-157', 'bpc', 99, '', 'ball', 0, 'm', '1', '4'),
     ('22', '10 € Gutschein', 10, 99, '', 'star', 2, 's', '1', '5'),
     ('23', 'GHK-Cu 100 mg', 'ghk', 99, '', 'gift', 4, 'l', '2 / 4', '5'),
-    ('24', 'GLOW 70 mg', 'glow', 150, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
+    ('24', 'GLOW 70 mg', 'glow', 99, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
 ]
 ORDER = [d[0] for d in DOORS]
 TODAY = '16'  # Demo: 14 + 15 schon offen
