@@ -1,5 +1,5 @@
 # Winterkalender 2026 – Omnisend-Mails. python3 gen.py -> <key>.body (Omnisend) + m-<key>.html (Vorschau) + meta.json
-# Kopfbilder: hero/<key>.html -> node hero/shot.js -> hero/<key>.png -> Upload als uploads/sp-email/nl-wk-<key>.jpg
+# Kopfbilder: hero/<key>.html -> node hero/shot.js -> hero/<key>.png -> Upload als uploads/sp-email/nl-wk2-<key>.jpg (800 px, q72)
 import json, os
 F = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 U = 'https://peptrium.com/wp-content/uploads/'
@@ -17,8 +17,46 @@ def H(t, th, sz=24, al='left'): return f'<div style="font-size:{sz}px;line-heigh
 def EY(t, th, al='left'): return f'<div style="font-size:11px;font-weight:700;letter-spacing:.24em;color:{th["ac"]};text-align:{al};margin:0 0 8px;">{t}</div>'
 def btn(t, u, th): return f'<a href="{u}" style="display:block;background:{th["btnbg"]};color:{th["btnfg"]};text-align:center;text-decoration:none;font-family:{F};font-size:16px;font-weight:800;padding:18px;border-radius:999px;">{t}</a>'
 def btn2(t, u, th): return f'<a href="{u}" style="display:block;background:transparent;color:{th["fg"]};border:1px solid {th["line"]};text-align:center;text-decoration:none;font-family:{F};font-size:15px;font-weight:700;padding:15px;border-radius:999px;">{t}</a>'
-def logo(): return f'<img src="{U}2026/08/IMG_2644-cropped-300x300.png" width="44" height="44" alt="Peptrium" style="display:block;margin:0 auto;width:44px;height:44px;border:0;">'
-def img(name, link, alt, th): return f'<tr><td style="padding:0;line-height:0;background:{th["bg"]};"><a href="{link}" style="display:block;line-height:0;"><img src="{E}{name}" width="600" alt="{alt}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>'
+LOGO = E + 'nl-logo-88.png'  # 88x88 statt 300x300 (111 KB -> wenige KB)
+def logo(): return f'<img src="{LOGO}" width="44" height="44" alt="Peptrium" style="display:block;margin:0 auto;width:44px;height:44px;border:0;">'
+
+
+# Kopf als ECHTER Text (sofort sichtbar), nur die Szene darunter ist ein kleines Bild.
+HB = '#0B1630'
+HEADS = {
+    'teaser': ('WINTERKALENDER', 'AB MORGEN · MO 14.12.', '11 Türen.', '11 Geschenke.', '#CFE0FF', 'Ab 99 € steckt hinter jeder Tür eine ganze Flasche oder ein Gutschein.'),
+    'start': ('TÜR 14 · HEUTE', 'TÜR 14 IST OFFEN', 'Hinter Tür 14', 'steckt was.', '#F2D08A', 'Öffne sie, rubbel dein Los frei und hol dir dein Geschenk.'),
+    'nachkauf': ('NACHBESTELLEN', 'TÜR 14 · AB 99 €', 'Zeit für', 'Nachschub?', '#CFE0FF', 'Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.'),
+    'code': ('DEIN CODE', 'GILT BIS 3.1.', 'Dein Code', 'wartet noch.', '#CFE0FF', '10 % auf deine erste Bestellung – plus das Geschenk hinter der Tür.'),
+    'abend': ('TÜR VON HEUTE', 'NOCH BIS MITTERNACHT', 'Dein Geschenk', 'wartet noch.', '#F2D08A', 'Du hast es heute reserviert – um 0 Uhr öffnet sich die nächste Tür.'),
+}
+SCENE = {'teaser', 'start', 'nachkauf', 'abend'}
+
+
+def head(k, link):
+    lab, pill, l1, l2, c2, sub = HEADS[k]
+    top = (f'<tr><td bgcolor="{HB}" style="background:{HB};padding:18px 22px 0;font-family:{F};">'
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+           f'<td width="32" valign="middle"><img src="{LOGO}" width="26" height="26" alt="Peptrium" style="display:block;width:26px;height:26px;border:0;"></td>'
+           f'<td valign="middle" style="font-family:{F};font-size:11.5px;font-weight:800;letter-spacing:.32em;color:#FFFFFF;">PEPTRIUM</td>'
+           f'<td align="right" valign="middle" style="font-family:{F};font-size:9.5px;font-weight:700;letter-spacing:.24em;color:#B9CCEE;">{lab}</td></tr></table></td></tr>')
+    txt = (f'<tr><td bgcolor="{HB}" style="background:{HB};padding:26px 24px {"14px" if k in SCENE else "30px"};text-align:center;font-family:{F};">'
+           f'<span style="display:inline-block;border:1px solid #8A7444;border-radius:999px;padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:.24em;color:#F2D08A;">❄&nbsp; {pill}</span>'
+           f'<div style="font-size:38px;line-height:1.04;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;margin-top:18px;">{l1}<br><span style="color:{c2};">{l2}</span></div>'
+           f'<div style="font-size:15px;line-height:1.5;color:#C9D6EE;margin:12px auto 0;max-width:320px;">{sub}</div></td></tr>')
+    sc = img(f'nl-wk3-{k}.jpg', link, l1 + ' ' + l2, TH['dark']) if k in SCENE else ''
+    return top + txt + sc
+# Bilder: 800 px breit, JPEG q72 (≈50–80 KB). Zelle in Bildfarbe + feste Höhe -> kein weißes Aufblitzen, kein Springen beim Laden.
+IMGH = {}
+try:
+    from PIL import Image as _I
+    for _k in ['teaser', 'start', 'nachkauf', 'abend', 'strip']:
+        _f = 'strip' if _k == 'strip' else 's-' + _k
+        _w, _h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hero', _f + '.png')).size
+        IMGH[('nl-wk2-' if _k == 'strip' else 'nl-wk3-') + _k + '.jpg'] = round(_h * 600 / _w)
+except Exception:
+    pass
+def img(name, link, alt, th): return f'<tr><td bgcolor="#0B1630" style="padding:0;line-height:0;background:#0B1630;"><a href="{link}" style="display:block;line-height:0;"><img src="{E}{name}" width="600"{(" height=%d" % IMGH[name]) if name in IMGH else ""} alt="{alt}" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#0B1630;"></a></td></tr>'
 def card(inner, th, border=None): return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;"><tr><td style="background:{th["card"]};border:1px solid {border or th["line"]};border-radius:16px;padding:16px 18px;font-family:{F};text-align:left;">{inner}</td></tr></table>')
 
 
@@ -62,7 +100,7 @@ def m_teaser():
     return th, L, (
         R(H('Morgen geht’s los.', th, 23, 'center') + P('Vom <b style="color:#fff">14. bis 24. Dezember</b> öffnet sich jeden Tag eine Tür. Dahinter: ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, GLOW – oder ein Gutschein. '
             '<b style="color:#fff">Ab 99 € Bestellwert</b> ist das Geschenk von heute gratis dabei.', th), '26px 24px 6px', th)
-        + img('nl-wk-strip.jpg', L, 'Was hinter den Türen steckt', th)
+        + img('nl-wk2-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(EY('SO FUNKTIONIERT’S', th) + steps(th, [('Tür von heute öffnen', 'Auf peptrium.com/winterkalender – antippen, dann geht sie auf.'),
                                                       ('Los freirubbeln', '6 Felder – finde 3 gleiche, dann siehst du dein Geschenk.'),
                                                       ('Geschenk abholen', 'Mit deiner E-Mail reservieren. Bestellst du heute ab 99 €, liegt es automatisch mit im Paket.'),
@@ -80,7 +118,7 @@ def m_start():
             '<b style="color:#fff">Bestellst du heute ab 99 €</b>, ist es automatisch mit im Paket.', th), '26px 24px 6px', th)
         + R(btn('Tür 14 öffnen 🎁', L, th), '18px 22px 6px', th)
         + R(P('Nur heute bis 23:59 – morgen wartet Tür 15.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
-        + img('nl-wk-strip.jpg', L, 'Was hinter den Türen steckt', th)
+        + img('nl-wk2-strip.jpg', L, 'Was hinter den Türen steckt', th)
         + R(flakes(th), '18px 20px 6px', th)
         + R(info(th, '<b style="color:#fff">Vor Heiligabend da:</b> Bestell bis Fr 18.12. – wir versenden in 2 Werktagen, diskret verpackt. Bei Vorkasse zählt der Bestelltag.'), '20px 24px 6px', th)
         + R(btn2('Alle Produkte ansehen', utm('https://peptrium.com/alle-produkte/', c), th), '20px 22px 28px', th))
@@ -162,10 +200,10 @@ if __name__ == '__main__':
     meta = {}
     for k, (fn, s, ph, at, aud, nm) in MAILS.items():
         th, L, rows = fn()
-        body = wrap(img(f'nl-wk-{k}.jpg', L, s, th) + rows, th)
+        body = wrap(head(k, L) + rows, th)
         open(k + '.body', 'w').write(body)
         meta[k] = dict(subject=s, preheader=ph, at=at, aud=aud, name=nm)
-        prev = body.replace(f'{E}nl-wk-{k}.jpg', f'hero/{k}.png').replace(f'{E}nl-wk-strip.jpg', 'hero/strip.png')
+        prev = body.replace(f'{E}nl-wk3-{k}.jpg', f'hero/s-{k}.png').replace(LOGO, 'hero/logo.png').replace(f'{E}nl-wk2-strip.jpg', 'hero/strip.png')
         for a, b in SAMPLE.items(): prev = prev.replace(a, b)
         open(f'm-{k}.html', 'w').write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="margin:0;background:%s">'
                                         '<div style="background:#fff;padding:12px 16px;border-bottom:1px solid #e5e5e5;font:14px -apple-system,Inter"><b>Peptrium</b><div style="font-weight:700;margin-top:3px">%s</div><div style="color:#6b7076;font-size:13px">%s</div></div>%s</body>' % (th['bg'], s, ph, prev))
