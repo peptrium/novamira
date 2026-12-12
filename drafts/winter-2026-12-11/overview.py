@@ -50,12 +50,12 @@ EKR = {'Retatrutide 10 mg': 8.79, 'Retatrutide 20 mg': 11.29, 'GHK-Cu 50 mg': 3.
        'MT-2': 4.63, 'GLOW 70 mg': 16.66, 'Bac Water + Spritzen': 3.97, 'Gratisversand + Bac Water': 7.66}
 VK = {'Retatrutide 10 mg': 79.90, 'Retatrutide 20 mg': 149.90, 'GHK-Cu 50 mg': 39.90, 'GHK-Cu 100 mg': 74.90, 'MOTS-c 10 mg': 34.90, 'BPC-157': 39.90,
       'MT-2': 29.90, 'GLOW 70 mg': 139.90, 'Bac Water + Spritzen': 19.80, 'Gratisversand + Bac Water': 14.80}
-DOORS = [('So 13', 'Start', 'Retatrutide 10 mg', 180), ('Mo 14', '', 'Bac Water + Spritzen', 60), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80),
-         ('Do 17', '', 'Gratisversand + Bac Water', 50), ('Fr 18', 'Last Call', 'MOTS-c 10 mg', 100), ('Sa 19', '', 'BPC-157', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 300),
-         ('Mo 21', '', 'GHK-Cu 100 mg', 180), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'Bac Water + Spritzen', 60), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 180),
+DOORS = [('So 13', 'Start', 'Retatrutide 10 mg', 150), ('Mo 14', '', 'Bac Water + Spritzen', 60), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80),
+         ('Do 17', '', 'Gratisversand + Bac Water', 50), ('Fr 18', 'Last Call', 'MOTS-c 10 mg', 100), ('Sa 19', '', 'BPC-157', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 250),
+         ('Mo 21', '', 'GHK-Cu 100 mg', 150), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'Bac Water + Spritzen', 60), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 150),
          ('Fr 25', '1. Feiertag', 'GHK-Cu 50 mg', 100), ('Sa 26', '2. Feiertag', 'MOTS-c 10 mg', 100), ('So 27', '', 'BPC-157', 100), ('Mo 28', '', 'Gratisversand + Bac Water', 50),
-         ('Di 29', '', 'MT-2', 80), ('Mi 30', '', 'GHK-Cu 100 mg', 180), ('Do 31', 'Silvester', 'GLOW 70 mg', 300), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
-         ('Sa 2.1.', '', 'MOTS-c 10 mg', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 180)]
+         ('Di 29', '', 'MT-2', 80), ('Mi 30', '', 'GHK-Cu 100 mg', 150), ('Do 31', 'Silvester', 'GLOW 70 mg', 250), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
+         ('Sa 2.1.', '', 'MOTS-c 10 mg', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 150)]
 
 
 def eur(x): return f"{x:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.')
@@ -121,8 +121,8 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <div class="kp">
 <div><b>🎄 22 Türen bis Neujahr</b><span>Jeden Tag eine Tür antippen → Geschenk wird aufgedeckt und für heute reserviert.</span></div>
-<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 300 € Warenwert.</span></div>
-<div><b>✨ Goldene Tür</b><span>An einem geheimen Tag: Retatrutide 20 mg (Wert 149,90 €) ab 300 €. Grund, täglich reinzuschauen.</span></div>
+<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 250 € Warenwert.</span></div>
+<div><b>✨ Goldene Tür</b><span>An einem geheimen Tag: Retatrutide 20 mg (Wert 149,90 €) ab 250 €. Grund, täglich reinzuschauen.</span></div>
 <div><b>❄️ 10 % zurück für Januar</b><span>Jede Dezember-Bestellung bekommt einen Guthaben-Code, einlösbar 4.–31.1.</span></div>
 <div><b>💰 Marge bleibt</b><span>Ein Tür-Geschenk kostet dich 3–17 € Einkauf (meist 3–6 % vom Mindestwert). Ein −20-%-Code auf 200 € würde 40 € kosten – deshalb keine Rabatt-Codes mehr.</span></div>
 <div><b>🏆 Partner-Challenge</b><span>Ab 5 Bestellungen +5 %, je 2 weitere +1 %, max +10 %, rückwirkend.</span></div>
@@ -142,7 +142,7 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <p class="hint">Dazu (ohne Bild): Schnee-Effekt, Hinweis in Produktkarten und Kaufbox, Zeile in der Kasse, „Du sparst“-Box auf der Danke-Seite und in der Bestellmail. Wer die Tür noch nicht geöffnet hat, sieht im Warenkorb „🎁 Tür noch zu – jetzt öffnen“.</p></section>
 
 <section><div class="sec-h"><span class="n">3</span><h2>Die Türen</h2></div>
-<div class="tw"><div style="overflow-x:auto"><table>{doors}</table><p class="hint">* EK = dein Einkaufspreis laut Umsatz &amp; Marge. Der Shop-Wert ist das, was der Kunde sieht. Bestellt jemand mit einem Pen (ab 264,90 €), ist er bei jeder Tür außer den 300-€-Türen automatisch dabei.</p></div>
+<div class="tw"><div style="overflow-x:auto"><table>{doors}</table><p class="hint">* EK = dein Einkaufspreis laut Umsatz &amp; Marge. Der Shop-Wert ist das, was der Kunde sieht. Bestellt jemand mit einem Pen (ab 264,90 €), ist er bei jeder Tür automatisch dabei – auch bei der Goldenen.</p></div>
 <div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde – geht in einem Tipp, auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: niemand weiß vorher, wann.</div></div></div></div></section>
 
 <section><div class="sec-h"><span class="n">4</span><h2>Mails</h2></div>
@@ -156,10 +156,10 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <section><div class="sec-h"><span class="n">6</span><h2>Aus Kundensicht geprüft</h2></div>
 <div class="kp">
 <div><b>„Lohnt sich das für mich?“</b><span>Vorher war Bac Water das größte Geschenk – das lockt niemanden. Jetzt steht überall „bis zu Retatrutide 20 mg“, ohne die Tür von heute zu verraten.</span></div>
-<div><b>„Wie viel muss ich bestellen?“</b><span>Der Warenkorb zeigt „Noch 12,40 € bis zum Tür-Geschenk“. Die Mindestwerte liegen knapp über typischen Bestellungen (z. B. 2× Reta 10 = 159,80 → Tür ab 180 €).</span></div>
+<div><b>„Wie viel muss ich bestellen?“</b><span>Der Warenkorb zeigt „Noch 12,40 € bis zum Tür-Geschenk“. Die großen Türen ab 150 € decken sich mit dem Gratisversand – 2× Reta 10 (159,80 €) reicht schon.</span></div>
 <div><b>„Ich zahle per Vorkasse – zählt das?“</b><span>Ja, es zählt der Bestelltag. Steht in Warenkorb und Kasse.</span></div>
 <div><b>„Ich habe die Tür vergessen“</b><span>Im Warenkorb erscheint „Tür noch zu – jetzt öffnen“. Niemand verliert sein Geschenk durch einen fehlenden Klick.</span></div>
-<div><b>„Ich kaufe Pens“</b><span>Mit einem Pen ist man bei fast jeder Tür dabei – das sagen wir Pen-Kunden auch so.</span></div>
+<div><b>„Ich kaufe Pens“</b><span>Mit einem Pen (ab 264,90 €) ist man bei jeder Tür dabei, auch der Goldenen – das sagen wir Pen-Kunden auch so.</span></div>
 <div><b>„Kommt es vor Weihnachten?“</b><span>Klare Frist überall: bis Fr 18.12. sicher, Sa/So mit Echtzeitüberweisung oder Krypto meistens noch.</span></div>
 <div><b>„Morgen wieder?“</b><span>Danke-Seite und Bestellmail: „Morgen öffnet sich Tür 16“ – man darf jeden Tag wieder bestellen.</span></div>
 <div><b>„Wo finde ich den Kalender?“</b><span>Kleiner Geschenk-Knopf „🎁 Tür 15“ auf jeder Seite, Banner oben, Startseite.</span></div>
@@ -169,7 +169,7 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 <div class="ok">
 <label><input type="checkbox">Winterkalender 13.12.–3.1. mit Tür-Öffnen-Spiel<small>Geschenk nur mit geöffneter Tür</small></label>
 <label><input type="checkbox">Türen mit ganzen Flaschen wie in der Tabelle<small>Bitte prüfen: reicht dein Vorrat? Grob geschätzt 3–6 Geschenke pro Tag.</small></label>
-<label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 300 € am So 20.12.</label>
+<label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 250 € am So 20.12.</label>
 <label><input type="checkbox">10 % Januar-Guthaben für Dezember-Bestellungen</label>
 <label><input type="checkbox">Partner-Challenge wie im Bild</label>
 <label><input type="checkbox">Mails 1–4 so einplanen</label>

@@ -4,17 +4,17 @@ I = json.load(open(sys.argv[1]))
 
 # Tag, Label, Geschenk, Bild, Hinweis, Typ (s=klein, g=groß, c=Code)
 DOORS = [
-    ('13', '13', 'Retatrutide 10 mg', 'reta', 'ab 180 €', 'g'), ('14', '14', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'),
+    ('13', '13', 'Retatrutide 10 mg', 'reta', 'ab 150 €', 'g'), ('14', '14', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'),
     ('15', '15', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'), ('16', '16', 'MT-2', 'mt2', 'ab 80 €', 's'),
     ('17', '17', 'Gratisversand + Bac Water', 'bac', 'ab 50 €', 's'), ('18', '18', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'),
-    ('19', '19', 'BPC-157', 'bpc', 'ab 100 €', 's'), ('20', '20', 'GOLDENE TÜR: Retatrutide 20 mg', 'reta', 'ab 300 €', 's'),
-    ('21', '21', 'GHK-Cu 100 mg', 'ghk', 'ab 180 €', 's'), ('22', '22', 'MT-2', 'mt2', 'ab 80 €', 's'),
-    ('23', '23', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'), ('24', '24', 'Retatrutide 10 mg', 'reta', 'ab 180 €', 'g'),
+    ('19', '19', 'BPC-157', 'bpc', 'ab 100 €', 's'), ('20', '20', 'GOLDENE TÜR: Retatrutide 20 mg', 'reta', 'ab 250 €', 's'),
+    ('21', '21', 'GHK-Cu 100 mg', 'ghk', 'ab 150 €', 's'), ('22', '22', 'MT-2', 'mt2', 'ab 80 €', 's'),
+    ('23', '23', 'Bac Water + Spritzen', 'spr', 'ab 60 €', 's'), ('24', '24', 'Retatrutide 10 mg', 'reta', 'ab 150 €', 'g'),
     ('25', '25', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'), ('26', '26', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'),
     ('27', '27', 'BPC-157', 'bpc', 'ab 100 €', 's'), ('28', '28', 'Gratisversand + Bac Water', 'bac', 'ab 50 €', 's'),
-    ('29', '29', 'MT-2', 'mt2', 'ab 80 €', 's'), ('30', '30', 'GHK-Cu 100 mg', 'ghk', 'ab 180 €', 's'),
-    ('31', '31', 'GLOW 70 mg', 'glow', 'ab 300 €', 's'), ('1', '1.1.', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'),
-    ('2', '2.1.', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'), ('3', '3.1.', 'Finale: Retatrutide 10 mg', 'reta', 'ab 180 €', 's'),
+    ('29', '29', 'MT-2', 'mt2', 'ab 80 €', 's'), ('30', '30', 'GHK-Cu 100 mg', 'ghk', 'ab 150 €', 's'),
+    ('31', '31', 'GLOW 70 mg', 'glow', 'ab 250 €', 's'), ('1', '1.1.', 'GHK-Cu 50 mg', 'ghk', 'ab 100 €', 's'),
+    ('2', '2.1.', 'MOTS-c 10 mg', 'mots', 'ab 100 €', 's'), ('3', '3.1.', 'Finale: Retatrutide 10 mg', 'reta', 'ab 150 €', 's'),
 ]
 TODAY = 2  # Index von Tür 15
 data = [dict(d=d, l=l, g=g, i=(I[i] if i else ''), h=h, t=t) for d, l, g, i, h, t in DOORS]
