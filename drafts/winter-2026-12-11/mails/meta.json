@@ -1,0 +1,37 @@
+{
+ "teaser": {
+  "subject": "Morgen öffnet sich die erste Tür 🎄",
+  "preheader": "11 Türen bis Heiligabend – ab 99 € steckt hinter jeder ein Geschenk.",
+  "at": "2026-12-13T09:00:00Z",
+  "aud": "all",
+  "name": "Winterkalender 1 – Teaser (So 13.12. 10 Uhr)"
+ },
+ "start": {
+  "subject": "Hinter Tür 14 steckt was 👀",
+  "preheader": "Öffne sie heute – freirubbeln, Geschenk abholen. Ab 99 € gratis dabei.",
+  "at": "2026-12-14T09:00:00Z",
+  "aud": "all_but_due",
+  "name": "Winterkalender 2 – Start (Mo 14.12. 10 Uhr)"
+ },
+ "nachkauf": {
+  "subject": "Zeit für Nachschub? Tür 14 ist offen 🎄",
+  "preheader": "Mit einem Klick nachbestellen – und heute ein Geschenk gratis dazu.",
+  "at": "2026-12-14T09:00:00Z",
+  "aud": "due",
+  "name": "Winterkalender 3 – Nachkauf fällige Kunden (Mo 14.12. 10 Uhr)"
+ },
+ "code": {
+  "subject": "Dein 10-%-Code gilt jetzt bis 3.1.",
+  "preheader": "Noch nicht eingelöst – und der Winterkalender legt ein Geschenk obendrauf.",
+  "at": "2026-12-15T17:00:00Z",
+  "aud": "nobuy",
+  "name": "Winterkalender 4 – Code verlängert (Di 15.12. 18 Uhr)"
+ },
+ "abend": {
+  "subject": "Dein Geschenk wartet nur noch bis Mitternacht ⏳",
+  "preheader": "Heute reserviert – bis 23:59 bestellen, dann ist es mit im Paket.",
+  "at": "automation 19:00",
+  "aud": "event",
+  "name": "Winterkalender – Erinnerung 19 Uhr (Automation)"
+ }
+}
