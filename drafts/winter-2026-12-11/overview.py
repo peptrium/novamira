@@ -47,15 +47,13 @@ def shot(name, title, sub=''):
 
 
 EKR = {'Retatrutide 10 mg': 8.79, 'Retatrutide 20 mg': 11.29, 'GHK-Cu 50 mg': 3.05, 'GHK-Cu 100 mg': 6.02, 'MOTS-c 10 mg': 6.57, 'BPC-157': 6.02,
-       'MT-2': 4.63, 'GLOW 70 mg': 16.66, 'Bac Water + Spritzen': 3.97, 'Gratisversand + Bac Water': 7.66}
+       'MT-2': 4.63, 'GLOW 70 mg': 16.66, 'Bac Water + Spritzen': 3.97, 'Gratisversand + Bac Water': 7.66, '5 € Gutschein': 5, '10 € Gutschein': 10}
 VK = {'Retatrutide 10 mg': 79.90, 'Retatrutide 20 mg': 149.90, 'GHK-Cu 50 mg': 39.90, 'GHK-Cu 100 mg': 74.90, 'MOTS-c 10 mg': 34.90, 'BPC-157': 39.90,
-      'MT-2': 29.90, 'GLOW 70 mg': 139.90, 'Bac Water + Spritzen': 19.80, 'Gratisversand + Bac Water': 14.80}
-DOORS = [('Mo 14', 'Start', 'Retatrutide 10 mg', 150), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80), ('Do 17', '', 'MOTS-c 10 mg', 100),
-         ('Fr 18', 'Last Call', 'BPC-157', 100), ('Sa 19', '', 'GHK-Cu 50 mg', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 250),
-         ('Mo 21', '', 'GHK-Cu 100 mg', 150), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'MOTS-c 10 mg', 100), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 150),
-         ('Fr 25', '1. Feiertag', 'GHK-Cu 50 mg', 100), ('Sa 26', '2. Feiertag', 'BPC-157', 100), ('So 27', '', 'MT-2', 80), ('Mo 28', '', 'MOTS-c 10 mg', 100),
-         ('Di 29', '', 'GHK-Cu 50 mg', 100), ('Mi 30', '', 'GHK-Cu 100 mg', 150), ('Do 31', 'Silvester', 'GLOW 70 mg', 250), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
-         ('Sa 2.1.', '', 'BPC-157', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 150)]
+      'MT-2': 29.90, 'GLOW 70 mg': 139.90, 'Bac Water + Spritzen': 19.80, 'Gratisversand + Bac Water': 14.80, '5 € Gutschein': 5, '10 € Gutschein': 10}
+DOORS = [('Mo 14', 'Start · große Tür', 'Retatrutide 10 mg', 150), ('Di 15', 'kleine Tür', '5 € Gutschein', 50), ('Mi 16', '', 'MT-2', 80),
+         ('Do 17', '', 'GHK-Cu 50 mg', 100), ('Fr 18', 'Last Call · kleine Tür', '10 € Gutschein', 80), ('Sa 19', '', 'MOTS-c 10 mg', 100),
+         ('So 20', '✨ Goldene Tür (sehr groß)', 'Retatrutide 20 mg', 250), ('Mo 21', '', 'BPC-157', 100), ('Di 22', 'kleine Tür', '10 € Gutschein', 80),
+         ('Mi 23', 'große Tür', 'GHK-Cu 100 mg', 150), ('Do 24', '🎄 Heiligabend · größte Tür', 'GLOW 70 mg', 200)]
 
 
 def eur(x): return f"{x:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.')
@@ -70,12 +68,12 @@ MAILS = [('So 13.12. · 10:00', 'Alle', 'Teaser: „Morgen öffnet sich die erst
          ('Mo 14.12. · 10:00', '~41 fällige Kunden (bekommen nur diese)', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen + Tür 14', 'm'),
          ('Di 15.12. · 18:00', 'Abonnenten ohne Bestellung (~95)', '„Dein 10-%-Code läuft bald ab“ – Codes werden bis 3.1. verlängert', 'm'),
          ('Fr 18.12. · 18:00', 'Alle', 'Last Call: „Bis So bestellen = vor Heiligabend da“', 'n'),
-         ('Mo 21.12. · 18:00', 'Alle', '„Tür 21: was steckt dahinter?“ + ehrlicher Liefer-Hinweis', 'n'),
-         ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + Heiligabend-Tür', 'n'),
-         ('Sa 26.12. · 11:00', 'Nicht-Käufer seit 14.', '„Zwischen den Jahren: deine Tür wartet“', 'n'),
-         ('Di 29.12. · 18:00', 'Einmal-Käufer', '„Deine 2. Bestellung“ + Januar-Guthaben', 'n'),
-         ('Do 31.12. · 11:00', 'Alle', 'Silvester-Tür (große Tür)', 'n'),
-         ('So 3.1. · 11:00', 'Alle', 'Finale: „Die letzte Tür – heute noch einmal groß“', 'n'),
+         ('So 20.12. · 10:00', 'Alle', '„Heute ist etwas anders …“ (Goldene Tür, ohne sie zu verraten)', 'n'),
+         ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + größte Tür', 'n'),
+         ('Sa 26.12. · 11:00', 'Alle', 'Neujahrs-Treppe startet: bis zu −20 %', 'n'),
+         ('Di 29.12. · 18:00', 'Einmal-Käufer', '„Deine 2. Bestellung“ + Treppe', 'n'),
+         ('Do 31.12. · 10:00', 'Alle', 'Silvester: heute +5 % auf jede Stufe', 'n'),
+         ('So 3.1. · 11:00', 'Nicht-Käufer seit 14.12.', 'Letzter Tag der Treppe', 'n'),
          ('Mo 4.1. · 10:00', 'Dezember-Käufer', '„Dein Januar-Guthaben ist da“', 'n')]
 mails = ''.join(f'<tr><td class="d">{w}</td><td>{t}<div class="m">{a}</div></td><td class="m">{"Entwurf unten ✓" if s=="m" else "2. Runde"}</td></tr>' for w, a, t, s in MAILS)
 
@@ -115,26 +113,27 @@ td.d{font-weight:800;white-space:nowrap;color:var(--gold);width:1%}td .m,.m{colo
 page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Winterkalender Übersicht</title><meta name="claude:search" content="Übersichtsseite einer Winteraktion für einen Online-Shop: ein klickbarer Kalender mit 21 Türen zum Öffnen, Entwürfe für Startseite, Warenkorb, Mails und eine Partner-Challenge, dazu eine Freigabe-Checkliste. Dunkles Nachtblau mit Gold und Schnee."><meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>{CSS}{KAL_CSS}</style></head><body><div class="w">
-<div class="ey">PEPTRIUM · WINTERAKTION 14.12. – 3.1.</div>
+<div class="ey">PEPTRIUM · WINTERAKTION 14.12. – 3.1. (Adventskalender + Neujahrs-Treppe)</div>
 <h1>Winterkalender – alles auf einer Seite</h1>
 <p class="lead">Alle Entwürfe zum Freigeben. Nichts davon ist live. Ganz unten kannst du abhaken, was passt.</p>
 
 <div class="kp">
-<div><b>🎄 21 Türen bis Neujahr</b><span>Suchbild: Türen in 8 Formen (Stern, Kugel, Haus, Tanne, Päckchen …), Nummern durcheinander. Tür von heute finden → öffnen → Rubbel-Los mit 6 Feldern (3 gleiche = Geschenk) + Bonusfeld für die Schneeflocke. Dauert etwa 1 Minute statt 3 Sekunden.</span></div>
-<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 250 € Warenwert. Jede Tür ist eine ganze Flasche, kein Bac-Water-Tag mehr.</span></div>
+<div><b>🎄 Adventskalender 14.–24.12.</b><span>11 Türen der Reihe nach, in verschiedenen Formen (Stern, Kugel, Haus, Päckchen …). Je größer die Tür, desto größer das Geschenk – Heiligabend ist die größte. Öffnen → Rubbel-Los mit 6 Feldern (3 gleiche = Geschenk) + Bonusfeld für die Schneeflocke.</span></div>
+<div><b>🎁 Flaschen + Gutscheine</b><span>8 Türen mit ganzen Flaschen (MT-2 bis GLOW, ab 80–250 €), 3 kleine Türen mit 5-/10-€-Gutscheinen ab 50/80 € – damit auch Erstkäufer mit kleinem Warenkorb etwas gewinnen.</span></div>
 <div><b>✨ Goldene Tür</b><span>An einem geheimen Tag: Retatrutide 20 mg (Wert 149,90 €) ab 250 €. Grund, täglich reinzuschauen.</span></div>
 <div><b>❄️ Schneeflocken sammeln</b><span>Jede geöffnete Tür = 1 Flocke. Januar-Guthaben aus den Dezember-Bestellungen: 10 %, mit 5 Flocken 20 %, mit 10 Flocken 25 %. Bringt die Leute jeden Tag zurück.</span></div>
-<div><b>✉️ Nur für Newsletter-Insider</b><span>Die erste Tür fragt nach der E-Mail. Abonnenten öffnen sofort, Neue melden sich an – das Geschenk gilt sofort, auch vor dem Bestätigungsklick. Deine Liste wächst jeden Tag.</span></div>
+<div><b>✉️ Spielen frei, Abholen mit E-Mail</b><span>Jeder Besucher kann Türen öffnen und rubbeln. Erst beim „Geschenk abholen“ kommt die E-Mail-Abfrage (eingeloggte Kunden nicht). Neue melden sich so zum Newsletter an – das Geschenk gilt sofort, auch vor dem Bestätigungsklick.</span></div>
+<div><b>🎆 Danach: Neujahrs-Treppe 25.12.–3.1.</b><span>Kein Kalender mehr, sondern automatischer Rabatt nach Warenkorb: ab 150 € −10 %, ab 250 € −15 %, ab 400 € −20 %. Silvester (31.12.) je Stufe +5 %. Details unten in Abschnitt 4.</span></div>
 <div><b>💰 Marge bleibt</b><span>Ein Tür-Geschenk kostet dich 3–17 € Einkauf (meist 3–6 % vom Mindestwert). Das Januar-Guthaben (bis 25 %, max. 50 €) gilt erst für die NÄCHSTE Bestellung – es holt Kunden zurück, statt die jetzige Bestellung billiger zu machen.</span></div>
 <div><b>🏆 Partner-Challenge</b><span>Ab 5 Bestellungen +5 %, je 2 weitere +1 %, max +10 %, rückwirkend.</span></div>
 </div>
 <div class="tl">
 <div><b>So 13.12.</b>Teaser-Mail, Partner-Info</div><div><b>Mo 14.12.</b>Start, Tür 14</div><div><b>bis Fr 18.12.</b>sicher vor Heiligabend da</div>
-<div><b>So 20.12.</b>Goldene Tür (geheim)</div><div><b>24.12.</b>Heiligabend: Retatrutide</div><div><b>31.12.</b>Silvester: GLOW</div><div><b>3.1.</b>Finale: Retatrutide</div><div><b>4.1.</b>alles aus, Januar-Guthaben</div>
+<div><b>So 20.12.</b>Goldene Tür</div><div><b>24.12.</b>Heiligabend: GLOW, Kalender endet</div><div><b>25.12.–3.1.</b>Neujahrs-Treppe −10/15/20 %</div><div><b>31.12.</b>Silvester: +5 % je Stufe</div><div><b>4.1.</b>alles aus, Januar-Guthaben</div>
 </div>
 
 <section><div class="sec-h"><span class="n">1</span><h2>Der Kalender – zum Ausprobieren</h2></div>
-<p class="hint">Such Tür 16 im Bild (die Nummern liegen durcheinander, Türen haben verschiedene Formen). Falsche Türen wackeln und sagen, wann sie dran sind; nach 12 Sekunden oder 3 Fehlversuchen hilft der 💡 Tipp. Dann E-Mail eingeben (beliebig, ist nur Demo), 6 Felder freirubbeln, bis 3 gleiche Geschenke da sind, danach das Bonusfeld für die Schneeflocke. Tür 14 und 15 sind schon offen (= 2 Flocken). Zukünftige Türen sind gesperrt, vergangene aufgedeckt. „Prototyp zurücksetzen“ unten im Kalender schließt die Tür wieder.</p>
+<p class="hint">Tür 14 und 15 sind schon offen (= 2 Flocken). Tippe auf die leuchtende Tür 16 (Stern), rubbel die 6 Felder frei, bis 3 gleiche Geschenke da sind, dann das Bonusfeld. Erst bei „Geschenk abholen“ fragt er nach der E-Mail (beliebig, ist nur Demo). „Prototyp zurücksetzen“ ganz unten setzt alles zurück.</p>
 <div id="kal" class="phone">{KAL_HTML}</div></section>
 
 <section><div class="sec-h"><span class="n">2</span><h2>Shop im Winter-Look</h2></div>
@@ -144,7 +143,7 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <section><div class="sec-h"><span class="n">3</span><h2>Die Türen</h2></div>
 <div class="tw"><div style="overflow-x:auto"><table>{doors}</table><p class="hint">* EK = dein Einkaufspreis laut Umsatz &amp; Marge. Der Shop-Wert ist das, was der Kunde sieht. Bestellt jemand mit einem Pen (ab 264,90 €), ist er bei jeder Tür automatisch dabei – auch bei der Goldenen.</p></div>
-<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde – geht in einem Tipp, auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: sieht aus wie jede andere, niemand weiß vorher, wann.<br>• Nur für Newsletter-Abonnenten (auch unbestätigt am selben Tag). Geschenk nur bei Bestellung mit derselben E-Mail – mehrere Adressen bringen nichts, weil auch Lieferadresse/Telefon geprüft werden.<br>• Schneeflocken: jede geöffnete Tür = 1 Flocke (auch ohne Bestellung), gezählt pro E-Mail auf dem Server – Handywechsel oder Cookies löschen ändert nichts.<br>• Nach dem Öffnen kommt ein Rubbel-Los: 6 Felder, darunter 3× das Geschenk des Tages. Kein Glücksspiel – jeder bekommt dasselbe Geschenk, das Rubbeln ist nur der Spaß. Die Schneeflocke gibt es erst nach dem Bonusfeld.</div></div><div class="ok" style="padding:14px 16px;margin-top:10px"><b>Januar-Guthaben – so ist es abgesichert</b><div class="hint" style="font-size:13.5px;line-height:1.55">• <b>Ein Code pro Kunde</b>, nicht pro Bestellung: Summe aller bezahlten Dezember-Bestellungen (14.–31.12.) × 10/20/25 %, als fester €-Betrag. Beispiel: 190 € im Dezember + 10 Flocken = 47,50 €.<br>• <b>Einmal nutzbar</b>, an die E-Mail gebunden (andere E-Mail = Fehlermeldung), gültig 4.–31.1.<br>• <b>Deckel 50 €</b> pro Code, einlösbar ab 100 € Warenwert – damit bleibt jede Januar-Bestellung im Plus.<br>• Nur Warenwert zählt (ohne Versand, Geschenke, Guthaben-Aufladung). Stornierte/erstattete Bestellungen zählen nicht, Testbestellungen nie.<br>• Flocken-Stufe = Stand am 31.12. um 23:59; Flocken ohne Bestellung bringen kein Guthaben (kostet dich nichts).<br>• <b>Wo finde ich ihn?</b> Ab 4.1. im Kundenkonto (Karte „Dein Januar-Guthaben“ mit Code, Betrag, Gültig bis, Kopier-Button), dazu Mail am 4.1. und Erinnerung am 25.1. Schon im Dezember zeigen Danke-Seite, Bestellmail und Konto: „Dein Januar-Guthaben bisher: X €“. Gäste bekommen ihn per Mail.<br>• Nicht mit Aufladungen oder Abo-Lieferungen per Guthaben kombinierbar; mit normalen Codes nicht kombinierbar (es gilt der bessere). Partner-Provision wird wie immer vom tatsächlich bezahlten Betrag berechnet.</div></div></div></div></section>
+<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet und abgeholt (E-Mail) wurde – geht auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: sieht aus wie jede andere, niemand weiß vorher, wann.<br>• Spielen darf jeder; abholen nur mit Newsletter-E-Mail (auch unbestätigt am selben Tag), eingeloggte Kunden direkt. Geschenk nur bei Bestellung mit derselben E-Mail – mehrere Adressen bringen nichts, weil auch Lieferadresse/Telefon geprüft werden.<br>• Schneeflocken: jede geöffnete Tür = 1 Flocke (auch ohne Bestellung), gezählt pro E-Mail auf dem Server – Handywechsel oder Cookies löschen ändert nichts.<br>• Gutschein-Türen: 5 € ab 50 € bzw. 10 € ab 80 € Warenwert, automatisch abgezogen, nur am selben Tag, nicht mit anderen Codes.<br>• Nach dem Öffnen kommt ein Rubbel-Los: 6 Felder, darunter 3× das Geschenk des Tages. Kein Glücksspiel – jeder bekommt dasselbe Geschenk, das Rubbeln ist nur der Spaß. Die Schneeflocke gibt es erst nach dem Bonusfeld.</div></div><div class="ok" style="padding:14px 16px;margin-top:10px"><b>Januar-Guthaben – so ist es abgesichert</b><div class="hint" style="font-size:13.5px;line-height:1.55">• <b>Ein Code pro Kunde</b>, nicht pro Bestellung: Summe aller bezahlten Kalender-Bestellungen (14.–24.12.) × 10/20/25 %, als fester €-Betrag. Beispiel: 190 € im Dezember + 10 Flocken = 47,50 €.<br>• <b>Einmal nutzbar</b>, an die E-Mail gebunden (andere E-Mail = Fehlermeldung), gültig 4.–31.1.<br>• <b>Deckel 50 €</b> pro Code, einlösbar ab 100 € Warenwert – damit bleibt jede Januar-Bestellung im Plus.<br>• Nur Warenwert zählt (ohne Versand, Geschenke, Guthaben-Aufladung). Stornierte/erstattete Bestellungen zählen nicht, Testbestellungen nie.<br>• Flocken-Stufe = Stand am 24.12. um 23:59 (max. 11 Flocken möglich); Flocken ohne Bestellung bringen kein Guthaben (kostet dich nichts).<br>• <b>Wo finde ich ihn?</b> Ab 4.1. im Kundenkonto (Karte „Dein Januar-Guthaben“ mit Code, Betrag, Gültig bis, Kopier-Button), dazu Mail am 4.1. und Erinnerung am 25.1. Schon im Dezember zeigen Danke-Seite, Bestellmail und Konto: „Dein Januar-Guthaben bisher: X €“. Gäste bekommen ihn per Mail.<br>• Nicht mit Aufladungen oder Abo-Lieferungen per Guthaben kombinierbar; mit normalen Codes nicht kombinierbar (es gilt der bessere). Partner-Provision wird wie immer vom tatsächlich bezahlten Betrag berechnet.</div></div><div class="ok" style="padding:14px 16px;margin-top:10px"><b>🎆 Nach Heiligabend: Neujahrs-Treppe (25.12.–3.1.) – mein Vorschlag</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Automatisch im Warenkorb, kein Code nötig: <b>ab 150 € −10 %, ab 250 € −15 %, ab 400 € −20 %</b>. Der Warenkorb zeigt „Noch 32 € bis −15 %“.<br>• Warum Treppe statt pauschal −20 %: Kleine Bestellungen bleiben voll bezahlt, große werden belohnt – der Durchschnittsbon (jetzt ~194 €) steigt Richtung 250 €. Pauschal −20 % hätte bei einer 100-€-Bestellung 20 € gekostet, ohne dass sie größer wird.<br>• Zwischen den Jahren haben die Leute Zeit und Weihnachtsgeld, Versand läuft ab Mo 28.12. wieder.<br>• <b>Silvester 31.12.:</b> nur heute +5 % je Stufe (15/20/25 %) – ein Grund, an dem Tag eine Mail zu schicken.<br>• Gilt auf alles (auch Pens), nicht mit anderen Codes kombinierbar, Partner-Codes zählen trotzdem für die Zuordnung (wie bei Black Week). Partner-Challenge läuft weiter bis 3.1.<br>• Januar-Guthaben und Schneeflocken gibt es nur für Kalender-Bestellungen 14.–24.12. – sonst doppelt rabattiert.<br>• Alternativ, falls du lieber Geschenke als Rabatt willst: „Neujahrs-Paket“ – ab 200 € eine Flasche nach Wahl gratis. Ich empfehle aber die Treppe, weil sie sich nach den Geschenken im Advent frisch anfühlt.</div></div></div></div></section>
 
 <section><div class="sec-h"><span class="n">4</span><h2>Mails</h2></div>
 <table>{mails}</table>
@@ -169,11 +168,12 @@ page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name
 
 <section><div class="sec-h"><span class="n">7</span><h2>Freigabe</h2></div>
 <div class="ok">
-<label><input type="checkbox">Winterkalender 14.12.–3.1. mit Tür-Öffnen-Spiel + Rubbelfeld<small>Geschenk nur mit geöffneter Tür</small></label>
+<label><input type="checkbox">Adventskalender 14.–24.12. (Türen der Reihe nach, Größe = Geschenk) + Rubbel-Los<small>Spielen frei, Abholen mit E-Mail</small></label>
+<label><input type="checkbox">Neujahrs-Treppe 25.12.–3.1.: ab 150/250/400 € −10/15/20 %, Silvester +5 %</label>
 <label><input type="checkbox">Schneeflocken: 10 % / 5 Flocken 20 % / 10 Flocken 25 % Januar-Guthaben<small>einmalig, an die E-Mail gebunden, im Kundenkonto sichtbar – Regeln siehe Abschnitt 3</small></label>
-<label><input type="checkbox">Kalender-Geschenke nur für Newsletter-Abonnenten</label>
-<label><input type="checkbox">Türen mit ganzen Flaschen wie in der Tabelle<small>Bitte prüfen: reicht dein Vorrat? Grob geschätzt 3–6 Geschenke pro Tag.</small></label>
-<label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 250 € am So 20.12.</label>
+<label><input type="checkbox">Kalender-Geschenke nur mit Newsletter-E-Mail (beim Abholen)</label>
+<label><input type="checkbox">Türen wie in der Tabelle (8 Flaschen, 3 Gutscheine)<small>Bitte prüfen: reicht dein Vorrat? Grob geschätzt 3–6 Geschenke pro Tag.</small></label>
+<label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 250 € am So 20.12., Heiligabend GLOW ab 200 €</label>
 <label><input type="checkbox">10 % Januar-Guthaben für Dezember-Bestellungen</label>
 <label><input type="checkbox">Partner-Challenge wie im Bild</label>
 <label><input type="checkbox">Mails 1–4 so einplanen</label>

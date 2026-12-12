@@ -63,7 +63,7 @@ TIERS = [(150, 'Gratisversand'), (200, 'Injektionskit'), (350, 'GHK-Cu'), (500, 
 topbar = ('<div style="background:linear-gradient(90deg,#0E2350,#1C3566,#0E2350);padding:10px 14px;text-align:center;font:600 12px/1.35 Inter;color:#fff;position:relative;z-index:6">'
           '🎄 <b>Tür 16 wartet:</b> Was steckt dahinter? <u>Jetzt öffnen</u> · <span class="gold">07:42:18</span></div>')
 hero = (f'<div class="w night" style="height:690px">{snow(80,690)}{hd("WINTERKALENDER")}'
-        '<div style="position:relative;z-index:5;padding:6px 22px 0"><div class="pill">14.12. – 3.1.</div>'
+        '<div style="position:relative;z-index:5;padding:6px 22px 0"><div class="pill">14. – 24.12.</div>'
         '<div class="h1" style="margin-top:16px">Jeden Tag<br>eine Tür.<br><span class="ice">Jeden Tag<br>gratis dazu.</span></div>'
         '<div class="p" style="margin-top:14px;max-width:215px">Hinter jeder Tür eine ganze Flasche gratis – bis zu Retatrutide.</div></div>'
         '<img class="v" src="img/reta.png" style="right:50px;top:318px;height:190px;transform:rotate(6deg)">'
@@ -214,7 +214,7 @@ def tiers_mail():
     return f'<div style="padding:24px 22px 0"><div class="ey">OBENDRAUF: WINTER-GESCHENKE</div><div style="margin-top:8px;border-top:1px solid #1A2C55">{rows}</div></div>'
 
 
-def strip(title='WAS HINTER DEN TÜREN STECKT', sub='Ganze Flaschen gratis zu deiner Bestellung – je nach Tür ab 80 € Warenwert.'):
+def strip(title='WAS HINTER DEN TÜREN STECKT', sub='Ganze Flaschen gratis zu deiner Bestellung – je nach Tür ab 50 € Warenwert. Dazu ein paar 5- und 10-€-Gutscheine.'):
     items = [('reta.png', 'Retatrutide', '10 &amp; 20 mg'), ('ghk.png', 'GHK-Cu', '50 &amp; 100 mg'), ('mots.png', 'MOTS-c', '10 mg'), ('bpc.png', 'BPC-157', '10 mg')]
     cards = ''.join(f'<div style="flex:1;border-radius:14px;background:#0D1A36;border:1px solid #1A2C55;overflow:hidden;text-align:center"><div style="height:96px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(circle at 50% 30%,#24407A,#0D1A36)"><img src="img/{i}" style="height:88px"></div><div style="padding:8px 4px 10px"><div style="font:700 12px Inter">{n}</div><div style="font:500 10.5px Inter;color:#9FB2D3">{m}</div></div></div>' for i, n, m in items)
     return (f'<div style="padding:24px 22px 0"><div class="ey">{title}</div><div style="font:500 13.5px/1.5 Inter;color:#C9D6EE;margin-top:8px">{sub}</div>'
@@ -237,8 +237,8 @@ def jan():
 mail('mail-1-teaser', 'Morgen öffnet sich die erste Tür 🎄', 'Hinter den Türen: ganze Flaschen gratis – bis zu Retatrutide 20 mg.',
      f'<div class="night" style="position:relative;height:510px;overflow:hidden">{snow(70,510)}{hd("WINTERKALENDER")}'
      '<div style="position:relative;z-index:5;text-align:center;padding:30px 22px 0"><div class="pill">AB MORGEN · MO 14.12.</div>'
-     '<div style="font:800 46px/1 Sora;letter-spacing:-.045em;margin-top:18px">21 Türen.<br><span class="ice">21 Flaschen.</span></div>'
-     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Neujahr jeden Tag eine Tür. Dahinter: ganze Flaschen GHK-Cu, MOTS-c, BPC-157 – bis zu Retatrutide. Gratis zu deiner Bestellung – exklusiv für Newsletter-Insider wie dich.</div></div>'
+     '<div style="font:800 46px/1 Sora;letter-spacing:-.045em;margin-top:18px">11 Türen.<br><span class="ice">11 Geschenke.</span></div>'
+     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Heiligabend jeden Tag eine Tür. Dahinter: ganze Flaschen GHK-Cu, MOTS-c, BPC-157, Retatrutide – und an Heiligabend die größte Tür. Gratis zu deiner Bestellung – exklusiv für Newsletter-Insider wie dich.</div></div>'
      # mini doors row
      '<div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:8px;z-index:5">'
      + ''.join(f'<div style="width:52px;height:68px;border-radius:12px;background:{"linear-gradient(135deg,#F7DE9E,#C99A3D)" if d==14 else "linear-gradient(160deg,#16305F,#0C1A38)"};border:1px solid rgba(156,195,255,.3);display:flex;align-items:center;justify-content:center;font:800 20px Sora;color:{"#2A1C05" if d==14 else "#fff"};{"box-shadow:0 0 26px rgba(242,208,138,.55);transform:translateY(-8px)" if d==14 else ""}">{d}</div>' for d in [14, 15, 16, 17, 18, 19]) +
@@ -253,7 +253,7 @@ mail('mail-1-teaser', 'Morgen öffnet sich die erste Tür 🎄', 'Hinter den Tü
      '<div style="padding:22px 22px 26px"><a class="btn">Schon mal reinschauen</a><div style="text-align:center;font:500 12px Inter;color:#8FA3C7;margin-top:10px">Tür 14 geht morgen um 0 Uhr auf</div></div>')
 
 # 2 Start
-mail('mail-2-start', 'Hinter Tür 14 steckt eine ganze Flasche 👀', 'Öffne sie heute – 21 Türen bis Neujahr, eine davon golden.',
+mail('mail-2-start', 'Hinter Tür 14 steckt eine ganze Flasche 👀', 'Öffne sie heute – 11 Türen bis Heiligabend, eine davon golden.',
      f'<div class="night" style="position:relative;height:600px;overflow:hidden">{snow(80,600)}{hd("WINTER BEI PEPTRIUM")}'
      '<div style="position:relative;z-index:5;padding:14px 22px 0"><div class="pill">TÜR 14 · HEUTE OFFEN</div>'
      '<div style="font:800 48px/.98 Sora;letter-spacing:-.05em;margin-top:16px">Der Winter<br><span class="ice">ist eröffnet.</span></div>'
@@ -261,7 +261,7 @@ mail('mail-2-start', 'Hinter Tür 14 steckt eine ganze Flasche 👀', 'Öffne si
      '<img class="v" src="img/reta.png" style="left:34px;top:330px;height:230px;transform:rotate(-5deg)">'
      '<img class="v" src="img/pen.png" style="left:118px;top:400px;width:250px;transform:rotate(-14deg)">'
      '<div style="position:absolute;right:20px;top:250px;z-index:7;width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#F7DE9E,#C99A3D);color:#2A1C05;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);box-shadow:0 0 40px rgba(242,208,138,.5)"><small style="font:800 9px Inter;letter-spacing:.16em">JEDEN TAG</small><b style="font:800 25px/1 Sora;margin:3px 0">GRATIS</b><small style="font:800 9px Inter;letter-spacing:.14em">DAZU</small></div>'
-     '</div><div style="padding:22px 0 0">' + doorrow(14) + '</div>' + strip('NOCH 20 TÜREN BIS NEUJAHR', 'Jeden Tag eine neue Tür, jeden Tag ein neues Gratis-Produkt.') + jan() +
+     '</div><div style="padding:22px 0 0">' + doorrow(14) + '</div>' + strip('NOCH 10 TÜREN BIS HEILIGABEND', 'Ganze Flaschen oder Gutscheine – je größer die Tür, desto größer das Geschenk.') + jan() +
      '<div style="padding:22px 22px 0"><div class="ey">VOR HEILIGABEND DA</div><div style="font:500 14px/1.55 Inter;color:#C9D6EE;margin-top:8px">Bestell bis <b style="color:#fff">Fr 18.12.</b> – wir versenden wie immer in 2 Werktagen, diskret verpackt.</div></div>'
      '<div style="padding:22px 22px 26px"><a class="btn g">Tür 14 öffnen 🎁</a><div style="height:10px"></div><a class="btn o">Alle Türen ansehen</a></div>')
 

@@ -1,38 +1,28 @@
-# Klickbarer Prototyp v4: Suchbild-Kalender (Türen in verschiedenen Formen, Nummern durcheinander) + Rubbel-Los mit 6 Feldern + Bonusfeld -> tuer-spiel.html
+# Klickbarer Prototyp v5: Adventskalender 14.–24.12. (Türen der Reihe nach, Größe je nach Geschenk, Gutschein-Türen, E-Mail erst beim Abholen) + Rubbel-Los mit 6 Feldern + Bonusfeld -> tuer-spiel.html
 import json, sys, random
 I = json.load(open(sys.argv[1]))
 
-# Tag-Label -> Geschenk, Bild, Mindestwert, Besonderheit
-G = {
-    '14': ('Retatrutide 10 mg', 'reta', 150, 'Start'), '15': ('GHK-Cu 50 mg', 'ghk', 100, ''), '16': ('MT-2', 'mt2', 80, ''),
-    '17': ('MOTS-c 10 mg', 'mots', 100, ''), '18': ('BPC-157', 'bpc', 100, ''), '19': ('GHK-Cu 50 mg', 'ghk', 100, ''),
-    '20': ('Retatrutide 20 mg', 'reta', 250, 'gold'), '21': ('GHK-Cu 100 mg', 'ghk', 150, ''), '22': ('MT-2', 'mt2', 80, ''),
-    '23': ('MOTS-c 10 mg', 'mots', 100, ''), '24': ('Retatrutide 10 mg', 'reta', 150, 'Heiligabend'), '25': ('GHK-Cu 50 mg', 'ghk', 100, ''),
-    '26': ('BPC-157', 'bpc', 100, ''), '27': ('MT-2', 'mt2', 80, ''), '28': ('MOTS-c 10 mg', 'mots', 100, ''),
-    '29': ('GHK-Cu 50 mg', 'ghk', 100, ''), '30': ('GHK-Cu 100 mg', 'ghk', 150, ''), '31': ('GLOW 70 mg', 'glow', 250, 'Silvester'),
-    '1.1.': ('GHK-Cu 50 mg', 'ghk', 100, 'Neujahr'), '2.1.': ('BPC-157', 'bpc', 100, ''), '3.1.': ('Retatrutide 10 mg', 'reta', 150, 'Finale'),
-}
-ORDER = ['14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '1.1.', '2.1.', '3.1.']
-TODAY = '16'  # Demo: 14 + 15 schon offen
-
-# Plätze im 360x900-Bild: x, y, w, h, Form, Farbe
-SLOTS = [
-    (14, 18, 96, 120, 'rect', 0), (124, 30, 84, 84, 'circle', 2), (222, 16, 124, 90, 'rect', 3),
-    (20, 152, 88, 88, 'star', 1), (118, 132, 110, 130, 'arch', 4), (242, 122, 100, 100, 'ball', 0),
-    (14, 252, 120, 92, 'gift', 2), (146, 276, 80, 80, 'circle', 1), (238, 236, 108, 140, 'house', 3),
-    (18, 360, 90, 120, 'arch', 0), (120, 372, 120, 96, 'rect', 4), (252, 392, 94, 94, 'star', 2),
-    (16, 496, 104, 104, 'ball', 3), (132, 484, 96, 126, 'rect', 1), (240, 500, 106, 92, 'gift', 0),
-    (24, 616, 120, 90, 'rect', 2), (158, 628, 86, 86, 'circle', 4), (254, 606, 92, 130, 'tree', 1),
-    (14, 722, 96, 126, 'house', 4), (124, 736, 120, 110, 'gift', 3), (258, 752, 90, 90, 'star', 0),
+# Tag, Geschenk, Bild oder Gutschein-Betrag, Mindestwert, Besonderheit, Form, Farbe, Größe, Rasterplatz (Spalte, Zeile)
+DOORS = [
+    ('14', 'Retatrutide 10 mg', 'reta', 150, 'Start', 'rect', 0, 'l', '1 / 3', '1'),
+    ('15', '5 € Gutschein', 5, 50, '', 'ball', 3, 's', '3', '1'),
+    ('16', 'MT-2', 'mt2', 80, '', 'star', 1, 'm', '1', '2'),
+    ('17', 'GHK-Cu 50 mg', 'ghk', 100, '', 'arch', 2, 'm', '2', '2'),
+    ('18', '10 € Gutschein', 10, 80, 'Last Call', 'circle', 4, 's', '3', '2'),
+    ('19', 'MOTS-c 10 mg', 'mots', 100, '', 'rect', 3, 'm', '1', '3'),
+    ('20', 'Retatrutide 20 mg', 'reta', 250, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
+    ('21', 'BPC-157', 'bpc', 100, '', 'ball', 0, 'm', '1', '4'),
+    ('22', '10 € Gutschein', 10, 80, '', 'star', 2, 's', '1', '5'),
+    ('23', 'GHK-Cu 100 mg', 'ghk', 150, '', 'gift', 4, 'l', '2 / 4', '5'),
+    ('24', 'GLOW 70 mg', 'glow', 200, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
 ]
-LABELS = ['22', '3.1.', '17', '29', '14', '25', '31', '19', '2.1.', '26', '16', '20', '28', '23', '1.1.', '15', '30', '27', '24', '18', '21']
+ORDER = [d[0] for d in DOORS]
+TODAY = '16'  # Demo: 14 + 15 schon offen
 doors = []
-for (x, y, w, h, sh, col), lab in zip(SLOTS, LABELS):
-    g, im, m, sp = G[lab]
+for lab, g, im, m, sp, sh, col, sz, gc, gr in DOORS:
     idx = ORDER.index(lab)
     st = 'past' if idx < ORDER.index(TODAY) else ('today' if lab == TODAY else 'future')
-    doors.append(dict(l=lab, g=g, i=I[im], m=m, x=sp, st=st, sh=sh, c=col,
-                      p=[round(x / 3.6, 2), round(y / 9, 2), round(w / 3.6, 2), round(h / 9, 2)]))
+    doors.append(dict(l=lab, g=g, i=I[im] if isinstance(im, str) else '', v=im if isinstance(im, int) else 0, m=m, x=sp, st=st, sh=sh, c=col, sz=sz, gc=gc, gr=gr))
 
 html = r'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Winterkalender – Prototyp</title>
@@ -67,9 +57,14 @@ h1{font:800 31px/1.08 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .find b{font:800 14px Inter}.find b span{color:var(--gold)}
 .tip{border:0;background:rgba(242,208,138,.15);color:var(--gold);font:700 12px Inter;padding:8px 12px;border-radius:999px;cursor:pointer;opacity:.35;transition:.4s}
 .tip.ready{opacity:1;animation:tipb 1.6s ease-in-out infinite}@keyframes tipb{50%{background:rgba(242,208,138,.32)}}
-.scene{position:relative;width:100%;aspect-ratio:360/900;margin-top:14px;border-radius:24px;overflow:hidden;background:linear-gradient(#0D1C3D,#0A1530 60%,#0B1835);border:1px solid rgba(156,195,255,.18)}
+.scene{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:108px;gap:14px;margin-top:16px;padding:22px 14px 70px;border-radius:24px;overflow:hidden;background:linear-gradient(#0D1C3D,#0A1530 60%,#0B1835);border:1px solid rgba(156,195,255,.18)}
 .scene svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.door{position:absolute;perspective:600px;cursor:pointer}
+.door{position:relative;perspective:700px;cursor:pointer;z-index:1}.door.s{margin:12%}
+.door .tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:4;background:#050A16;border:1px solid rgba(242,208,138,.5);color:var(--gold);font:800 9px Inter;letter-spacing:.12em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.door.today{animation:pulse 2.2s ease-in-out infinite;border-radius:16px}@keyframes pulse{0%,100%{filter:drop-shadow(0 0 8px rgba(242,208,138,.35))}50%{filter:drop-shadow(0 0 22px rgba(242,208,138,.85))}}
+.door.today .tag{background:var(--gold);color:#2A1C05}
+.door .in .vc,.f .vc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72%;aspect-ratio:1.5;border-radius:10px;background:linear-gradient(135deg,#F7DE9E,#C99A3D);color:#2A1C05;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+.vc b{font:800 22px/1 Sora}.vc small{font:800 7px Inter;letter-spacing:.16em;margin-top:3px}
 .door .in,.door .face,.door .fi{position:absolute;inset:0}
 .door .in{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFF3D2,#E7B85A 60%,#8A6420);overflow:hidden}
 .door .in img{height:62%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
@@ -77,7 +72,7 @@ h1{font:800 31px/1.08 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .door .fi{inset:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .door .fi:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:14px 14px;opacity:.6}
 .door .nm{position:relative;font:800 28px/1 Sora;letter-spacing:-.03em;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.door.lg .nm{font-size:34px}.door.sm .nm{font-size:21px}
+.door.xl .nm{font-size:54px}.door.l .nm{font-size:40px}.door.s .nm{font-size:20px}
 .door .nm.s{font-family:'Playfair Display',serif;font-style:italic;font-weight:700}
 .door .knob{position:absolute;right:7px;top:50%;width:5px;height:14px;margin-top:-7px;border-radius:3px;background:linear-gradient(#F7DE9E,#B8892E);z-index:3}
 .c0 .fi{background:linear-gradient(160deg,#1C3A70,#0E1E42)}.c1 .fi{background:linear-gradient(160deg,#2B2A63,#16163A)}
@@ -93,14 +88,14 @@ h1{font:800 31px/1.08 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .ball:before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:12px;margin-left:-9px;border-radius:3px 3px 1px 1px;background:linear-gradient(#F7DE9E,#B8892E);z-index:3}
 .star .in,.star .face,.star .fi{clip-path:polygon(50% 0,62% 34%,98% 36%,70% 58%,80% 94%,50% 73%,20% 94%,30% 58%,2% 36%,38% 34%)}
 .star .knob,.tree .knob,.house .knob{display:none}
-.star .nm{font-size:19px!important;margin-top:10%}
+.star .nm{font-size:19px!important;margin-top:10%}.door.xl.house .nm{margin-top:24%}
 .house .in,.house .face,.house .fi{clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%)}
 .house .nm{margin-top:28%}
 .tree .in,.tree .face,.tree .fi{clip-path:polygon(50% 0,82% 32%,68% 32%,94% 66%,62% 66%,62% 100%,38% 100%,38% 66%,6% 66%,32% 32%,18% 32%)}
 .tree .nm{font-size:19px!important;margin-top:18%}
 .door.open .face,.door.past .face{transform:rotateY(-112deg)}
 .door.past .in{filter:saturate(.5) brightness(.65)}
-.door.past:after{content:"✓";position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:#2FA36B;color:#fff;font:800 12px/20px Inter;text-align:center;z-index:4}
+.door.past:after{z-index:5;content:"✓";position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:#2FA36B;color:#fff;font:800 12px/20px Inter;text-align:center;z-index:4}
 .door.shake{animation:shake .45s}
 @keyframes shake{20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .door.hint{animation:hint 1s ease-in-out 3}
@@ -135,7 +130,7 @@ h1{font:800 31px/1.08 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .after{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .6s}
 .after.on{max-height:520px;opacity:1}
 .gbx{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:16px;background:rgba(242,208,138,.1);border:1px solid rgba(242,208,138,.4);text-align:left}
-.gbx img{height:74px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.gbx img{height:74px;}.gbx .vc{width:100%}.gbx x{filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
 .gbx b{font:800 19px/1.2 Sora}
 .lock{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(47,163,107,.15);border:1px solid rgba(47,163,107,.5);color:#7FE0AE;border-radius:999px;padding:8px 13px;font:700 12px Inter}
 .cnt{font:700 12.5px Inter;color:#9FB2D3;margin-top:10px}.cnt b{color:#fff;font-variant-numeric:tabular-nums}
@@ -148,20 +143,19 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 <canvas id="snow"></canvas><canvas id="fx"></canvas>
 <div class="wrap">
  <div class="hd"><div class="lg"><img src="__LOGO__"><b>PEPTRIUM</b></div><span>WINTERKALENDER</span></div>
- <div class="top"><div class="pill">14.12. – 3.1. · JEDEN TAG EINE TÜR</div>
- <h1>Finde die Tür.<br><span class="ice">Rubbel dein Geschenk frei.</span></h1>
- <p class="sub">Die Türen sind gut versteckt. Finde die von heute, öffne sie und rubbel das Los frei.</p>
- <div class="hook">Hinter jeder Tür eine ganze Flasche – bis zu Retatrutide 20 mg. Eine Tür ist golden. Exklusiv für Newsletter-Insider.</div></div>
+ <div class="top"><div class="pill">14. – 24.12. · ADVENTSKALENDER</div>
+ <h1>Jeden Tag eine Tür.<br><span class="ice">Rubbel dein Geschenk frei.</span></h1>
+ <p class="sub">Tür von heute öffnen, Los freirubbeln, Geschenk abholen. Je größer die Tür, desto größer das Geschenk.</p>
+ <div class="hook">Ganze Flaschen und Gutscheine – bis zu GLOW an Heiligabend. Eine Tür ist golden.</div></div>
  <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 Schneeflocken</b><small id="fls"></small></div><div class="pct" id="flp">10 %</div></div><div class="fl" id="fl"></div><div class="leg"></div></div>
- <div class="find"><b>🔍 Finde heute <span>Tür __TODAY__</span></b><button class="tip" id="tip">💡 Tipp</button></div>
- <div class="scene" id="sc"><svg class="bg" viewBox="0 0 360 900" preserveAspectRatio="none">
+ <div class="scene" id="sc"><svg class="bg" viewBox="0 0 360 900" preserveAspectRatio="none" style="z-index:0">
   <g fill="#fff">__STARS__</g>
   <path d="M0 830 Q60 790 130 815 T260 805 T360 812 V900 H0Z" fill="#1A2E58"/>
   <path d="M0 860 Q90 830 180 852 T360 846 V900 H0Z" fill="#DDE8F8" opacity=".9"/>
   <g fill="#0B1630" opacity=".85"><path d="M30 860 l14 -40 l14 40z"/><path d="M300 856 l12 -34 l12 34z"/><path d="M200 866 l10 -28 l10 28z"/></g>
  </svg></div>
- <p class="hint2">Falsche Tür? Kein Problem – sie verrät dir, wann sie dran ist.<br>Geschenk gilt bei Bestellung am selben Tag ab dem Mindestwert.</p>
- <button class="reset" onclick="try{localStorage.removeItem('spw_v4')}catch(e){};location.reload()">Prototyp zurücksetzen</button>
+ <p class="hint2">Spielen kann jeder. Zum Abholen brauchst du nur deine E-Mail (eingeloggt geht es direkt).<br>Geschenk gilt bei Bestellung am selben Tag ab dem Mindestwert.</p>
+ <button class="reset" onclick="try{localStorage.removeItem('spw_v5')}catch(e){};location.reload()">Prototyp zurücksetzen</button>
 </div>
 <div class="ov" id="ov"><div class="card" id="card"><button class="x" onclick="closeOv()">✕</button>
  <div class="ey" id="rey">TÜR 16 · DEIN LOS</div>
@@ -171,25 +165,25 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
  <div class="prog" id="prog"></div>
  <div class="bon" id="bon"><div class="ct"><b>+1</b> ❄ Schneeflocke</div></div>
  <div class="after" id="after">
-  <div class="gbx"><img id="rimg"><div><div class="ey" style="font-size:9px">DEIN GESCHENK</div><b id="rname"></b><div id="rtxt" style="font:500 12.5px/1.45 Inter;color:#C9D6EE;margin-top:4px"></div></div></div>
-  <div class="lock">✓ Für dich reserviert</div>
+  <div class="gbx"><div id="rpic" style="width:80px;display:flex;justify-content:center;flex:none"></div><div><div class="ey" style="font-size:9px">DEIN GESCHENK</div><b id="rname"></b><div id="rtxt" style="font:500 12.5px/1.45 Inter;color:#C9D6EE;margin-top:4px"></div></div></div>
+  <div class="lock" id="lock">✓ Für dich reserviert</div>
   <div class="cnt">Gilt nur heute · noch <b id="cd">--:--:--</b></div>
-  <button class="btn" onclick="toast('→ würde jetzt den Shop öffnen')">Geschenk sichern – zum Shop</button>
+  <button class="btn" id="claim">Geschenk abholen 🎁</button>
   <button class="btn2" onclick="closeOv()">Später</button>
  </div>
 </div></div>
 <div class="ov" id="gate"><div class="card"><button class="x" onclick="document.getElementById('gate').classList.remove('on')">✕</button>
- <div class="ey">GEFUNDEN! · NUR FÜR INSIDER</div><h2>Deine E-Mail – dann geht die Tür auf.</h2>
- <p>Kalender-Geschenke und Schneeflocken gibt es für Newsletter-Abonnenten. Schon dabei? Einfach deine Adresse eingeben.</p>
+ <div class="ey">FAST GESCHAFFT</div><h2>Wohin sollen wir dein Geschenk reservieren?</h2>
+ <p>Kalender-Geschenke und Schneeflocken gibt es für Newsletter-Insider. Schon dabei? Einfach deine Adresse eingeben – deine Flocken werden gleich mit gespeichert.</p>
  <input id="gm" type="email" placeholder="deine@email.de" style="width:100%;margin-top:14px;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0B1630;color:#fff;font:500 16px Inter">
- <button class="btn" id="gok">Tür öffnen 🎁</button>
+ <button class="btn" id="gok">Geschenk reservieren</button>
  <p style="font-size:11.5px;color:#8FA3C7">Abmelden jederzeit mit einem Klick. Bestätigungslink kommt per Mail – das Geschenk von heute gilt trotzdem sofort.</p>
 </div></div>
 <div class="toast" id="t"></div>
 <script>
 {
 const D=__DATA__;
-const KEY='spw_v4';let st={open:false};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+const KEY='spw_v5';let st={open:false};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const PAST=D.filter(d=>d.st=='past').length;
 function flakes(){return PAST+(st.bonus?1:0)}
@@ -200,22 +194,21 @@ function drawFlakes(popIdx){const n=Math.min(10,flakes()),fl=document.getElement
  document.getElementById('fls').textContent=n>=10?'Maximum erreicht: 25 % Januar-Guthaben.':n>=5?'20 % gesichert – noch '+(10-n)+' bis 25 %.':'Noch '+(5-n)+' Tür'+(5-n==1?'':'en')+' bis 20 % Januar-Guthaben.';
  document.getElementById('flk').classList.toggle('done',n>=5)}
 drawFlakes(-1);
-const sc=document.getElementById('sc');let wrong=0;
-D.forEach((d,k)=>{const el=document.createElement('div');const w=d.p[2];
- el.className='door '+d.sh+' c'+d.c+(d.st=='past'?' past':'')+(w>31?' lg':w<24?' sm':'');
- el.style.cssText='left:'+d.p[0]+'%;top:'+d.p[1]+'%;width:'+d.p[2]+'%;height:'+d.p[3]+'%';
- el.innerHTML='<div class="in"><img src="'+d.i+'"></div><div class="face"><div class="fi"><span class="nm'+(k%3==1?' s':'')+'">'+d.l+'</span></div><span class="knob"></span></div>';
+const sc=document.getElementById('sc');
+const pic=(d,cls)=>d.v?'<div class="vc"><b>'+d.v+' €</b><small>GUTSCHEIN</small></div>':'<img src="'+d.i+'"'+(cls||'')+'>';
+D.forEach((d,k)=>{const el=document.createElement('div');
+ el.className='door '+d.sh+' c'+d.c+' '+d.sz+(d.st=='past'?' past':'')+(d.st=='today'?' today':'');
+ el.style.gridColumn=d.gc;el.style.gridRow=d.gr;
+ const tag=d.st=='today'?'HEUTE':(d.x&&d.x!=='gold'?d.x.toUpperCase():'');
+ el.innerHTML='<div class="in">'+pic(d)+'</div><div class="face"><div class="fi"><span class="nm'+(k%3==1?' s':'')+'">'+d.l+'</span></div><span class="knob"></span></div>'+(tag?'<span class="tag">'+tag+'</span>':'');
  if(d.st=='today'&&st.open)el.classList.add('open');
  el.onclick=()=>tap(el,d);d.el=el;sc.appendChild(el)});
-const tip=document.getElementById('tip');setTimeout(()=>tip.classList.add('ready'),12000);
-tip.onclick=()=>{if(!tip.classList.contains('ready')){toast('Such noch ein bisschen 😉');return}const t=D.find(d=>d.st=='today').el;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('hint');void t.offsetWidth;t.classList.add('hint')};
-function dateOf(l){return l.includes('.')?l:l+'.12.'}
+function dateOf(l){return l+'.12.'}
 function tap(el,d){
  if(d.st=='past'){toast('Tür '+d.l+' hast du schon geöffnet ✓');return}
- if(d.st=='future'){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');buzz(20);wrong++;
-  toast('Das ist Tür '+d.l+' – die öffnet am '+dateOf(d.l)+' Such weiter!');if(wrong>=3)tip.classList.add('ready');return}
+ if(d.st=='future'){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');buzz(20);
+  toast('🔒 Tür '+d.l+' öffnet sich erst am '+dateOf(d.l));return}
  if(el.classList.contains('open')){reveal(d,true);return}
- if(!st.mail){const g=document.getElementById('gate');g.classList.add('on');document.getElementById('gok').onclick=()=>{const v=document.getElementById('gm').value;if(!/.+@.+\..+/.test(v)){toast('Bitte E-Mail eingeben');return}st.mail=v;save();g.classList.remove('on');setTimeout(()=>tap(el,d),350)};return}
  el.classList.add('found');buzz(30);
  setTimeout(()=>{el.classList.remove('found');el.classList.add('open');burst(el);buzz([40,40,80])},600);
  setTimeout(()=>{st.open=true;save();reveal(d,false)},1500);
@@ -241,8 +234,9 @@ function setTxt(a,b){document.getElementById('lt').textContent=a;document.getEle
 function reveal(d,already){const gold=d.x==='gold';
  document.getElementById('card').classList.toggle('isgold',gold);
  document.getElementById('rey').textContent=(gold?'✨ GOLDENE TÜR · ':'TÜR '+d.l+' · ')+'DEIN LOS';
- document.getElementById('rimg').src=d.i;document.getElementById('rname').textContent=d.g+' gratis';
- document.getElementById('rtxt').textContent='Bestell heute ab '+d.m+' € Warenwert mit deiner Newsletter-E-Mail – liegt automatisch mit im Paket.';
+ document.getElementById('rpic').innerHTML=pic(d);document.getElementById('rname').textContent=d.v?d.g:d.g+' gratis';
+ document.getElementById('rtxt').textContent=d.v?'Bestell heute ab '+d.m+' € Warenwert – die '+d.v+' € werden automatisch abgezogen.':'Bestell heute ab '+d.m+' € Warenwert – liegt automatisch mit im Paket.';
+ window.curD=d;setClaim();
  const lo=document.getElementById('lo');lo.innerHTML='';found=0;
  const cells=[1,1,1,0,0,0].sort(()=>Math.random()-.5);let oi=0;const fill=['❄','★','🎄'];
  const pr=document.getElementById('prog');pr.innerHTML='<span>Gefunden:</span><i></i><i></i><i></i>';
@@ -251,19 +245,22 @@ function reveal(d,already){const gold=d.x==='gold';
  document.getElementById('after').classList.toggle('on',!!(done&&st.bonus));
  document.getElementById('ov').classList.add('on');
  cells.forEach(w=>{const f=document.createElement('div');f.className='f';
-  f.innerHTML='<div class="ct">'+(w?'<img src="'+d.i+'">':'<i>'+fill[oi++]+'</i>')+'</div>'+(done?'':'<canvas></canvas>');lo.appendChild(f);
+  f.innerHTML='<div class="ct">'+(w?pic(d):'<i>'+fill[oi++]+'</i>')+'</div>'+(done?'':'<canvas></canvas>');lo.appendChild(f);
   if(done){if(w)f.classList.add('win');return}
   requestAnimationFrame(()=>scratch(f.querySelector('canvas'),'RUBBELN',false,.5,()=>{if(!w)return;f.classList.add('win');found++;
-   const s=pr.querySelectorAll('i')[found-1];s.classList.add('on');s.innerHTML='<img src="'+d.i+'">';buzz([20,20,40]);
+   const s=pr.querySelectorAll('i')[found-1];s.classList.add('on');s.innerHTML=d.v?'<b style="font:800 10px Inter;color:#F2D08A">'+d.v+'€</b>':'<img src="'+d.i+'">';buzz([20,20,40]);
    if(found==3){st.scr=true;save();burstEl(lo);setTimeout(()=>{setTxt('3 gleiche – gewonnen! 🎉','Jetzt noch das Bonusfeld freirubbeln.');bonus()},500)}}))});
- if(done){pr.querySelectorAll('i').forEach(s=>{s.classList.add('on');s.innerHTML='<img src="'+d.i+'">'});setTxt(d.g+' gratis','Heute für dich reserviert.');if(!st.bonus)bonus()}
+ if(done){pr.querySelectorAll('i').forEach(s=>{s.classList.add('on');s.innerHTML=d.v?'<b style="font:800 10px Inter;color:#F2D08A">'+d.v+'€</b>':'<img src="'+d.i+'">'});setTxt(d.v?d.g:d.g+' gratis','Heute für dich reserviert.');if(!st.bonus)bonus()}
  else setTxt('Rubbel 3 gleiche frei','6 Felder – irgendwo stecken 3 gleiche Geschenke.');
 }
 function bonus(){const b=document.getElementById('bon');b.classList.add('on');
  if(!b.querySelector('canvas'))b.insertAdjacentHTML('beforeend','<canvas></canvas>');
  requestAnimationFrame(()=>{b.scrollIntoView({behavior:'smooth',block:'center'});scratch(b.querySelector('canvas'),'BONUSFELD · HIER RUBBELN',true,.55,()=>{
-  st.bonus=true;save();drawFlakes(flakes()-1);document.getElementById('ls').textContent='❄ Schneeflocke gesammelt – dein Geschenk ist reserviert.';buzz([30,30,90]);confetti();
+  st.bonus=true;save();drawFlakes(flakes()-1);document.getElementById('ls').textContent=st.mail?'❄ Schneeflocke gesammelt – dein Geschenk ist reserviert.':'❄ Schneeflocke gesammelt – jetzt nur noch abholen.';buzz([30,30,90]);confetti();
   setTimeout(()=>{const a=document.getElementById('after');a.classList.add('on');setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'end'}),300)},500)})})}
+function setClaim(){const c=document.getElementById('claim'),l=document.getElementById('lock');
+ if(st.mail){c.textContent='Zum Shop – Geschenk einlösen';l.textContent='✓ Für dich reserviert';l.style.cssText='';c.onclick=()=>toast('→ würde jetzt den Shop öffnen')}
+ else{c.textContent='Geschenk abholen 🎁';l.textContent='⏳ Noch nicht reserviert';l.style.cssText='background:rgba(242,208,138,.12);border-color:rgba(242,208,138,.5);color:#F2D08A';c.onclick=()=>{const g=document.getElementById('gate');g.classList.add('on');document.getElementById('gok').onclick=()=>{const v=document.getElementById('gm').value;if(!/.+@.+\..+/.test(v)){toast('Bitte E-Mail eingeben');return}st.mail=v;save();g.classList.remove('on');setClaim();buzz([30,30,60]);toast('✓ Reserviert – Bestätigung ist in deinem Postfach')}}}}
 window.closeOv=function(){document.getElementById('ov').classList.remove('on')};
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let tt;window.toast=function(s){const t=document.getElementById('t');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
