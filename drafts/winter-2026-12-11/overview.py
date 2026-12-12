@@ -50,12 +50,12 @@ EKR = {'Retatrutide 10 mg': 8.79, 'Retatrutide 20 mg': 11.29, 'GHK-Cu 50 mg': 3.
        'MT-2': 4.63, 'GLOW 70 mg': 16.66, 'Bac Water + Spritzen': 3.97, 'Gratisversand + Bac Water': 7.66}
 VK = {'Retatrutide 10 mg': 79.90, 'Retatrutide 20 mg': 149.90, 'GHK-Cu 50 mg': 39.90, 'GHK-Cu 100 mg': 74.90, 'MOTS-c 10 mg': 34.90, 'BPC-157': 39.90,
       'MT-2': 29.90, 'GLOW 70 mg': 139.90, 'Bac Water + Spritzen': 19.80, 'Gratisversand + Bac Water': 14.80}
-DOORS = [('So 13', 'Start', 'Retatrutide 10 mg', 150), ('Mo 14', '', 'Bac Water + Spritzen', 60), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80),
-         ('Do 17', '', 'Gratisversand + Bac Water', 50), ('Fr 18', 'Last Call', 'MOTS-c 10 mg', 100), ('Sa 19', '', 'BPC-157', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 250),
-         ('Mo 21', '', 'GHK-Cu 100 mg', 150), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'Bac Water + Spritzen', 60), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 150),
-         ('Fr 25', '1. Feiertag', 'GHK-Cu 50 mg', 100), ('Sa 26', '2. Feiertag', 'MOTS-c 10 mg', 100), ('So 27', '', 'BPC-157', 100), ('Mo 28', '', 'Gratisversand + Bac Water', 50),
-         ('Di 29', '', 'MT-2', 80), ('Mi 30', '', 'GHK-Cu 100 mg', 150), ('Do 31', 'Silvester', 'GLOW 70 mg', 250), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
-         ('Sa 2.1.', '', 'MOTS-c 10 mg', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 150)]
+DOORS = [('Mo 14', 'Start', 'Retatrutide 10 mg', 150), ('Di 15', '', 'GHK-Cu 50 mg', 100), ('Mi 16', '', 'MT-2', 80), ('Do 17', '', 'MOTS-c 10 mg', 100),
+         ('Fr 18', 'Last Call', 'BPC-157', 100), ('Sa 19', '', 'GHK-Cu 50 mg', 100), ('So 20', '✨ Goldene Tür (geheim)', 'Retatrutide 20 mg', 250),
+         ('Mo 21', '', 'GHK-Cu 100 mg', 150), ('Di 22', '', 'MT-2', 80), ('Mi 23', '', 'MOTS-c 10 mg', 100), ('Do 24', 'Heiligabend', 'Retatrutide 10 mg', 150),
+         ('Fr 25', '1. Feiertag', 'GHK-Cu 50 mg', 100), ('Sa 26', '2. Feiertag', 'BPC-157', 100), ('So 27', '', 'MT-2', 80), ('Mo 28', '', 'MOTS-c 10 mg', 100),
+         ('Di 29', '', 'GHK-Cu 50 mg', 100), ('Mi 30', '', 'GHK-Cu 100 mg', 150), ('Do 31', 'Silvester', 'GLOW 70 mg', 250), ('Fr 1.1.', 'Neujahr', 'GHK-Cu 50 mg', 100),
+         ('Sa 2.1.', '', 'BPC-157', 100), ('So 3.1.', 'Finale', 'Retatrutide 10 mg', 150)]
 
 
 def eur(x): return f"{x:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.')
@@ -65,14 +65,14 @@ doors = ('<tr><td class="m">Tag</td><td class="m">Geschenk</td><td class="m">ab 
          + ''.join(f'<tr><td class="d">{d}{"<div class=m>"+n+"</div>" if n else ""}</td><td>{g}<div class="m">Wert {eur(VK[g])}</div></td>'
                    f'<td><b style="white-space:nowrap">{t} €</b><div class="m" style="white-space:nowrap">EK {eur(EKR[g])}*</div></td></tr>' for d, n, g, t in DOORS))
 
-MAILS = [('Sa 12.12. · 18:00', 'Alle', 'Teaser: „Morgen öffnet sich Tür 13 🎄“', 'm'),
-         ('So 13.12. · 10:00', 'Alle außer den fälligen Kunden', 'Start: „Hinter Tür 13 steckt eine ganze Flasche 👀“', 'm'),
-         ('So 13.12. · 10:00', '~41 fällige Kunden (bekommen nur diese)', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen + Tür 13', 'm'),
+MAILS = [('So 13.12. · 10:00', 'Alle', 'Teaser: „Morgen öffnet sich die erste Tür 🎄“', 'm'),
+         ('Mo 14.12. · 10:00', 'Alle außer den fälligen Kunden', 'Start: „Hinter Tür 14 steckt eine ganze Flasche 👀“', 'm'),
+         ('Mo 14.12. · 10:00', '~41 fällige Kunden (bekommen nur diese)', 'Persönlich: ihr Produkt mit 1 Klick nachbestellen + Tür 14', 'm'),
          ('Di 15.12. · 18:00', 'Abonnenten ohne Bestellung (~95)', '„Dein 10-%-Code läuft bald ab“ – Codes werden bis 3.1. verlängert', 'm'),
          ('Fr 18.12. · 18:00', 'Alle', 'Last Call: „Bis So bestellen = vor Heiligabend da“', 'n'),
          ('Mo 21.12. · 18:00', 'Alle', '„Tür 21: was steckt dahinter?“ + ehrlicher Liefer-Hinweis', 'n'),
          ('Do 24.12. · 09:00', 'Alle', 'Weihnachtsgruß + Heiligabend-Tür', 'n'),
-         ('Sa 26.12. · 11:00', 'Nicht-Käufer seit 13.', '„Zwischen den Jahren: deine Tür wartet“', 'n'),
+         ('Sa 26.12. · 11:00', 'Nicht-Käufer seit 14.', '„Zwischen den Jahren: deine Tür wartet“', 'n'),
          ('Di 29.12. · 18:00', 'Einmal-Käufer', '„Deine 2. Bestellung“ + Januar-Guthaben', 'n'),
          ('Do 31.12. · 11:00', 'Alle', 'Silvester-Tür (große Tür)', 'n'),
          ('So 3.1. · 11:00', 'Alle', 'Finale: „Die letzte Tür – heute noch einmal groß“', 'n'),
@@ -113,69 +113,70 @@ td.d{font-weight:800;white-space:nowrap;color:var(--gold);width:1%}td .m,.m{colo
 '''
 
 page = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winterkalender Übersicht</title><meta name="claude:search" content="Übersichtsseite einer Winteraktion für einen Online-Shop: ein klickbarer Adventskalender mit 22 Türen zum Öffnen, Entwürfe für Startseite, Warenkorb, Mails und eine Partner-Challenge, dazu eine Freigabe-Checkliste. Dunkles Nachtblau mit Gold und Schnee."><meta name="claude:viewport-fit-sides" content="cover">
+<title>Winterkalender Übersicht</title><meta name="claude:search" content="Übersichtsseite einer Winteraktion für einen Online-Shop: ein klickbarer Kalender mit 21 Türen zum Öffnen, Entwürfe für Startseite, Warenkorb, Mails und eine Partner-Challenge, dazu eine Freigabe-Checkliste. Dunkles Nachtblau mit Gold und Schnee."><meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>{CSS}{KAL_CSS}</style></head><body><div class="w">
-<div class="ey">PEPTRIUM · WINTERAKTION 13.12. – 3.1.</div>
+<div class="ey">PEPTRIUM · WINTERAKTION 14.12. – 3.1.</div>
 <h1>Winterkalender – alles auf einer Seite</h1>
 <p class="lead">Alle Entwürfe zum Freigeben. Nichts davon ist live. Ganz unten kannst du abhaken, was passt.</p>
 
 <div class="kp">
-<div><b>🎄 22 Türen bis Neujahr</b><span>Jeden Tag eine Tür antippen → Geschenk wird aufgedeckt und für heute reserviert.</span></div>
-<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 250 € Warenwert.</span></div>
+<div><b>🎄 21 Türen bis Neujahr</b><span>Jeden Tag eine Tür antippen, Feld frei rubbeln → das Geschenk wird aufgedeckt und für heute reserviert.</span></div>
+<div><b>🎁 Ganze Flaschen gratis</b><span>Hinter den Türen: Retatrutide, GHK-Cu, MOTS-c, BPC-157, MT-2, GLOW – je nach Wert ab 80 bis 250 € Warenwert. Jede Tür ist eine ganze Flasche, kein Bac-Water-Tag mehr.</span></div>
 <div><b>✨ Goldene Tür</b><span>An einem geheimen Tag: Retatrutide 20 mg (Wert 149,90 €) ab 250 €. Grund, täglich reinzuschauen.</span></div>
-<div><b>❄️ 10 % zurück für Januar</b><span>Jede Dezember-Bestellung bekommt einen Guthaben-Code, einlösbar 4.–31.1.</span></div>
+<div><b>❄️ Schneeflocken sammeln</b><span>Jede geöffnete Tür = 1 Flocke. Jede Dezember-Bestellung bringt 10 % Januar-Guthaben (4.–31.1.), mit 5 Flocken 15 %. Bringt die Leute jeden Tag zurück.</span></div>
 <div><b>💰 Marge bleibt</b><span>Ein Tür-Geschenk kostet dich 3–17 € Einkauf (meist 3–6 % vom Mindestwert). Ein −20-%-Code auf 200 € würde 40 € kosten – deshalb keine Rabatt-Codes mehr.</span></div>
 <div><b>🏆 Partner-Challenge</b><span>Ab 5 Bestellungen +5 %, je 2 weitere +1 %, max +10 %, rückwirkend.</span></div>
 </div>
 <div class="tl">
-<div><b>Sa 12.12.</b>Teaser-Mail, Partner-Info</div><div><b>So 13.12.</b>Start, Tür 13</div><div><b>bis Fr 18.12.</b>sicher vor Heiligabend da</div>
+<div><b>So 13.12.</b>Teaser-Mail, Partner-Info</div><div><b>Mo 14.12.</b>Start, Tür 14</div><div><b>bis Fr 18.12.</b>sicher vor Heiligabend da</div>
 <div><b>So 20.12.</b>Goldene Tür (geheim)</div><div><b>24.12.</b>Heiligabend: Retatrutide</div><div><b>31.12.</b>Silvester: GLOW</div><div><b>3.1.</b>Finale: Retatrutide</div><div><b>4.1.</b>alles aus, Januar-Guthaben</div>
 </div>
 
 <section><div class="sec-h"><span class="n">1</span><h2>Der Kalender – zum Ausprobieren</h2></div>
-<p class="hint">Tippe auf die leuchtende Tür 15. Zukünftige Türen sind gesperrt, vergangene aufgedeckt. „Prototyp zurücksetzen“ unten im Kalender schließt die Tür wieder.</p>
+<p class="hint">Tippe auf die leuchtende Tür 16 und rubbel das goldene Feld frei. Tür 14 und 15 sind schon geöffnet (= 2 Schneeflocken). Zukünftige Türen sind gesperrt, vergangene aufgedeckt. „Prototyp zurücksetzen“ unten im Kalender schließt die Tür wieder.</p>
 <div id="kal" class="phone">{KAL_HTML}</div></section>
 
 <section><div class="sec-h"><span class="n">2</span><h2>Shop im Winter-Look</h2></div>
 <p class="hint">Bilder wischen →, im Bild scrollen ↓</p>
-<div class="gal">{shot('startseite','Startseite','Banner + Hero mit „Tür 15 wartet“, Lieferfrist, Geschenkstufen')}{shot('warenkorb','Warenkorb','Fortschritt zur nächsten Gratis-Stufe, Tür-Geschenk, Januar-Guthaben')}</div>
+<div class="gal">{shot('startseite','Startseite','Banner + Hero mit „Tür 16 wartet“, Lieferfrist, Geschenkstufen')}{shot('warenkorb','Warenkorb','Fortschritt zur nächsten Gratis-Stufe, Tür-Geschenk, Januar-Guthaben')}</div>
 <p class="hint">Dazu (ohne Bild): Schnee-Effekt, Hinweis in Produktkarten und Kaufbox, Zeile in der Kasse, „Du sparst“-Box auf der Danke-Seite und in der Bestellmail. Wer die Tür noch nicht geöffnet hat, sieht im Warenkorb „🎁 Tür noch zu – jetzt öffnen“.</p></section>
 
 <section><div class="sec-h"><span class="n">3</span><h2>Die Türen</h2></div>
 <div class="tw"><div style="overflow-x:auto"><table>{doors}</table><p class="hint">* EK = dein Einkaufspreis laut Umsatz &amp; Marge. Der Shop-Wert ist das, was der Kunde sieht. Bestellt jemand mit einem Pen (ab 264,90 €), ist er bei jeder Tür automatisch dabei – auch bei der Goldenen.</p></div>
-<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde – geht in einem Tipp, auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: niemand weiß vorher, wann.</div></div></div></div></section>
+<div><div class="ok" style="padding:14px 16px"><b>Regeln</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Geschenk nur, wenn die Tür am selben Tag geöffnet wurde – geht in einem Tipp, auch direkt im Warenkorb.<br>• Mindestwert = Warenwert nach Rabatten, ohne Versand und ohne Geschenke.<br>• 1 Tür-Geschenk pro Kunde und Tag, kommt automatisch in den Warenkorb.<br>• Es zählt der Bestelltag, nicht der Zahlungseingang (wichtig bei Vorkasse).<br>• Dazu wie immer: Gratisversand ab 150 €, Injektionskit ab 200 €, GHK-Cu ab 350 €, Retatrutide ab 500 €, plus 10 % Januar-Guthaben.<br>• Ist ein Geschenk-Produkt ausverkauft, gibt es ein gleichwertiges.<br>• Goldene Tür: sieht aus wie jede andere, niemand weiß vorher, wann.<br>• Schneeflocken: jede geöffnete Tür = 1 Flocke (auch ohne Bestellung); ab 5 Flocken gibt es 15 % statt 10 % Januar-Guthaben.<br>• Nach dem Öffnen kommt ein Rubbelfeld, erst dann sieht man das Geschenk.</div></div></div></div></section>
 
 <section><div class="sec-h"><span class="n">4</span><h2>Mails</h2></div>
 <table>{mails}</table>
-<div class="gal">{shot('mail-1-teaser','Teaser · Sa 12.12.','an alle')}{shot('mail-2-start','Start · So 13.12.','an alle')}{shot('mail-3-nachkauf','Persönlicher Nachkauf · So 13.12.','statt der Start-Mail an fällige Kunden, mit echtem Vornamen + Produkt')}{shot('mail-4-code','Code läuft ab · Di 15.12.','an Abonnenten ohne Bestellung, mit ihrem echten Code')}</div>
-<div class="ok" style="padding:14px 16px;margin-bottom:10px"><b>Was ich an den Mails verbessert habe</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Jede Mail zeigt jetzt, was hinter den Türen steckt (ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, BPC-157) – vorher wusste man nicht, warum man klicken soll.<br>• Start-Betreff „Hinter Tür 13 steckt eine ganze Flasche 👀“ statt nur „Tür 13 ist offen“: macht neugierig und zeigt den Wert.<br>• Die 41 fälligen Kunden bekommen am Sonntag NUR ihre persönliche Mail statt zwei Mails am selben Tag.<br>• Nachkauf-Mail: „mit 2× bist du schon bei 159,80 € → Gratisversand + Tür 13“ statt 3× – realistischer.<br>• Code-Mail: alle unbenutzten HALLO-Codes laufen bis 3.1. (Aktionsende), damit „gilt bis 3.1.“ für jeden stimmt; dazu Vertrauens-Zeile (2 Werktage, diskret, HPLC, Vorkasse/Krypto) für Erstkäufer.<br>• Teaser: Hinweis „Tür 13 geht um 0 Uhr auf“ und die Lieferfrist vor Heiligabend.<br>• Keine Mail verrät das Geschenk des Tages – das sieht man erst beim Öffnen auf der Seite.</div></div>
-<p class="hint">Während der Aktion zusätzlich: Willkommens- und Warenkorb-Mails zeigen „Tür von heute“. Normale Nachkauf-/Rückgewinnungs-Mails pausieren 13.–20.12., damit niemand doppelt Post bekommt.</p></section>
+<div class="gal">{shot('mail-1-teaser','Teaser · So 13.12.','an alle')}{shot('mail-2-start','Start · Mo 14.12.','an alle')}{shot('mail-3-nachkauf','Persönlicher Nachkauf · Mo 14.12.','statt der Start-Mail an fällige Kunden, mit echtem Vornamen + Produkt')}{shot('mail-4-code','Code läuft ab · Di 15.12.','an Abonnenten ohne Bestellung, mit ihrem echten Code')}</div>
+<div class="ok" style="padding:14px 16px;margin-bottom:10px"><b>Was ich an den Mails verbessert habe</b><div class="hint" style="font-size:13.5px;line-height:1.55">• Jede Mail zeigt jetzt, was hinter den Türen steckt (ganze Flaschen Retatrutide, GHK-Cu, MOTS-c, BPC-157) – vorher wusste man nicht, warum man klicken soll.<br>• Start-Betreff „Hinter Tür 14 steckt eine ganze Flasche 👀“ statt nur „Tür 14 ist offen“: macht neugierig und zeigt den Wert.<br>• Die 41 fälligen Kunden bekommen am Montag NUR ihre persönliche Mail statt zwei Mails am selben Tag.<br>• Nachkauf-Mail: „mit 2× bist du schon bei 159,80 € → Gratisversand + Tür 14“ statt 3× – realistischer.<br>• Code-Mail: alle unbenutzten HALLO-Codes laufen bis 3.1. (Aktionsende), damit „gilt bis 3.1.“ für jeden stimmt; dazu Vertrauens-Zeile (2 Werktage, diskret, HPLC, Vorkasse/Krypto) für Erstkäufer.<br>• Teaser: Hinweis „Tür 14 geht um 0 Uhr auf“, Lieferfrist vor Heiligabend und der Schneeflocken-Bonus.<br>• Keine Mail verrät das Geschenk des Tages – das sieht man erst beim Öffnen auf der Seite.</div></div>
+<p class="hint">Während der Aktion zusätzlich: Willkommens- und Warenkorb-Mails zeigen „Tür von heute“. Normale Nachkauf-/Rückgewinnungs-Mails pausieren 14.–20.12., damit niemand doppelt Post bekommt.</p></section>
 
 <section><div class="sec-h"><span class="n">5</span><h2>Partner-Challenge</h2></div>
-<div class="gal">{shot('partner-konto','Im Partnerkonto','Fortschritt live, rückwirkender Bonus')}{shot('partner-info','Info zum Weiterleiten','geht Sa 12.12. an alle Partner')}</div></section>
+<div class="gal">{shot('partner-konto','Im Partnerkonto','Fortschritt live, rückwirkender Bonus')}{shot('partner-info','Info zum Weiterleiten','geht So 13.12. an alle Partner')}</div></section>
 
 <section><div class="sec-h"><span class="n">6</span><h2>Aus Kundensicht geprüft</h2></div>
 <div class="kp">
-<div><b>„Lohnt sich das für mich?“</b><span>Vorher war Bac Water das größte Geschenk – das lockt niemanden. Jetzt steht überall „bis zu Retatrutide 20 mg“, ohne die Tür von heute zu verraten.</span></div>
+<div><b>„Lohnt sich das für mich?“</b><span>Vorher gab es Tage mit nur Bac Water – das lockt niemanden. Jetzt steht überall „bis zu Retatrutide 20 mg“, ohne die Tür von heute zu verraten.</span></div>
 <div><b>„Wie viel muss ich bestellen?“</b><span>Der Warenkorb zeigt „Noch 12,40 € bis zum Tür-Geschenk“. Die großen Türen ab 150 € decken sich mit dem Gratisversand – 2× Reta 10 (159,80 €) reicht schon.</span></div>
 <div><b>„Ich zahle per Vorkasse – zählt das?“</b><span>Ja, es zählt der Bestelltag. Steht in Warenkorb und Kasse.</span></div>
 <div><b>„Ich habe die Tür vergessen“</b><span>Im Warenkorb erscheint „Tür noch zu – jetzt öffnen“. Niemand verliert sein Geschenk durch einen fehlenden Klick.</span></div>
 <div><b>„Ich kaufe Pens“</b><span>Mit einem Pen (ab 264,90 €) ist man bei jeder Tür dabei, auch der Goldenen – das sagen wir Pen-Kunden auch so.</span></div>
 <div><b>„Kommt es vor Weihnachten?“</b><span>Klare Frist überall: bis Fr 18.12. sicher, Sa/So mit Echtzeitüberweisung oder Krypto meistens noch.</span></div>
-<div><b>„Morgen wieder?“</b><span>Danke-Seite und Bestellmail: „Morgen öffnet sich Tür 16“ – man darf jeden Tag wieder bestellen.</span></div>
-<div><b>„Wo finde ich den Kalender?“</b><span>Kleiner Geschenk-Knopf „🎁 Tür 15“ auf jeder Seite, Banner oben, Startseite.</span></div>
+<div><b>„Morgen wieder?“</b><span>Danke-Seite und Bestellmail: „Morgen öffnet sich Tür 17“ – man darf jeden Tag wieder bestellen.</span></div>
+<div><b>„Wo finde ich den Kalender?“</b><span>Kleiner Geschenk-Knopf „🎁 Tür 16“ auf jeder Seite, Banner oben, Startseite.</span></div>
 </div></section>
 
 <section><div class="sec-h"><span class="n">7</span><h2>Freigabe</h2></div>
 <div class="ok">
-<label><input type="checkbox">Winterkalender 13.12.–3.1. mit Tür-Öffnen-Spiel<small>Geschenk nur mit geöffneter Tür</small></label>
+<label><input type="checkbox">Winterkalender 14.12.–3.1. mit Tür-Öffnen-Spiel + Rubbelfeld<small>Geschenk nur mit geöffneter Tür</small></label>
+<label><input type="checkbox">Schneeflocken: 5 geöffnete Türen = 15 % statt 10 % Januar-Guthaben</label>
 <label><input type="checkbox">Türen mit ganzen Flaschen wie in der Tabelle<small>Bitte prüfen: reicht dein Vorrat? Grob geschätzt 3–6 Geschenke pro Tag.</small></label>
 <label><input type="checkbox">Goldene Tür: Retatrutide 20 mg ab 250 € am So 20.12.</label>
 <label><input type="checkbox">10 % Januar-Guthaben für Dezember-Bestellungen</label>
 <label><input type="checkbox">Partner-Challenge wie im Bild</label>
 <label><input type="checkbox">Mails 1–4 so einplanen</label>
 </div>
-<p class="hint">Schreib mir einfach „alles passt“ oder was geändert werden soll. Danach baue ich alles in der Vorschau, du bekommst einen Testlink, Start So 13.12.</p></section>
+<p class="hint">Schreib mir einfach „alles passt“ oder was geändert werden soll. Danach baue ich alles in der Vorschau, du bekommst einen Testlink, Start Mo 14.12.</p></section>
 </div><script>{KAL_JS}</script></body></html>'''
 open('winter-uebersicht.html', 'w').write(page)
 print(len(page) // 1024, 'KB')
