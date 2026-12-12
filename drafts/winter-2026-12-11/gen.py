@@ -107,7 +107,7 @@ tiers_sec = ('<div class="lt" style="padding:28px 20px">'
              '<div class="p" style="margin-top:8px;font-size:14px">Zusätzlich zur Tür von heute – alles kommt automatisch in den Warenkorb.</div>'
              + ladder(0, False) +
              '<div style="margin-top:22px;padding:14px 16px;border-radius:16px;background:#0B1630;color:#fff;display:flex;gap:12px;align-items:center">'
-             '<div style="font-size:24px">❄️</div><div><div style="font:800 14.5px Inter">+10 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#9FB2D3">Jede Dezember-Bestellung bringt dir einen Guthaben-Code über 10 % deines Einkaufs – einlösbar 4.–31. Januar.</div></div></div></div>')
+             '<div style="font-size:24px">❄️</div><div><div style="font:800 14.5px Inter">Bis zu 25 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#9FB2D3">Jede Dezember-Bestellung bringt dir einen Guthaben-Code über 10 % deines Einkaufs – einlösbar 4.–31. Januar.</div></div></div></div>')
 
 
 def pcard(img, name, price, badge='❄️ Tür + Geschenke'):
@@ -146,7 +146,7 @@ def door(i):
 def flakes(n=2):
     dots = ''.join(f'<span style="display:inline-block;width:26px;height:26px;border-radius:50%;margin-left:5px;text-align:center;font:15px/26px Inter;{"background:radial-gradient(circle,#E9F2FF,#9CC3FF);color:#0B1630" if k<n else "background:#13244A;border:1px solid #2A4270;color:#4A6390"}">❄</span>' for k in range(5))
     return (f'<div style="position:relative;z-index:5;margin:16px 16px 0;padding:13px 14px;border-radius:16px;background:rgba(8,16,36,.78);border:1px solid rgba(156,195,255,.25);display:flex;align-items:center;justify-content:space-between;gap:8px">'
-            f'<div><div style="font:800 13.5px Inter">❄ {n} von 5 Schneeflocken</div><div style="font:500 11.5px/1.4 Inter;color:#9FB2D3;margin-top:2px">Bei 5: 15 % statt 10 % Januar-Guthaben</div></div><div style="flex:none">{dots}</div></div>')
+            f'<div><div style="font:800 13.5px Inter">❄ {n} von 5 Schneeflocken</div><div style="font:500 11.5px/1.4 Inter;color:#9FB2D3;margin-top:2px">5 = 20 % · 10 = 25 % Januar-Guthaben</div></div><div style="flex:none">{dots}</div></div>')
 
 
 grid = ''.join(door(i) for i in range(len(DOORS)))
@@ -167,7 +167,7 @@ kal = (f'<div class="w night" style="padding-bottom:26px">{snow(90,1150)}{hd("WI
                                  ('Sa 19. – So 20.12.', 'Mit Echtzeitüberweisung oder Krypto bezahlen, dann schaffen wir es meistens noch.', '#E7B85A'),
                                  ('Ab Mo 21.12.', 'Türen laufen weiter bis 3.1. – Lieferung dann nach den Feiertagen.', '#9AA7BD')]) +
        '</div><div style="margin-top:8px;padding:14px 16px;border-radius:16px;background:#0B1630;color:#fff;display:flex;gap:12px;align-items:center">'
-       '<div style="font-size:24px">❄️</div><div><div style="font:800 14.5px Inter">+10 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#9FB2D3">Zu jeder Dezember-Bestellung ein Guthaben-Code über 10 % – mit 5 Schneeflocken 15 %. Einlösbar 4.–31. Januar.</div></div></div></div>')
+       '<div style="font-size:24px">❄️</div><div><div style="font:800 14.5px Inter">Bis zu 25 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#9FB2D3">Zu deinen Dezember-Bestellungen ein Guthaben-Code über 10 % – mit 5 Schneeflocken 20 %, mit 10 sogar 25 %. Einlösbar 4.–31. Januar, auch in deinem Kundenkonto.</div></div></div></div>')
 page('kalender', kal)
 
 # ---------------------------------------------------------------- Warenkorb (Drawer)
@@ -230,7 +230,7 @@ def trust():
 
 def jan():
     return ('<div style="margin:22px 20px 0;padding:16px;border-radius:16px;background:#F3F6FB;color:#0B1630;display:flex;gap:12px;align-items:center">'
-            '<div style="font-size:26px">❄️</div><div><div style="font:800 15px Inter">+10 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#46546E">Für jede Dezember-Bestellung ein Guthaben-Code über 10 % – öffnest du 5 Türen, werden es 15 %.</div></div></div>')
+            '<div style="font-size:26px">❄️</div><div><div style="font:800 15px Inter">Bis zu 25 % zurück für Januar</div><div style="font:500 12.5px/1.45 Inter;color:#46546E">Für deine Dezember-Bestellungen ein Guthaben-Code über 10 % – mit 5 geöffneten Türen 20 %, mit 10 sogar 25 %.</div></div></div>')
 
 
 # 1 Teaser
@@ -238,7 +238,7 @@ mail('mail-1-teaser', 'Morgen öffnet sich die erste Tür 🎄', 'Hinter den Tü
      f'<div class="night" style="position:relative;height:510px;overflow:hidden">{snow(70,510)}{hd("WINTERKALENDER")}'
      '<div style="position:relative;z-index:5;text-align:center;padding:30px 22px 0"><div class="pill">AB MORGEN · MO 14.12.</div>'
      '<div style="font:800 46px/1 Sora;letter-spacing:-.045em;margin-top:18px">21 Türen.<br><span class="ice">21 Flaschen.</span></div>'
-     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Neujahr jeden Tag eine Tür. Dahinter: ganze Flaschen GHK-Cu, MOTS-c, BPC-157 – bis zu Retatrutide. Gratis zu deiner Bestellung.</div></div>'
+     '<div class="p" style="margin-top:14px">Ab morgen öffnest du bis Neujahr jeden Tag eine Tür. Dahinter: ganze Flaschen GHK-Cu, MOTS-c, BPC-157 – bis zu Retatrutide. Gratis zu deiner Bestellung – exklusiv für Newsletter-Insider wie dich.</div></div>'
      # mini doors row
      '<div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:8px;z-index:5">'
      + ''.join(f'<div style="width:52px;height:68px;border-radius:12px;background:{"linear-gradient(135deg,#F7DE9E,#C99A3D)" if d==14 else "linear-gradient(160deg,#16305F,#0C1A38)"};border:1px solid rgba(156,195,255,.3);display:flex;align-items:center;justify-content:center;font:800 20px Sora;color:{"#2A1C05" if d==14 else "#fff"};{"box-shadow:0 0 26px rgba(242,208,138,.55);transform:translateY(-8px)" if d==14 else ""}">{d}</div>' for d in [14, 15, 16, 17, 18, 19]) +
@@ -247,7 +247,7 @@ mail('mail-1-teaser', 'Morgen öffnet sich die erste Tür 🎄', 'Hinter den Tü
      + ''.join(f'<div style="display:flex;gap:12px;padding:10px 0"><div style="width:30px;height:30px;border-radius:50%;background:#F2D08A;color:#2A1C05;font:800 14px/30px Inter;text-align:center;flex:none">{n}</div><div><div style="font:700 15px Inter">{a}</div><div style="font:500 13px/1.45 Inter;color:#8FA3C7">{b}</div></div></div>'
                for n, a, b in [('1', 'Jeden Tag eine neue Tür', 'Auf peptrium.com/winterkalender – antippen, frei rubbeln, Geschenk sehen.'),
                                ('2', 'Geschenk ist reserviert', 'Bestellst du am selben Tag ab dem Mindestwert der Tür, ist es gratis dabei.'),
-                               ('3', 'Schneeflocken sammeln', 'Jede geöffnete Tür = 1 Flocke. Bei 5 gibt’s 15 % statt 10 % Januar-Guthaben.'),
+                               ('3', 'Schneeflocken sammeln', 'Jede geöffnete Tür = 1 Flocke. Bei 5 Flocken 20 % Januar-Guthaben, bei 10 sogar 25 %.'),
                                ('4', 'Eine Tür ist golden', 'Wann? Verraten wir nicht. Schau jeden Tag rein.')]) +
      '</div>' + strip() + '<div style="padding:14px 22px 0"><div style="padding:14px 16px;border-radius:16px;background:#0D1A36;border:1px solid #1A2C55;font:500 13px/1.5 Inter;color:#C9D6EE">🎁 <b style="color:#fff">Tipp für den Vorrat über die Feiertage:</b> Bestellungen bis Fr 18.12. sind sicher vor Heiligabend bei dir.</div></div>'
      '<div style="padding:22px 22px 26px"><a class="btn">Schon mal reinschauen</a><div style="text-align:center;font:500 12px Inter;color:#8FA3C7;margin-top:10px">Tür 14 geht morgen um 0 Uhr auf</div></div>')
@@ -280,7 +280,7 @@ mail('mail-3-nachkauf', 'Anna, dein Retatrutide müsste bald leer sein', 'Mit ei
      + ''.join(f'<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #DCE4F0"><div style="font-size:22px;width:30px;text-align:center">{e}</div><div><div style="font:700 14.5px Inter">{a}</div><div style="font:500 12.5px Inter;color:#5D6C88">{b}</div></div></div>'
                for e, a, b in [('🎄', 'Tür 14: eine ganze Flasche gratis', 'ab 150 € Warenwert – öffnen, dann ist sie für dich reserviert'),
                                ('🚚', 'Ab 150 € auch Gratisversand', 'mit 2× bist du schon bei 159,80 €'),
-                               ('❄️', '+10 % zurück für Januar', 'als Guthaben-Code zu deiner Bestellung')]) +
+                               ('❄️', 'Bis zu 25 % zurück für Januar', 'als Guthaben-Code – je mehr Türen du öffnest, desto mehr')]) +
      '</div><div style="padding:22px 22px 26px"><div style="background:#0B1630;color:#fff;text-align:center;border-radius:999px;padding:18px;font:800 16px Inter">Retatrutide nachbestellen →</div>'
      '<div style="text-align:center;font:500 12px Inter;color:#6B7A93;margin-top:10px">Bis Fr 18.12. bestellt = vor Heiligabend da</div></div></div>')
 
@@ -339,7 +339,7 @@ pinfo = (f'<div class="w night" style="height:760px">{snow(80,760)}{hd("FÜR PAR
          '</div><div style="position:relative;z-index:5;margin:16px 18px 0;padding:14px 16px;border-radius:16px;background:rgba(8,16,36,.8);border:1px solid #1A2C55">'
          '<div class="ey">DEINE FOLLOWER BEKOMMEN</div>'
          + ''.join(f'<div style="font:500 13px/1.5 Inter;color:#C9D6EE;padding:4px 0"><span class="gold">✓</span> {t}</div>' for t in
-                   ['Winterkalender: jeden Tag eine Tür mit Geschenk', 'Winter-Geschenke ab 150 € (bis Reta 10 mg)', '10 % zurück als Januar-Guthaben', 'Bis Fr 18.12. bestellt = vor Heiligabend da']) +
+                   ['Winterkalender: jeden Tag eine Tür mit Geschenk', 'Winter-Geschenke ab 150 € (bis Reta 10 mg)', 'Bis zu 25 % Januar-Guthaben (Schneeflocken)', 'Bis Fr 18.12. bestellt = vor Heiligabend da']) +
          '</div><div style="position:relative;z-index:5;padding:14px 22px 0;font:500 11px/1.5 Inter;color:#7186AD">* bei 20 % Basis-Provision. Fortschritt live im Partnerkonto unter „Bestellungen“.</div></div>')
 page('partner-info', pinfo)
 print('ok')

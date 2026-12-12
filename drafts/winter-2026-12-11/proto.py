@@ -40,10 +40,10 @@ h1{font:800 34px/1.05 Sora;letter-spacing:-.04em;margin:14px 0 0}
 .hook{text-align:center;margin-top:12px;font:600 12.5px/1.45 Inter;color:var(--gold)}
 /* Schneeflocken */
 .flk{margin-top:16px;padding:14px;border-radius:18px;background:rgba(8,16,36,.75);border:1px solid rgba(156,195,255,.25)}
-.flk .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.flk .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.flk .pct{font:800 20px Sora;color:var(--gold);flex:none}
 .flk b{font:800 14px Inter}.flk small{display:block;font:500 12px/1.4 Inter;color:#9FB2D3;margin-top:2px}
-.fl{display:flex;gap:6px;flex:none}
-.fl i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;background:#13244A;border:1px solid #2A4270;color:#4A6390;transition:.4s}
+.fl{display:flex;justify-content:space-between;margin-top:12px;position:relative}
+.fl i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;background:#13244A;border:1px solid #2A4270;color:#4A6390;transition:.4s;position:relative}.fl i.ms{border-color:rgba(242,208,138,.6)}.fl i.ms:after{content:attr(data-p);position:absolute;top:30px;left:50%;transform:translateX(-50%);font:800 10px Inter;color:var(--gold);white-space:nowrap}.flk .leg{height:14px}
 .fl i.on{background:radial-gradient(circle,#E9F2FF,#9CC3FF);color:#0B1630;border-color:#DDEBFF;box-shadow:0 0 14px rgba(156,195,255,.6)}
 .fl i.pop{animation:pop .7s}
 @keyframes pop{40%{transform:scale(1.5) rotate(40deg)}}
@@ -113,8 +113,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
  <div class="top"><div class="pill">14.12. – 3.1. · JEDEN TAG EINE TÜR</div>
  <h1>Was steckt heute<br><span class="ice">hinter der Tür?</span></h1>
  <p class="sub">Tür antippen, Feld frei rubbeln – das Gratis-Produkt dahinter ist heute für dich reserviert.</p>
- <div class="hook">Hinter jeder Tür eine ganze Flasche – bis zu Retatrutide 20 mg. Eine Tür ist golden.</div></div>
- <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 von 5 Schneeflocken</b><small id="fls">Jede geöffnete Tür = 1 Flocke. Bei 5: 15 % statt 10 % Januar-Guthaben.</small></div><div class="fl" id="fl"></div></div></div>
+ <div class="hook">Hinter jeder Tür eine ganze Flasche – bis zu Retatrutide 20 mg. Eine Tür ist golden. Exklusiv für Newsletter-Insider.</div></div>
+ <div class="flk" id="flk"><div class="row"><div><b id="flt">❄ 2 Schneeflocken</b><small id="fls"></small></div><div class="pct" id="flp">10 %</div></div><div class="fl" id="fl"></div><div class="leg"></div></div>
  <div class="grid" id="g"></div>
  <p class="hint">Morgen öffnet sich die nächste Tür. Vergangene Türen siehst du aufgedeckt.<br>Geschenk gilt bei Bestellung am selben Tag ab dem Mindestwert.</p>
  <button class="reset" onclick="try{localStorage.removeItem('spw_v3')}catch(e){};location.reload()">Prototyp zurücksetzen</button>
@@ -127,10 +127,17 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
   <h2 id="rtit">MT-2 gratis!</h2>
   <p id="rtxt"></p>
   <div class="lock">✓ Für dich reserviert</div>
-  <div class="cnt">Gilt nur heute · noch <b id="cd">--:--:--</b></div>
+  <div class="cnt">❄ +1 Schneeflocke · Gilt nur heute · noch <b id="cd">--:--:--</b></div>
   <button class="btn" onclick="toast('→ würde jetzt den Shop öffnen')">Geschenk sichern – zum Shop</button>
   <button class="btn2" onclick="closeOv()">Später</button>
  </div>
+</div></div>
+<div class="ov" id="gate"><div class="card"><button class="x" onclick="document.getElementById('gate').classList.remove('on')">✕</button>
+ <div class="ey">NUR FÜR INSIDER</div><h2>Deine E-Mail – dann geht die Tür auf.</h2>
+ <p>Kalender-Geschenke und Schneeflocken gibt es für Newsletter-Abonnenten. Schon dabei? Einfach deine Adresse eingeben.</p>
+ <input id="gm" type="email" placeholder="deine@email.de" style="width:100%;margin-top:14px;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0B1630;color:#fff;font:500 16px Inter">
+ <button class="btn" id="gok">Tür öffnen 🎁</button>
+ <p style="font-size:11.5px;color:#8FA3C7">Abmelden jederzeit mit einem Klick. Bestätigungslink kommt per Mail – das Geschenk von heute gilt trotzdem sofort.</p>
 </div></div>
 <div class="toast" id="t"></div>
 <script>
@@ -139,10 +146,11 @@ const D=__DATA__,T=__TODAY__;
 const KEY='spw_v3';let st={open:false};try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
 const g=document.getElementById('g');
 function flakes(){return T+(st.open?1:0)}
-function drawFlakes(popIdx){const n=Math.min(5,flakes()),fl=document.getElementById('fl');fl.innerHTML='';
- for(let i=0;i<5;i++){const e=document.createElement('i');e.textContent='❄';if(i<n)e.className='on'+(i===popIdx?' pop':'');fl.appendChild(e)}
- document.getElementById('flt').textContent='❄ '+n+' von 5 Schneeflocken';
- document.getElementById('fls').textContent=n>=5?'Geschafft: dein Januar-Guthaben ist auf 15 % gestiegen.':'Noch '+(5-n)+' Tür'+(5-n==1?'':'en')+' öffnen, dann 15 % statt 10 % Januar-Guthaben.';
+function drawFlakes(popIdx){const n=Math.min(10,flakes()),fl=document.getElementById('fl');fl.innerHTML='';
+ for(let k=0;k<10;k++){const e=document.createElement('i');e.textContent='❄';if(k==4){e.classList.add('ms');e.dataset.p='20 %'}if(k==9){e.classList.add('ms');e.dataset.p='25 %'}if(k<n)e.classList.add('on');if(k===popIdx)e.classList.add('pop');fl.appendChild(e)}
+ const p=n>=10?25:n>=5?20:10;document.getElementById('flp').textContent=p+' %';
+ document.getElementById('flt').textContent='❄ '+n+' Schneeflocke'+(n==1?'':'n');
+ document.getElementById('fls').textContent=n>=10?'Maximum erreicht: 25 % Januar-Guthaben.':n>=5?'20 % gesichert – noch '+(10-n)+' bis 25 %.':'Noch '+(5-n)+' Tür'+(5-n==1?'':'en')+' bis 20 % Januar-Guthaben.';
  document.getElementById('flk').classList.toggle('done',n>=5)}
 drawFlakes(-1);
 D.forEach((d,i)=>{const el=document.createElement('div');const gold=d.x==='gold';
@@ -156,6 +164,7 @@ function tap(el,i){
  if(i<T){toast('Tür '+D[i].l+' war schon dran');return}
  if(i>T){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');toast('🔒 Tür '+D[i].l+' öffnet sich erst am '+(D[i].l.includes('.')?D[i].l:D[i].l+'.12.'));return}
  if(el.classList.contains('open')){reveal(i,true);return}
+ if(!st.mail){const g=document.getElementById('gate');g.classList.add('on');document.getElementById('gok').onclick=()=>{const v=document.getElementById('gm').value;if(!/.+@.+\..+/.test(v)){toast('Bitte E-Mail eingeben');return}st.mail=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};g.classList.remove('on');setTimeout(()=>tap(el,i),350)};return}
  el.classList.add('wiggle');buzz(30);
  setTimeout(()=>{el.classList.remove('wiggle');el.classList.add('glow');buzz(20)},560);
  setTimeout(()=>{el.classList.add('open');burst(el);buzz([40,40,80])},850);
@@ -167,7 +176,7 @@ function reveal(i,already){const d=D[i],gold=d.x==='gold';
  document.getElementById('rey').textContent=(gold?'✨ GOLDENE TÜR · ':'TÜR '+d.l+' · ')+'GEÖFFNET';
  document.getElementById('rimg').src=d.i;document.getElementById('rname').textContent=d.g;
  document.getElementById('rtit').textContent=d.g+' gratis!';
- document.getElementById('rtxt').textContent='Bestell heute ab '+d.m+' € Warenwert – das Geschenk liegt automatisch mit im Paket.';
+ document.getElementById('rtxt').textContent='Bestell heute ab '+d.m+' € Warenwert mit deiner Newsletter-E-Mail – das Geschenk liegt automatisch mit im Paket.';
  document.getElementById('ov').classList.add('on');
  const done=already&&st.scr;setupScratch(done);
 }
