@@ -53,7 +53,7 @@ WHY = ('<p><b>1 abgeholte Tür = 1 Schneeflocke.</b> Bestellst du mit einem Part
        '<tr><td>7 Flocken</td><td><b>GHK-Cu 50 mg</b> gratis</td></tr><tr><td>10 Flocken</td><td><b>Wunschflasche</b> + 25 %</td></tr></table>'
        '<p>Die Geschenke kommen automatisch in deine nächste Bestellung ab 99 € (bis 31.1.). Die Wunschflasche suchst du dir im Warenkorb aus.</p>'
        '<p><b>Januar-Guthaben:</b> 10 % vom Wert deiner Kalender-Bestellungen (13.–24.12.), ab 5 Flocken 20 %, ab 10 Flocken 25 % – max. 50 €. Kommt am 4.1. als Code per Mail, einlösbar bis 31.1. ab 100 € Bestellwert.</p>'
-       '<p><b>Wo finde ich meine Flocken?</b> Hier im Kalender und in deinem Kundenkonto unter „Winterkalender“. Gespeichert werden sie mit deiner E-Mail – auf jedem Gerät gleich.</p>')
+       '<p><b>Wo finde ich meine Flocken?</b> Oben hier im Kalender. Sie hängen an deiner E-Mail: Auf einem anderen Handy einfach beim nächsten Türöffnen dieselbe E-Mail eingeben – dann sind alle Flocken wieder da.</p>')
 body = re.sub(r'(<details class="why"><summary>.*?</summary><div>).*?(</div></details>)', lambda m: m.group(1) + WHY + m.group(2), body, count=1, flags=re.S)
 body = body.replace('Geschenk gilt bei Bestellung am selben Tag ab dem Mindestwert.', 'Das Geschenk gilt bei Bestellung am selben Tag ab 99 € Warenwert.')
 body = body.replace('<input id="gm" type="email"', '<input type="text" id="ghp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input id="gm" type="email" autocomplete="email"')
@@ -83,7 +83,7 @@ assert "ist vorbei" in js
 js = re.sub(r"function flkLine\(\)\{.*?\n(?=function setClaim)",
             "function flkLine(){const n=Math.min(10,flakes()),p=n>=10?25:n>=5?20:10;\n"
             " document.getElementById('ls').textContent='❄ +1 Schneeflocke – jetzt '+flakes()+'.';\n"
-            " document.getElementById('flkinfo').innerHTML='❄ <b style=\"color:#fff\">'+flakes()+' Schneeflocke'+(flakes()==1?'':'n')+'</b> · '+nextTxt(n)+' Januar-Guthaben aktuell '+p+' %.<br>'+(W.today?'Gespeichert – du findest sie hier und im Kundenkonto unter „Winterkalender“.':'Wird mit deiner E-Mail gespeichert, sobald du das Geschenk abholst.')}\n",
+            " document.getElementById('flkinfo').innerHTML='❄ <b style=\"color:#fff\">'+flakes()+' Schneeflocke'+(flakes()==1?'':'n')+'</b> · '+nextTxt(n)+' Januar-Guthaben aktuell '+p+' %.<br>'+(W.today?'Gespeichert – du siehst sie immer hier oben im Kalender.':'Wird mit deiner E-Mail gespeichert, sobald du das Geschenk abholst.')}\n",
             js, count=1, flags=re.S)
 assert "Januar-Guthaben aktuell" in js
 # setClaim neu (bis zur window.closeOv-Zeile)
