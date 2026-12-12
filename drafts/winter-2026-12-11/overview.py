@@ -53,7 +53,7 @@ VK = {'Retatrutide 10 mg': 79.90, 'Retatrutide 20 mg': 149.90, 'GHK-Cu 50 mg': 3
 DOORS = [('Mo 14', 'Start · große Tür', 'Retatrutide 10 mg', 99), ('Di 15', 'kleine Tür', '10 € Gutschein', 99), ('Mi 16', '', 'MT-2', 99),
          ('Do 17', '', 'GHK-Cu 50 mg', 99), ('Fr 18', 'Last Call · kleine Tür', '10 € Gutschein', 99), ('Sa 19', '', 'MOTS-c 10 mg', 99),
          ('So 20', '✨ Goldene Tür (sehr groß)', 'Retatrutide 20 mg', 99), ('Mo 21', '', 'BPC-157', 99), ('Di 22', 'kleine Tür', '10 € Gutschein', 99),
-         ('Mi 23', 'große Tür', 'GHK-Cu 100 mg', 99), ('Do 24', '🎄 Heiligabend · größte Tür', 'GLOW 70 mg', 99)]
+         ('Mi 23', 'große Tür', 'Retatrutide 10 mg', 99), ('Do 24', '🎄 Heiligabend · größte Tür', 'GLOW 70 mg', 99)]
 
 
 def eur(x): return f"{x:,.2f} €".replace(',', 'X').replace('.', ',').replace('X', '.')

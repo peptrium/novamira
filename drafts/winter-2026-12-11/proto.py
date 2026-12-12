@@ -13,7 +13,7 @@ DOORS = [
     ('20', 'Retatrutide 20 mg', 'reta', 99, 'gold', 'house', 1, 'xl', '2 / 4', '3 / 5'),
     ('21', 'BPC-157', 'bpc', 99, '', 'ball', 0, 'm', '1', '4'),
     ('22', '10 € Gutschein', 10, 99, '', 'star', 2, 's', '1', '5'),
-    ('23', 'GHK-Cu 100 mg', 'ghk', 99, '', 'gift', 4, 'l', '2 / 4', '5'),
+    ('23', 'Retatrutide 10 mg', 'reta', 99, '', 'gift', 4, 'l', '2 / 4', '5'),
     ('24', 'GLOW 70 mg', 'glow', 99, 'Heiligabend', 'gift', 3, 'xl', '1 / 4', '6 / 8'),
 ]
 ORDER = [d[0] for d in DOORS]
