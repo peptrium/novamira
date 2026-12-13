@@ -700,7 +700,7 @@ body.sp-cd-on #wk-fab,body.sp-bar-on #wk-fab{display:none}
 <script id="sp-wk-js">
 (function(){var C=<?php echo wp_json_encode($cfg); ?>;
 function berlinDay(){try{var p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value;});var ymd=+(o.year+o.month+o.day);if(ymd===20261212)return 12;if(ymd<20261212)return 0;if(ymd>20261224)return 25;return +o.day;}catch(e){return 0;}}
-var T=C.pv||berlinDay();if(T<12||T>24)return;var TEASER=T===12;
+var T=C.pv||berlinDay();if(T<12||T>25)return;var TEASER=T===12,AFTER=T===25;
 function fm(n){return n.toFixed(2).replace('.',',')+' €';}
 function cdTxt(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.max(0,Math.floor((m-n)/1000));function p(v){return (v<10?'0':'')+v;}return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
 function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}
@@ -728,7 +728,7 @@ function buybox(){if(TEASER||document.querySelector('.wk-bb'))return;var prr=doc
  a.innerHTML='<span class="n">'+T+'</span><span class="t">Heute im Winterkalender<small>Ab 99 € gibt’s das Geschenk hinter Tür '+T+' gratis dazu.</small></span><span class="a">Tür öffnen →</span>';prr.parentNode.insertBefore(a,prr.nextSibling);}
 var CART=null,cf=0;function getCart(){if(cf&&Date.now()-cf<2500)return;cf=Date.now();fetch('/wp-json/wc/store/v1/cart',{credentials:'include'}).then(function(r){return r.json();}).then(function(d){CART=d;drawer();}).catch(function(){});}
 if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart wc_fragments_refreshed',function(){cf=0;setTimeout(getCart,700);});
-function drawer(){if(TEASER)return;var dr=document.getElementById('sp-cart-drawer');if(!dr)return;var it=document.getElementById('sp-cd-items');if(!it)return;
+function drawer(){if(TEASER||AFTER)return;var dr=document.getElementById('sp-cart-drawer');if(!dr)return;var it=document.getElementById('sp-cd-items');if(!it)return;
  if(document.body.classList.contains('sp-cd-on'))getCart();if(!CART||!CART.items)return;var m=Math.pow(10,(CART.totals||{}).currency_minor_unit||2),sum=0,n=0,got=false;
  (CART.items||[]).forEach(function(i){var gift=false;(i.item_data||[]).forEach(function(x){if(x.key==='Geschenk'){gift=true;if(/Winterkalender/.test(x.value))got=true;}});var p=+i.prices.price/m;if(!gift&&p>0){sum+=p*i.quantity;n++;}});
  (CART.fees||[]).forEach(function(f){if(/Winterkalender/.test(f.name||''))got=true;});
@@ -751,7 +751,7 @@ function r10draw(){var dr=document.getElementById('sp-cart-drawer');if(!dr)retur
  if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h;b.querySelector('.wk-r10b').onclick=function(){var v=b.querySelector('.wk-r10s').value;if(!v)return;this.disabled=true;
   fetch('/wp-admin/admin-ajax.php',{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'sp_wk_r10',pick:v})}).then(function(r){return r.json();}).then(function(j){R10=j;r10t=Date.now();b.dataset.h='';r10draw();if(window.jQuery)jQuery(document.body).trigger('added_to_cart',[{},'',null]);}).catch(function(){});};}}
 if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart',function(){r10t=Date.now()-17000;});
-function run(){try{pv();banner();fab();heroD();heroM();strip();buybox();drawer();r10();}catch(e){}}
+function run(){if(AFTER){try{r10();}catch(e){}return;}try{pv();banner();fab();heroD();heroM();strip();buybox();drawer();r10();}catch(e){}}
 run();document.addEventListener('DOMContentLoaded',run);setInterval(run,800);
 })();
 </script>

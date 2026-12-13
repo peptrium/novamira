@@ -1,0 +1,92 @@
+{
+ "tuer14": {
+  "subject": "Tür 14 ist offen 🎁",
+  "preheader": "Öffnen, freirubbeln, abholen – ab 99 € gratis dabei.",
+  "at": "2026-12-14T09:00:00Z",
+  "name": "Winterkalender Tür 14 (Mo 14.12. 10 Uhr)"
+ },
+ "tuer15": {
+  "subject": "Was steckt hinter Tür 15? 👀",
+  "preheader": "Heute vielleicht genau dein Favorit – nur bis 23:59.",
+  "at": "2026-12-15T09:00:00Z",
+  "name": "Winterkalender Tür 15 (Di 15.12. 10 Uhr)"
+ },
+ "tuer16": {
+  "subject": "Bergfest: Tür 16 ist offen ❄",
+  "preheader": "Noch 9 Türen bis Heiligabend.",
+  "at": "2026-12-16T09:00:00Z",
+  "name": "Winterkalender Tür 16 (Mi 16.12. 10 Uhr)"
+ },
+ "tuer17": {
+  "subject": "Tür 17 + nur noch 1 Tag bis zur Weihnachts-Deadline",
+  "preheader": "Bis morgen bestellen = vor Heiligabend da.",
+  "at": "2026-12-17T09:00:00Z",
+  "name": "Winterkalender Tür 17 (Do 17.12. 10 Uhr)"
+ },
+ "tuer18": {
+  "subject": "Heute bestellen = vor Heiligabend da 🎄",
+  "preheader": "Letzter Tag für Weihnachten – und Tür 18 wartet.",
+  "at": "2026-12-18T09:00:00Z",
+  "name": "Winterkalender Tür 18 (Fr 18.12. 10 Uhr)"
+ },
+ "tuer19": {
+  "subject": "Tür 19 ist offen 🎁",
+  "preheader": "Dein Wochenend-Geschenk wartet – nur heute.",
+  "at": "2026-12-19T09:00:00Z",
+  "name": "Winterkalender Tür 19 (Sa 19.12. 10 Uhr)"
+ },
+ "tuer20": {
+  "subject": "Heute: die goldene Tür ✨",
+  "preheader": "Tür 20 ist etwas Besonderes.",
+  "at": "2026-12-20T09:00:00Z",
+  "name": "Winterkalender Tür 20 (So 20.12. 10 Uhr)"
+ },
+ "tuer21": {
+  "subject": "Noch 4 Türen – Tür 21 ist offen",
+  "preheader": "Öffnen, freirubbeln, Schneeflocke sichern.",
+  "at": "2026-12-21T09:00:00Z",
+  "name": "Winterkalender Tür 21 (Mo 21.12. 10 Uhr)"
+ },
+ "tuer22": {
+  "subject": "Noch 3 Türen ❄",
+  "preheader": "Tür 22 wartet – nur bis 23:59.",
+  "at": "2026-12-22T09:00:00Z",
+  "name": "Winterkalender Tür 22 (Di 22.12. 10 Uhr)"
+ },
+ "tuer23": {
+  "subject": "Die vorletzte Tür ist offen",
+  "preheader": "Morgen ist der Kalender vorbei.",
+  "at": "2026-12-23T09:00:00Z",
+  "name": "Winterkalender Tür 23 (Mi 23.12. 10 Uhr)"
+ },
+ "tuer24": {
+  "subject": "Die letzte Tür 🎄 Frohe Weihnachten!",
+  "preheader": "Tür 24 ist offen – und ab morgen gibt’s den Neujahrs-Rabatt.",
+  "at": "2026-12-24T09:00:00Z",
+  "name": "Winterkalender Tür 24 (Do 24.12. 10 Uhr)"
+ },
+ "nj_start": {
+  "subject": "Bis zu −20 % bis Neujahr 🎆",
+  "preheader": "Automatisch im Warenkorb – kein Code nötig. Bis 3.1.",
+  "at": "2026-12-25T09:00:00Z",
+  "name": "Neujahrs-Rabatt 1 – Start (Fr 25.12. 10 Uhr)"
+ },
+ "nj_silvester": {
+  "subject": "Nur heute: +5 % obendrauf 🎆",
+  "preheader": "Silvester-Bonus – bis −25 % automatisch, nur bis Mitternacht.",
+  "at": "2026-12-31T09:00:00Z",
+  "name": "Neujahrs-Rabatt 2 – Silvester (Do 31.12. 10 Uhr)"
+ },
+ "nj_letzter": {
+  "subject": "Letzter Tag: Neujahrs-Rabatt endet heute",
+  "preheader": "Bis 23:59 automatisch bis −20 % im Warenkorb.",
+  "at": "2027-01-03T09:00:00Z",
+  "name": "Neujahrs-Rabatt 3 – Letzter Tag (So 3.1. 10 Uhr)"
+ },
+ "januar": {
+  "subject": "Dein Januar-Guthaben ist da ❄",
+  "preheader": "Danke für deinen Winter – hier ist dein Code.",
+  "at": "automation",
+  "name": "Winterkalender – Januar-Guthaben (Automation)"
+ }
+}
