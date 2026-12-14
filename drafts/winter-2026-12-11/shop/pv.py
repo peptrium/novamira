@@ -203,7 +203,7 @@ body.sp-cd-on #wk-fab,body.sp-bar-on #wk-fab{display:none}
 <script id="sp-wkv-js">
 (function(){var C=<?php echo wp_json_encode($cfg); ?>;var T=C.tag;
 function fm(n){return n.toFixed(2).replace('.',',')+' €';}
-function cdTxt(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.max(0,Math.floor((m-n)/1000));function p(v){return (v<10?'0':'')+v;}return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
+function cdTxt(){var s=(function(){try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=+x.value;});return Math.max(0,86400-(o.hour*3600+o.minute*60+o.second));}catch(e){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return Math.max(0,Math.floor((m-n)/1000));}})();function p(v){return (v<10?'0':'')+v;}return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
 function claimed(){try{var s=JSON.parse(localStorage.getItem('spw_pv_'+T)||'{}');return !!s.mail;}catch(e){return false;}}
 var NEXT=T<24?('Morgen: Tür '+(T+1)):'Heute: die letzte Tür';
 function pv(){if(document.getElementById('wk-pv'))return;var d=document.createElement('div');d.id='wk-pv';var g='';for(var i=14;i<=24;i++)g+='<a class="'+(i==T?'on':'')+'" href="'+C.base+i+(C.page?'&zu=kalender':'')+'">'+i+'.</a>';

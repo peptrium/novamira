@@ -136,7 +136,7 @@ function claim(v){const c=document.getElementById('claim'),b=document.getElement
 window.closeOv=function(){document.getElementById('ov').classList.remove('on')};
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let tt;window.toast=function(s){const t=document.getElementById('t');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
-setInterval(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1000);const p=v=>String(v).padStart(2,'0');
+setInterval(()=>{let s=(function(){try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=+x.value;});return Math.max(0,86400-(o.hour*3600+o.minute*60+o.second));}catch(e){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return Math.max(0,Math.floor((m-n)/1000));}})();const p=v=>String(v).padStart(2,'0');
  document.getElementById('cd').textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)},1000);
 const sc0=document.getElementById('snow'),sx=sc0.getContext('2d');let fl=[];
 function rs(){const k=Math.min(devicePixelRatio,2),hh=Math.min(sc0.offsetHeight||innerHeight,6000);sc0.width=(sc0.offsetWidth||innerWidth)*k;sc0.height=hh*k;fl=Array.from({length:Math.round(70*hh/innerHeight)},()=>({x:Math.random()*sc0.width,y:Math.random()*sc0.height,r:(Math.random()*2+.6)*devicePixelRatio,v:(Math.random()*.6+.25)*devicePixelRatio,o:Math.random()*.6+.25}))}
