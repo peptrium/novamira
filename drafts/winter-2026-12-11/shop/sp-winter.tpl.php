@@ -276,7 +276,24 @@ function sp_wk_basis($cart) {
         if ($wallet && (int) $it['product_id'] === $wallet) continue;
         $s += (float) $it['data']->get_price() * (int) $it['quantity'];
     }
-    return $s;
+    // Grenze zählt nach Rabattcodes (user 14.12.): Code-Rabatte auf die gezählten Zeilen abziehen
+    if ($s > 0 && class_exists('WC_Discounts') && $cart->get_applied_coupons()) {
+        try {
+            $disc = new WC_Discounts($cart);
+            foreach ($cart->get_applied_coupons() as $code) {
+                $c = new WC_Coupon($code);
+                if ($c->get_id()) $disc->apply_coupon($c, false);
+            }
+            $cc = $cart->get_cart();
+            foreach ($disc->get_discounts_by_item(false) as $key => $amt) {
+                $it = $cc[$key] ?? null;
+                if (!$it || !empty($it['sp_is_gift']) || sp_wk_is_line($it)) continue;
+                if ($wallet && (int) $it['product_id'] === $wallet) continue;
+                $s -= (float) $amt;
+            }
+        } catch (Throwable $e) {}
+    }
+    return max(0.0, $s);
 }
 /** Flocken-Leiter-Geschenke, die dieser Warenkorb bekommt: kind => [pid, vid, label]. */
 function sp_wk_reward_due($email) {
