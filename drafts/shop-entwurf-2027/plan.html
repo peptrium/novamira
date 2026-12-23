@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peptrium Relaunch Januar – Ideen &amp; Plan</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F7;--card:#fff;--ink:#0D0F12;--mut:#646B74;--line:#E3E5E8;--ok:#1F9D5B;--warn:#B07A1A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.03em;margin:0;line-height:1.1}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.hero{background:#0B0C0E;color:#fff;padding:max(28px,env(safe-area-inset-top)) 20px 30px}
+.hero img{width:40px;margin-bottom:14px}
+.hero h1{font-size:30px}.hero p{color:#AEB4BB;margin:10px 0 0;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.kpi div{background:#16191D;border:1px solid #262A30;border-radius:16px;padding:12px}
+.kpi b{display:block;font-family:Sora;font-size:22px}.kpi span{font-size:12px;color:#8E959E;line-height:1.3;display:block}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;z-index:9;background:rgba(245,246,247,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;text-decoration:none;height:34px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;font-size:13px;font-weight:600}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+.sec{padding:34px 0 6px}
+.sec>.w>h2{font-size:24px}.sec>.w>p.lead{color:var(--mut);margin:6px 0 16px;font-size:14.5px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+.ih{display:flex;gap:10px;align-items:flex-start}
+.ih h3{font-size:17px;flex:1;line-height:1.25}
+.tag{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px;letter-spacing:.02em}
+.t1{background:#0D0F12;color:#fff}.t2{background:#E7F5EC;color:#17733F}.t3{background:#F1F2F4;color:#646B74}
+.idea p{margin:8px 0 0;color:#3A4048;font-size:14.5px}
+.why{margin-top:8px;font-size:13px;color:var(--mut)}.why b{color:var(--ink)}
+.need{margin-top:8px;font-size:13px;color:var(--warn);font-weight:600}
+.rate{display:flex;gap:6px;margin-top:12px}
+.rate button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--mut)}
+.rate .y.on{background:var(--ink);color:#fff;border-color:var(--ink)}.rate .n.on{background:#FBEAEA;color:#B23A3A;border-color:#F0C9C9}
+.tl{background:#0B0C0E;color:#fff;border-radius:22px;padding:18px}
+.tl div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:12px 0;border-top:1px solid #262A30}
+.tl div:first-child{border-top:0}
+.tl b{font-family:Sora;font-size:14px}.tl span{color:#C9CDD2;font-size:14px}
+.q{background:#FFF8EC;border:1px solid #F1DFBF;border-radius:18px;padding:16px}
+.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0;font-size:14.5px}
+.src{font-size:12.5px;color:var(--mut);padding:30px 0 60px}.src a{color:var(--mut)}
+#sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;margin-top:10px}
+.leg{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="hero"><img src="img/a374.webp" alt=""><h1>Relaunch im Januar</h1><p>Recherche aus Studien (Baymard), Top-Shops und deinen eigenen Shop-Zahlen. 31 Ideen, sortiert nach Wirkung. Bewerte jede mit 👍 oder 👎 – unten entsteht deine Liste.</p>
+ <div class="kpi"><div><b>89 %</b><span>deiner Besucher sind am Handy</span></div><div><b>204 → 44</b><span>Kasse geöffnet → bestellt (30 Tage)</span></div><div><b>~75 %</b><span>der Bestellungen über Partner</span></div></div>
+ <div class="leg"><span class="tag t1">Muss</span><span class="tag t2">Soll</span><span class="tag t3">Kann</span></div>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<main id="m"></main>
+
+<section class="sec" id="zeitplan"><div class="w"><h2>Vorschlag Zeitplan</h2><p class="lead">Live-Gang ohne Risiko: neuer Shop läuft erst als Vorschau, dann Umschalter (wie beim Redesign im Oktober).</p>
+ <div class="tl">
+  <div><b>bis 4.1.</b><span>Neujahrs-Aktion läuft. Du: Fotos machen (Foto-Briefing), Fragen unten beantworten.</span></div>
+  <div><b>5.–11.1.</b><span>Ich baue das neue Grundgerüst: eigenes schlankes Theme statt Elementor (schneller, alles anpassbar). WooCommerce, Bestellungen, Partner, Mails bleiben unverändert.</span></div>
+  <div><b>12.–18.1.</b><span>Startseite, Kategorien, Produktseiten, Warenkorb + Kasse mit deinen Fotos. Punkte-Programm.</span></div>
+  <div><b>19.–25.1.</b><span>Vorschau-Link für dich, Test aller Wege (Kauf, Partner-Link, Codes, Abo), Ladezeit-Messung.</span></div>
+  <div><b>ab 26.1.</b><span>Umschalten auf live, alte Version bleibt 1 Klick entfernt. Danach: Mail an alle „Der neue Peptrium-Shop ist da“.</span></div>
+ </div></div></section>
+
+<section class="sec" id="fragen"><div class="w"><h2>Was ich von dir brauche</h2><div class="q"><ol>
+ <li><b>Fotos</b> laut Foto-Briefing – vor allem: Vial in der Hand (für die Größe), Paket so wie es ankommt, Pen in Benutzung (ohne Haut/Injektion).</li>
+ <li><b>Analyseberichte</b>: Gibt es pro Charge HPLC/LC-MS-Berichte vom Lieferanten oder einem Labor? Und steht eine Chargennummer auf den Vials?</li>
+ <li><b>Punkte-Programm</b>: Wie viel Prozent zurück sollen es sein (Vorschlag 3–7 % je Stufe)?</li>
+ <li><b>Wann versendest du</b> normalerweise (Uhrzeit, Tage)? Dann kann ich ehrliche Lieferdaten anzeigen.</li>
+ <li><b>Ersatz bei Verlust/Bruch</b>: Was gilt? Das soll klar bei „Kaufen“ stehen.</li>
+ <li><b>Team</b>: Darf irgendetwas Persönliches gezeigt werden (Hände, Lager, ohne Gesicht) – oder komplett anonym?</li>
+</ol></div>
+<p class="lead" style="margin-top:18px"><b style="color:var(--ink)">Deine Auswahl</b> – Screenshot davon an mich:</p><div id="sum">Noch nichts bewertet.</div>
+</div></section>
+
+<div class="w src">Quellen: <a href="https://baymard.com/research-articles/current-state-ecommerce-product-page-ux">Baymard Produktseiten 2026</a> · <a href="https://baymard.com/research-articles/mobile-ux-ecommerce">Baymard Mobile 2026</a> · <a href="https://baymard.com/blog/current-state-of-checkout-ux">Baymard Checkout</a> · <a href="https://www.shopify.com/au/blog/11863377-30-beautiful-and-creative-ecommerce-website-designs">Shopify Design-Beispiele</a> · Shop-Ansichten: Apple, Loop, rhode, Hims, Seed, Ritual, Oura, Therabody, Nothing, europa-peptide, smartpeptides · eigene Shop-Statistik (Analyse-Tab).</div>
+
+<script>
+const D=[
+['vertrauen','Vertrauen & Qualität','Bei Peptiden kauft man Vertrauen. Hier gewinnt man gegen die anderen Shops.',[
+ ['t1','Echte Analyseberichte pro Charge','Chargennummer auf dem Vial → Bericht (HPLC + LC-MS) als PDF/Bild auf der Produktseite und über einen Such-Schlitz „Charge prüfen“.','Der stärkste Unterschied zu fast allen Mitbewerbern – aber nur mit echten Berichten.','Berichte vom Lieferanten/Labor'],
+ ['t1','Vial in der Hand + Paket-Foto','Ein Foto, das die echte Größe zeigt, und eins vom Paket „so kommt es bei dir an“ (neutral, Sendungsnummer).','Baymard: 42 % der Nutzer versuchen die Größe aus Fotos abzuschätzen. Das Paket-Foto nimmt die Angst vor „Wie sieht das aus, wenn es ankommt?“.','Fotos'],
+ ['t1','Alles Wichtige direkt am Kaufen-Knopf','Gesamtpreis mit Versand, Lieferdatum, Zahlungsarten und „Was, wenn etwas fehlt/kaputt ist?“ – ohne Scrollen.','Baymard: 67 % der Shops zeigen die Gesamtkosten nicht nahe dem Kaufen-Knopf; versteckte Kosten sind Abbruchgrund Nr. 1.','Regel bei Verlust/Bruch'],
+ ['t2','Echte Bewertungen mit Antworten','Nach der Lieferung kommt eine Bitte um Bewertung (Mail ist schon gebaut). Neue echte Bewertungen erscheinen mit Datum, du antwortest kurz darauf.','Feste Sterne sind auf Dauer ein Risiko (Google, Abmahnung). Echte Stimmen + Antworten wirken stärker.',''],
+ ['t2','„So arbeiten wir“-Seite mit Bildern','Statt Text: 4 Bilder Lager → Prüfung → Verpacken → DHL. Anonym möglich (nur Hände/Räume).','Ersetzt das „Wer steckt dahinter?“-Gefühl, ohne Namen zu zeigen.','Fotos'],
+]],
+['produkt','Produktseite','Hier fällt die Kaufentscheidung.',[
+ ['t1','Preis pro mg','Unter jedem Preis klein: „7,99 € pro mg“. Bei 20 mg sieht man sofort den Vorteil.','Baymard: 81 % der Shops zeigen keinen Grundpreis – Kunden vergleichen Größen damit.',''],
+ ['t1','Gesamt-Leiste unten beim Scrollen','Die Kaufleiste unten zeigt Größe, Menge, Preis und „noch X € bis Gratisversand“.','Hält den Kauf immer eine Daumenlänge entfernt (89 % Handy).',''],
+ ['t2','Vergleich Vial oder Pen','Kleine Tabelle direkt auf Reta/GHK/MOTS: Anmischen ja/nein, Preis pro mg, Haltbarkeit, Zubehör.','Hilft Unentschlossenen und verkauft Pens (höherer Warenkorb).',''],
+ ['t2','360°-Ansicht oder Kurzvideo','Vial dreht sich beim Wischen (aus 24 Fotos beim Shooting) bzw. 5-Sek-Video vom Pen-Klick.','Wirkt sofort hochwertig – macht kaum ein Peptid-Shop.','Fotos/Video'],
+ ['t3','Kundenfotos zum Durchwischen','Wenn Kunden Fotos vom Paket schicken: als Galerie unter den Bewertungen.','Baymard: Kundenfotos sind das glaubwürdigste Bildmaterial.',''],
+]],
+['finden','Finden & Navigation','Kunden sollen in 2 Tipps beim Produkt sein.',[
+ ['t1','Untere Tab-Leiste wie eine App','Fest unten: Start · Shop · Suche · Warenkorb · Konto. Alles mit dem Daumen erreichbar.','Bei 89 % Handy der größte Bedienkomfort-Gewinn; kennt jeder aus Apps.',''],
+ ['t1','Suche, die Tippfehler versteht','„reta“, „ghk“, „glp3“, „tirze“ finden das Richtige, mit Produktbild und Preis direkt im Vorschlag + sichtbarer Suchen-Knopf.','Baymard: viele Shops scheitern an Tippfehlern; Suchende kaufen deutlich häufiger.',''],
+ ['t2','Peptid-Finder (schon im Entwurf)','3 Fragen → Empfehlung + passendes Set.','Für Neulinge aus TikTok/Partner-Links.',''],
+ ['t2','„Alle anzeigen“ + aktive Kategorie markiert','Überall ein Weg zu allen Produkten, und man sieht immer, wo man gerade ist.','Baymard: 94 % der mobilen Shops markieren den aktuellen Bereich nicht.',''],
+]],
+['kasse','Warenkorb & Kasse','Größtes Leck: von 204 Kassen-Besuchern bestellen 44.',[
+ ['t1','Kasse in 3 klaren Schritten','Kontakt → Lieferung → Bezahlen. Erledigte Schritte klappen zu einer Zeile zusammen („✓ Max, Berlin – ändern“).','Baymard: 72 % der Shops machen das nicht; kürzer wirkende Kasse = weniger Abbrüche.',''],
+ ['t1','Konto erst NACH der Bestellung','Auf der Danke-Seite: „Passwort festlegen, um Bestellung zu verfolgen und Punkte zu sammeln.“ (Bei Abo/Guthaben bleibt das Konto Pflicht.)','Baymard: Konto-Zwang vor dem Kauf ist ein klassischer Abbruchgrund.',''],
+ ['t1','Vorkasse einfacher machen','Klarer Hinweis „Echtzeit-Überweisung = schneller versendet“, Bankdaten mit Kopieren-Knöpfen + QR-Code für Banking-Apps (GiroCode).','GiroCode: scannen, fertig – keine Tippfehler bei IBAN/Verwendungszweck. Schnellere Zahlung = schnellerer Versand.',''],
+ ['t2','Genaue Fehlermeldungen + Adressprüfung','„Hausnummer fehlt“ statt „Feld ungültig“, Straßenvorschläge beim Tippen.','Baymard: 93 % nutzen keine spezifischen Fehlermeldungen.',''],
+ ['t2','Warenkorb als Bottom-Sheet','Warenkorb fährt von unten hoch (wie Glossier), Geschenke-Fortschritt + „Passt dazu“ bleiben.','Fühlt sich am Handy natürlicher an als von der Seite.',''],
+ ['t3','Lieferdatum statt „2 Werktage“','„Bei dir am Di, 13.1.“ – berechnet ab Zahlungseingang.','Baymard: konkrete Daten wirken verbindlicher als Zeitangaben.','Deine Versandzeiten'],
+]],
+['bindung','Wiederkauf & Bindung','Bisher kaufen nur wenige ein zweites Mal – da liegt viel Umsatz.',[
+ ['t1','Peptrium Punkte','Punkte für jede Bestellung, Stufen Start/Silber/Gold/Platin, einlösbar in der Kasse. Im Konto und Warenkorb sichtbar.','Gibt einen Grund, wiederzukommen statt bei der Konkurrenz zu bestellen.','Prozentsätze'],
+ ['t1','1-Tipp-Nachbestellen','Im Konto „Nochmal bestellen“ und in der Nachkauf-Mail – Warenkorb ist sofort gefüllt.','Mail-Klick → Kasse in einem Schritt (Technik gibt es schon).',''],
+ ['t2','Merkliste ohne Konto','Herz auf jeder Karte, gespeichert im Browser.','Baymard: 89 % lassen Gäste nicht merken; 21 % nutzen Merken regelmäßig.',''],
+ ['t2','Konto als „Mein Peptrium“','Bestellungen mit Live-Status, Punkte, Abo, Guthaben, Empfehlungs-Code – übersichtlich auf einer Seite.','Stammkunden fühlen sich als Mitglied.',''],
+ ['t3','Als App auf den Home-Bildschirm','Shop lässt sich „installieren“ (eigenes Icon, startet ohne Browserleiste).','Für Stammkunden – Peptrium ist dann einen Tipp entfernt.',''],
+]],
+['look','Look & Gefühl','Hochwertig durch Ruhe, nicht durch viel Bewegung.',[
+ ['t1','Einheitliche Fotowelt','Alle Produkte im gleichen Licht, gleicher Winkel, gleicher Hintergrund (hell für den Shop, dunkel für die Bühne).','Der größte einzelne Qualitäts-Sprung – wichtiger als jede Animation.','Fotos'],
+ ['t2','Bewegung nur an 5 Stellen','Hero-Flasche, Zahlen, Text-Aufleuchten, Karten-Stapel, Warenkorb-Feedback. Sonst ruhig.','So arbeiten Apple und Aesop – wenig, aber perfekt.',''],
+ ['t2','Eigene kleine Icon-Familie','Alle Symbole im selben Strich-Stil (Labor, Paket, Schild, Chat …).','Wirkt durchgestylt statt zusammengesucht.',''],
+]],
+['technik','Technik & Tempo','Schnell = mehr Käufe, besonders am Handy.',[
+ ['t1','Eigenes schlankes Theme statt Elementor','Der neue Shop wird als eigenes Theme gebaut. WooCommerce, alle Plugins für Partner, Mails, Abo, Lager bleiben.','Seiten laden deutlich schneller, und ich kann alles direkt ändern (Elementor-Daten darf ich nicht schreiben).',''],
+ ['t1','Ziel: unter 2,5 Sek. bis der Inhalt steht','Bilder als WebP, nur nötige Skripte, Seiten-Cache bleibt.','Heute ~3–3,5 Sek. auf der Startseite.',''],
+ ['t2','Barrierearm','Gute Kontraste, große Tippflächen, Animationen aus bei „Bewegung reduzieren“.','Hilft allen Nutzern und gehört zu einem hochwertigen Shop.',''],
+]],
+];
+const m=document.getElementById('m');let n=0;
+m.innerHTML=D.map(s=>'<section class="sec" id="'+s[0]+'"><div class="w"><h2>'+s[1]+'</h2><p class="lead">'+s[2]+'</p>'+s[3].map(i=>{n++;return '<div class="idea" data-k="i'+n+'" data-t="'+i[1]+'"><div class="ih"><h3>'+n+'. '+i[1]+'</h3><span class="tag '+i[0]+'">'+({t1:'Muss',t2:'Soll',t3:'Kann'})[i[0]]+'</span></div><p>'+i[2]+'</p><div class="why"><b>Warum:</b> '+i[3]+'</div>'+(i[4]?'<div class="need">Brauche von dir: '+i[4]+'</div>':'')+'<div class="rate"><button class="y">👍 Ja</button><button class="n">👎 Nein</button></div></div>'}).join('')+'</div></section>').join('');
+document.getElementById('toc').innerHTML=D.map(s=>'<a href="#'+s[0]+'">'+s[1].split(' ')[0]+'</a>').join('')+'<a href="#zeitplan">Zeitplan</a><a href="#fragen">Fragen</a>';
+let R={};try{R=JSON.parse(localStorage.getItem('spx_plan')||'{}')}catch(e){}
+const cards=[...document.querySelectorAll('.idea')];
+const sum=()=>{const y=cards.filter(c=>R[c.dataset.k]==='y').map(c=>c.querySelector('h3').textContent),no=cards.filter(c=>R[c.dataset.k]==='n').map(c=>c.querySelector('h3').textContent);document.getElementById('sum').innerHTML=(y.length||no.length)?(y.length?'<b>👍 Ja:</b><br>'+y.join('<br>')+'<br><br>':'')+(no.length?'<b>👎 Nein:</b><br>'+no.join('<br>'):''):'Noch nichts bewertet.'};
+cards.forEach(c=>{const r=c.querySelector('.rate'),u=()=>{r.children[0].classList.toggle('on',R[c.dataset.k]==='y');r.children[1].classList.toggle('on',R[c.dataset.k]==='n')};r.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.classList.contains('y')?'y':'n';R[c.dataset.k]=R[c.dataset.k]===v?'':v;try{localStorage.setItem('spx_plan',JSON.stringify(R))}catch(x){}u();sum()};u()});sum();
+</script>
+</body>
+</html>
