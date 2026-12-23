@@ -915,7 +915,6 @@ html.dk .cbtn.tg{background:#fff}
 <div class="hs-q"><a href="#start-faq" data-hclose>Häufige Fragen</a><a href="#konto" data-hclose>Bestellstatus</a><a href="#p-retatrutide" data-hclose>Peptid-Rechner</a></div></div></div>
 <aside class="sheet bottom" id="wish" aria-label="Merkliste"><div class="sh2"><b>Merkliste</b><button class="x" data-close aria-label="Schließen">✕</button></div><div class="bd" id="wBd"></div></aside>
 <aside class="sheet bottom" id="finder" aria-label="Peptid-Finder"><div class="sh2"><b>Peptid-Finder</b><button class="x" data-close aria-label="Schließen">✕</button></div><div class="bd" id="fBd"></div></aside>
-<div class="thsw" role="group" aria-label="Look wählen"><button data-th="li">Mix</button><button data-th="dk">Dunkel</button></div>
 
 <script>
 {
@@ -1249,11 +1248,10 @@ addEventListener('scroll',()=>{const st=$('#stage');if(st&&scrollY<900){st.query
 {const m=['Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland','<b>Gratisversand</b> ab 150 €','<b>Geschenke</b> ab 200 € Bestellwert','Neutral verpackt · <b>DHL</b> mit Sendungsnummer'];let i=0;setInterval(()=>{i=(i+1)%m.length;$('#promo').innerHTML='<span>'+m[i]+'</span>'},3500)}
 const _route=route;route=function(){_route();fx()};
 /* theme switch */
-let TH='li';try{TH=localStorage.getItem('spx_th2')||'li'}catch(e){}
+let TH='li';try{localStorage.removeItem('spx_th2')}catch(e){}
 const swap=()=>document.querySelectorAll('img').forEach(m=>{const a=m.getAttribute('src')||'';const n=TH==='dk'?a.replace(/img\/t(\d+)\.webp/,'img/d$1.webp'):a.replace(/img\/d(\d+)\.webp/,'img/t$1.webp');if(n!==a)m.setAttribute('src',n)});
 const setTh=t=>{TH=t;document.documentElement.classList.toggle('dk',t==='dk');document.querySelectorAll('.thsw button').forEach(b=>b.classList.toggle('on',b.dataset.th===t));try{localStorage.setItem('spx_th2',t)}catch(e){};swap()};
 new MutationObserver(()=>{if(TH==='dk')swap()}).observe(document.body,{childList:true,subtree:true});
-document.querySelector('.thsw').onclick=e=>{const b=e.target.closest('[data-th]');if(b)setTh(b.dataset.th)};
 setTh(TH);
 addEventListener('hashchange',route);drawCart();route();
 }
