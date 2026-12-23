@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peptrium Ideen-Galerie</title>
+<meta name="claude:search" content="Ideen-Galerie mit Live-Demos von hochwertigen Shop-Animationen, angepasst an einen dunklen Chrom-Look: hochzählende Kennzahlen, Text der beim Scrollen aufleuchtet, große Typo-Navigation, Story-Karussell, stapelnde Karten, Chrom-Schriftzug, Feature-Chips und mehr.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080A;--card:#111317;--line:#23272D;--ink:#F2F3F5;--mut:#8E959E;--ok:#7DD3A5}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.03em;margin:0;line-height:1.06}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{max-width:100%;display:block}
+.top{padding:max(22px,env(safe-area-inset-top)) 20px 10px;text-align:center}
+.top img{width:44px;margin:0 auto 10px}
+.top h1{font-size:30px}.top p{color:var(--mut);margin:8px auto 0;max-width:26em;font-size:15px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:14px 20px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:rgba(7,8,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--mut)}
+.idea{padding:46px 0 10px;border-bottom:1px solid var(--line)}
+.ih{padding:0 20px 18px}
+.num{font-family:Sora;font-size:13px;color:var(--mut);font-weight:700;letter-spacing:.1em}
+.ih h2{font-size:26px;margin-top:6px}
+.ih p{color:var(--mut);margin:8px 0 0;font-size:14.5px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.meta span{font-size:12px;border-radius:999px;padding:4px 10px;background:#15181C;color:#C9CDD2;border:1px solid var(--line)}
+.meta span b{color:#fff}
+.rate{display:flex;gap:8px;padding:16px 20px 30px}
+.rate button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--mut);transition:.2s}
+.rate button.on.y{background:#fff;color:#0D0F12;border-color:#fff}
+.rate button.on.n{background:#2A1416;color:#F29B9B;border-color:#5A2A2E}
+.demo{margin:0 16px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
+/* 1 count up */
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.cnt div{background:var(--card);padding:22px 16px}
+.cnt b{display:block;font-family:Sora;font-size:clamp(30px,9vw,44px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cnt span{font-size:13px;color:var(--mut)}
+/* 2 text reveal */
+.trv{padding:30px 22px;font-family:Sora;font-size:clamp(24px,7vw,34px);line-height:1.22;letter-spacing:-.02em;font-weight:600}
+.trv span{color:#2E3238;transition:color .25s}
+.trv span.l{color:#F2F3F5}
+/* 3 big list */
+.bl a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.bl a:first-child{border-top:0}
+.bl img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;transition:transform .4s}
+.bl b{font-family:Sora;font-size:clamp(21px,6.4vw,38px);letter-spacing:-.04em;text-transform:uppercase;font-weight:800;flex:1;transition:transform .35s}
+.bl i{width:40px;height:40px;border-radius:50%;background:#fff;color:#0D0F12;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex:none;transition:transform .35s}
+.bl a:active b,.bl a:hover b{transform:translateX(6px)}.bl a:active i,.bl a:hover i{transform:rotate(-45deg)}.bl a:active img{transform:scale(1.1) rotate(-4deg)}
+/* 4 stories */
+.st{position:relative;aspect-ratio:.8;background:#0B0C0E}
+.st .bars{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:4px;z-index:3}
+.st .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.st .bars i b{display:block;height:100%;width:0;background:#fff}
+.st .sl{position:absolute;inset:0;opacity:0;transition:opacity .5s;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 20px}
+.st .sl.on{opacity:1}
+.st .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 5s linear}
+.st .sl.on img{transform:scale(1)}
+.st .sl:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.st .sl div{position:relative;z-index:2}
+.st .sl small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9CDD2}
+.st .sl h3{font-size:26px;margin-top:6px}
+.st .tapl,.st .tapr{position:absolute;top:0;bottom:0;width:40%;z-index:4}.st .tapl{left:0}.st .tapr{right:0}
+/* 5 stacking cards */
+.stack{padding:10px 16px 40px}
+.sc{position:sticky;top:80px;border-radius:22px;padding:22px;margin-bottom:16px;min-height:200px;border:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.4);transform-origin:top center}
+.sc:nth-child(1){background:#15181C}.sc:nth-child(2){background:#1B1F25;top:96px}.sc:nth-child(3){background:#22262D;top:112px}.sc:nth-child(4){background:#F2F3F5;color:#0D0F12;top:128px}
+.sc i{font-style:normal;font-family:Sora;font-weight:800;font-size:40px;color:#3A3F46}.sc:nth-child(4) i{color:#C9CDD2}
+.sc h3{font-size:22px;margin-top:6px}.sc p{margin:8px 0 0;color:var(--mut);font-size:14.5px}.sc:nth-child(4) p{color:#5B616A}
+/* 6 chrome wordmark */
+.cw{padding:50px 16px;text-align:center;background:radial-gradient(80% 60% at 50% 40%,#22262D,#0B0C0E 70%)}
+.cw .wm{font-family:Sora;font-weight:800;font-size:clamp(46px,15vw,92px);letter-spacing:-.05em;background:linear-gradient(100deg,#5C626B 0%,#D9DDE2 25%,#fff 33%,#8C939C 45%,#E9ECEF 60%,#6F7680 75%,#C9CDD2 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cs 5s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+@keyframes cs{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.cw p{color:var(--mut);margin:10px 0 0;font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+/* 7 feature chips */
+.fc2{padding:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:42px;padding:0 16px 0 8px;border-radius:999px;background:#1B1F25;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;transition:.25s}
+.chips button i{width:26px;height:26px;border-radius:50%;background:#2A2E34;display:flex;align-items:center;justify-content:center;font-style:normal;transition:transform .3s}
+.chips button.on{background:#fff;color:#0D0F12}.chips button.on i{background:#0D0F12;color:#fff;transform:rotate(45deg)}
+.fpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.fpanel.on{grid-template-rows:1fr}
+.fpanel>div{overflow:hidden}
+.fpanel .in{display:flex;gap:14px;align-items:center;margin-top:14px;background:#0B0C0E;border-radius:18px;padding:14px}
+.fpanel img{width:96px;border-radius:12px}
+.fpanel b{display:block;font-size:16px}.fpanel span{font-size:13.5px;color:var(--mut)}
+/* 8 outline marquee */
+.om{padding:26px 0;overflow:hidden;white-space:nowrap}
+.om div{display:inline-block;font-family:Sora;font-weight:800;font-size:clamp(48px,15vw,84px);letter-spacing:-.04em;text-transform:uppercase;animation:omk 18s linear infinite}
+.om div.r{animation-direction:reverse;animation-duration:22s}
+.om span{color:transparent;-webkit-text-stroke:1.2px #3A3F46;padding-right:24px}
+.om span.f{color:#F2F3F5;-webkit-text-stroke:0}
+@keyframes omk{to{transform:translateX(-50%)}}
+/* 9 progress carousel */
+.pc{padding:18px 0 18px}
+.pcs{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 18px}
+.pcs::-webkit-scrollbar{display:none}
+.pcs a{scroll-snap-align:start;border-radius:20px;background:#0B0C0E;padding:10px;display:grid;gap:8px}
+.pcs img{border-radius:14px;aspect-ratio:1;object-fit:cover}
+.pcs b{font-size:15px;padding:0 4px}.pcs span{font-size:13px;color:var(--mut);padding:0 4px 4px}
+.pbar{margin:16px 18px 0;height:3px;border-radius:2px;background:#2A2E34;position:relative}
+.pbar i{position:absolute;top:0;bottom:0;left:0;background:#fff;border-radius:2px;width:30%}
+.swipe{z-index:3;position:absolute;right:22px;top:40%;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.9);color:#0D0F12;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;animation:swp 2.2s ease-in-out infinite;pointer-events:none;transition:opacity .4s}
+@keyframes swp{50%{transform:translateX(-12px)}}
+/* 10 magnetic pill */
+.mp{padding:34px 18px;display:grid;gap:14px;justify-items:center}
+.pill2{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 24px;border-radius:999px;background:#fff;color:#0D0F12;font-weight:600;font-size:16px;transition:transform .2s}
+.pill2 i{width:42px;height:42px;border-radius:50%;background:#0D0F12;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill2:active{transform:scale(.96)}.pill2:active i,.pill2:hover i{transform:translateX(4px) rotate(-45deg)}
+.pill2.dk{background:#1B1F25;color:#fff;border:1px solid var(--line)}.pill2.dk i{background:#fff;color:#0D0F12}
+.addb{height:52px;min-width:240px;border-radius:14px;background:#fff;color:#0D0F12;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:background .3s,color .3s,min-width .4s}
+.addb.ok{background:var(--ok)}
+.addb .sp{width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.2);border-top-color:#0D0F12;animation:rt .7s linear infinite}
+@keyframes rt{to{transform:rotate(360deg)}}
+/* 11 parallax vial */
+.pv{height:360px;position:relative;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#262B33,#0B0C0E 70%)}
+.pv img{position:absolute;left:50%;top:50%;width:130px;margin:-175px 0 0 -65px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7));will-change:transform;transition:transform .1s linear}
+.pv .ring{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.pv .lbl{position:absolute;left:18px;bottom:16px;font-size:12px;color:var(--mut)}
+/* 12 delivery countdown */
+.dc{padding:20px;display:flex;gap:14px;align-items:center}
+.dc .ck{width:56px;height:56px;border-radius:50%;flex:none;background:conic-gradient(#7DD3A5 var(--p,40%),#2A2E34 0);display:flex;align-items:center;justify-content:center}
+.dc .ck span{width:44px;height:44px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:18px}
+.dc b{display:block;font-size:16px}.dc small{color:var(--mut);font-size:13.5px}
+.dc em{font-style:normal;color:var(--ok);font-variant-numeric:tabular-nums;font-weight:700}
+/* reveal helper */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.end{padding:40px 20px 60px;text-align:center;color:var(--mut);font-size:14px}
+.end b{display:block;color:#fff;font-family:Sora;font-size:22px;margin-bottom:8px}
+#sum{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font-size:14px;color:#C9CDD2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><img src="img/a374.webp" alt=""><h1>Ideen-Galerie</h1><p>12 Animationen und Bausteine aus Top-Shops, angepasst an Peptrium. Scroll durch, tipp alles an und bewerte jede Idee mit 👍 oder 👎.</p></div>
+<nav class="toc" id="toc"></nav>
+
+<section class="idea" id="i1" data-t="Zahlen"><div class="ih"><div class="num">01</div><h2>Zahlen, die hochzählen</h2><p>Kennzahlen zählen beim Reinscrollen sichtbar hoch. Wirkt lebendig und unterstreicht Qualität.</p><div class="meta"><span>Inspiriert von <b>Loop, Apple</b></span><span>Wo: <b>Startseite, Qualität</b></span></div></div>
+ <div class="demo cnt" id="cnt"><div><b data-to="99" data-p="≥ " data-s=" %">0</b><span>Reinheit per HPLC</span></div><div><b data-to="2" data-s=" Tage">0</b><span>Lieferzeit in DE</span></div><div><b data-to="4.8" data-d="1" data-s=" ★">0</b><span>Kundenbewertung</span></div><div><b data-to="20" data-s="+">0</b><span>Peptide & Pens im Sortiment</span></div></div></section>
+
+<section class="idea" id="i2" data-t="Text"><div class="ih"><div class="num">02</div><h2>Text leuchtet beim Scrollen auf</h2><p>Wort für Wort wird der Satz hell, während du scrollst. Apple nutzt das für die wichtigste Botschaft einer Seite.</p><div class="meta"><span>Inspiriert von <b>Apple</b></span><span>Wo: <b>Startseite, Über uns</b></span></div></div>
+ <div class="demo trv" id="trv">Jede Charge wird per HPLC auf Reinheit und per LC-MS auf Identität geprüft. Neutral verpackt. In zwei Werktagen bei dir. Ohne Kompromisse.</div></section>
+
+<section class="idea" id="i3" data-t="Typo-Menü"><div class="ih"><div class="num">03</div><h2>„Wofür forschst du?“ in großer Schrift</h2><p>Statt kleiner Kacheln: große, mutige Wörter mit Mini-Bild und Pfeil. Sehr modern, sofort verständlich.</p><div class="meta"><span>Inspiriert von <b>Loop</b></span><span>Wo: <b>Startseite statt Kategorie-Kacheln</b></span></div></div>
+ <div class="demo bl"><a href="#i3"><img src="img/d415.webp" alt=""><b>Stoffwechsel</b><i>→</i></a><a href="#i3"><img src="img/d439.webp" alt=""><b>Regeneration</b><i>→</i></a><a href="#i3"><img src="img/d416.webp" alt=""><b>Ästhetik</b><i>→</i></a><a href="#i3"><img src="img/d440.webp" alt=""><b>Fokus</b><i>→</i></a><a href="#i3"><img src="img/d535.webp" alt=""><b>Pens</b><i>→</i></a></div></section>
+
+<section class="idea" id="i4" data-t="Stories"><div class="ih"><div class="num">04</div><h2>Story-Karussell mit Fortschrittsbalken</h2><p>Wie Instagram-Stories: läuft automatisch, Tippen links/rechts springt. Perfekt für „So läuft deine Bestellung“ oder neue Produkte.</p><div class="meta"><span>Inspiriert von <b>Apple Highlights, Instagram</b></span><span>Wo: <b>Startseite, Produktseite</b></span></div></div>
+ <div class="demo st" id="st"><div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="sl on"><img src="img/hero-group.webp" alt="" style="object-fit:contain;padding:40px 20px 120px;background:radial-gradient(70% 50% at 50% 35%,#262B33,#0B0C0E)"><div><small>Schritt 1</small><h3>Wählen & bestellen</h3></div></div>
+  <div class="sl"><img src="img/d418.webp" alt=""><div><small>Schritt 2</small><h3>Per Vorkasse oder Krypto bezahlen</h3></div></div>
+  <div class="sl"><img src="img/d535.webp" alt=""><div><small>Schritt 3</small><h3>In 2 Werktagen bei dir</h3></div></div>
+  <button class="tapl" aria-label="zurück"></button><button class="tapr" aria-label="weiter"></button></div></section>
+
+<section class="idea" id="i5" data-t="Stapel"><div class="ih"><div class="num">05</div><h2>Karten, die sich stapeln</h2><p>Beim Scrollen schieben sich die Karten übereinander. Ideal für den Qualitätsprozess in 4 Schritten.</p><div class="meta"><span>Inspiriert von <b>modernen Tech-Seiten</b></span><span>Wo: <b>„So prüfen wir“</b></span></div></div>
+ <div class="stack"><div class="sc"><i>01</i><h3>HPLC-Analyse</h3><p>Misst die Reinheit – wie viel des Pulvers wirklich das Peptid ist.</p></div><div class="sc"><i>02</i><h3>LC-MS-Analyse</h3><p>Bestätigt die Identität über die Molekülmasse.</p></div><div class="sc"><i>03</i><h3>Chargennummer</h3><p>Jedes Vial ist einer Charge zugeordnet.</p></div><div class="sc"><i>04</i><h3>Diskret verpackt</h3><p>Neutraler Karton, DHL mit Sendungsnummer.</p></div></div></section>
+
+<section class="idea" id="i6" data-t="Chrom-Logo"><div class="ih"><div class="num">06</div><h2>Großer Chrom-Schriftzug</h2><p>Der Name als glänzende Chrom-Schrift, über die langsam Licht wandert. Passt perfekt zu deinem Logo.</p><div class="meta"><span>Inspiriert von <b>rhode</b></span><span>Wo: <b>Footer, Über uns, Hero</b></span></div></div>
+ <div class="demo cw"><div class="wm">PEPTRIUM</div><p>Laborgeprüft · Seit 2026</p></div></section>
+
+<section class="idea" id="i7" data-t="Chips"><div class="ih"><div class="num">07</div><h2>Feature-Chips zum Aufklappen</h2><p>Tippen auf „+ Reinheit“ klappt eine kleine Karte auf. Viel Info ohne Textwand.</p><div class="meta"><span>Inspiriert von <b>Apple</b></span><span>Wo: <b>Produktseite</b></span></div></div>
+ <div class="demo fc2"><div class="chips" id="chips"><button data-c="0"><i>+</i>Reinheit</button><button data-c="1"><i>+</i>Lieferform</button><button data-c="2"><i>+</i>Lagerung</button><button data-c="3"><i>+</i>Versand</button></div><div class="fpanel" id="fp"><div><div class="in"><img src="img/d415.webp" alt=""><div><b id="fpb"></b><span id="fps"></span></div></div></div></div></div></section>
+
+<section class="idea" id="i8" data-t="Laufschrift"><div class="ih"><div class="num">08</div><h2>Riesige Laufschrift</h2><p>Zwei Reihen großer Wörter laufen gegeneinander, abwechselnd Umriss und gefüllt. Sehr markant zwischen zwei Abschnitten.</p><div class="meta"><span>Inspiriert von <b>Nothing, Mode-Shops</b></span><span>Wo: <b>zwischen Abschnitten</b></span></div></div>
+ <div class="demo om"><div><span class="f">Laborgeprüft</span><span>Diskret</span><span class="f">2 Werktage</span><span>Rein</span><span class="f">Laborgeprüft</span><span>Diskret</span><span class="f">2 Werktage</span><span>Rein</span></div><br><div class="r"><span>Retatrutide</span><span class="f">GHK-Cu</span><span>Pens</span><span class="f">MOTS-c</span><span>Retatrutide</span><span class="f">GHK-Cu</span><span>Pens</span><span class="f">MOTS-c</span></div></div></section>
+
+<section class="idea" id="i9" data-t="Karussell"><div class="ih"><div class="num">09</div><h2>Karussell mit Fortschrittsbalken + „Swipe“</h2><p>Ein Balken zeigt, wo man im Karussell ist, und eine kleine „Swipe“-Blase lädt zum Wischen ein (verschwindet beim ersten Wischen).</p><div class="meta"><span>Inspiriert von <b>Loop, rhode</b></span><span>Wo: <b>Bestseller, Sets</b></span></div></div>
+ <div class="demo pc"><div class="pcs" id="pcs"><a href="#i9"><img src="img/t415.webp" alt=""><b>Retatrutide</b><span>ab 79,90 €</span></a><a href="#i9"><img src="img/t535.webp" alt=""><b>Retatrutide Pen</b><span>ab 264,90 €</span></a><a href="#i9"><img src="img/t416.webp" alt=""><b>GHK-Cu</b><span>ab 39,90 €</span></a><a href="#i9"><img src="img/t1052.webp" alt=""><b>Cagrilintid</b><span>104,90 €</span></a><a href="#i9"><img src="img/t1056.webp" alt=""><b>GLOW</b><span>139,90 €</span></a></div><div class="pbar"><i id="pbi"></i></div><div class="swipe" id="swp">Swipe</div></div></section>
+
+<section class="idea" id="i10" data-t="Knöpfe"><div class="ih"><div class="num">10</div><h2>Knöpfe mit Pfeil und Lade-Effekt</h2><p>Runde Knöpfe mit Pfeil-Kreis, der sich beim Tippen dreht. Und ein Warenkorb-Knopf, der kurz lädt und dann grün „✓ Im Warenkorb“ zeigt.</p><div class="meta"><span>Inspiriert von <b>Loop, Apple</b></span><span>Wo: <b>überall</b></span></div></div>
+ <div class="demo mp"><a class="pill2" href="#i10">Hilf mir wählen<i>→</i></a><a class="pill2 dk" href="#i10">Alle Pens ansehen<i>→</i></a><button class="addb" id="addb">In den Warenkorb</button></div></section>
+
+<section class="idea" id="i11" data-t="Tiefe"><div class="ih"><div class="num">11</div><h2>Flasche folgt dem Handy</h2><p>Die Flasche neigt sich leicht, wenn du scrollst (und auf dem Handy, wenn du es neigst). Gibt echtes 3D-Gefühl.</p><div class="meta"><span>Inspiriert von <b>Apple, Premium-Kosmetik</b></span><span>Wo: <b>Hero, Produktseite</b></span></div></div>
+ <div class="demo pv" id="pv"><div class="ring"></div><img src="img/hv-reta.webp" alt=""><span class="lbl">Scrollen oder Handy neigen</span></div></section>
+
+<section class="idea" id="i12" data-t="Countdown"><div class="ih"><div class="num">12</div><h2>Versand-Countdown</h2><p>„Heute bis 14 Uhr bezahlt → morgen versendet“ mit laufender Uhr. Sehr starker Kaufanreiz – nur wenn die Uhrzeit für dich realistisch ist.</p><div class="meta"><span>Inspiriert von <b>Amazon, smartpeptides</b></span><span>Wo: <b>Produktseite, Warenkorb</b></span></div></div>
+ <div class="demo dc"><div class="ck" id="ck"><span>🚚</span></div><div><b>Heute bis 14:00 Uhr bezahlt</b><small>→ morgen versendet · noch <em id="cdt">–</em></small></div></div></section>
+
+<div class="end"><b>Deine Auswahl</b>Bewerte die Ideen oben – hier erscheint deine Liste, die du mir einfach als Screenshot schicken kannst.<div id="sum">Noch nichts bewertet.</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// toc + rating
+const ideas=$$('.idea');$('#toc').innerHTML=ideas.map((s,i)=>'<a href="#'+s.id+'">'+(i+1)+' '+s.dataset.t+'</a>').join('');
+let R={};try{R=JSON.parse(localStorage.getItem('spx_ideen')||'{}')}catch(e){}
+const sum=()=>{const y=ideas.filter(s=>R[s.id]==='y').map(s=>s.querySelector('.num').textContent+' '+s.querySelector('h2').textContent),n=ideas.filter(s=>R[s.id]==='n').map(s=>s.querySelector('.num').textContent+' '+s.querySelector('h2').textContent);$('#sum').innerHTML=(y.length||n.length)?(y.length?'<b style="color:#fff;font-size:14px;font-family:Inter;display:inline">👍 Gefällt mir:</b><br>'+y.join('<br>')+'<br><br>':'')+(n.length?'<b style="color:#F29B9B;font-size:14px;font-family:Inter;display:inline">👎 Lieber nicht:</b><br>'+n.join('<br>'):''):'Noch nichts bewertet.'};
+ideas.forEach(s=>{const r=document.createElement('div');r.className='rate';r.innerHTML='<button class="y">👍 Gefällt mir</button><button class="n">👎 Lieber nicht</button>';s.appendChild(r);const upd=()=>{r.children[0].classList.toggle('on',R[s.id]==='y');r.children[1].classList.toggle('on',R[s.id]==='n')};r.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.classList.contains('y')?'y':'n';R[s.id]=R[s.id]===v?'':v;try{localStorage.setItem('spx_ideen',JSON.stringify(R))}catch(x){}upd();sum()};upd()});sum();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.demo').forEach(d=>{d.classList.add('rv');io.observe(d)});
+// 1 count up
+const ease=t=>1-Math.pow(1-t,3);
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();$$('#cnt b').forEach(b=>{const to=+b.dataset.to,d=+(b.dataset.d||0),s=b.dataset.s||'',t0=performance.now(),D=1600;(function f(t){const k=Math.min(1,(t-t0)/D);b.textContent=(b.dataset.p||'')+(to*ease(k)).toFixed(d).replace('.',',')+s;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.5}).observe($('#cnt'));
+// 2 text reveal
+const trv=$('#trv');trv.innerHTML=trv.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');const ws=$$('#trv span');
+// 4 stories
+let si=0,st0=performance.now();const SD=4200,sl=$$('#st .sl'),bars=$$('#st .bars b');
+const goS=i=>{si=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle('on',k===si));st0=performance.now()};
+$('#st .tapr').onclick=()=>goS(si+1);$('#st .tapl').onclick=()=>goS(si-1);
+(function stf(t){const k=Math.min(1,(t-st0)/SD);bars.forEach((b,j)=>b.style.width=(j<si?100:j===si?k*100:0)+'%');if(k>=1)goS(si+1);requestAnimationFrame(stf)})(performance.now());
+// 7 chips
+const F=[['HPLC ≥ 99 %','Reinheit jeder Charge per HPLC gemessen.'],['Lyophilisiertes Pulver','Im Vial, mit Bac Water anmischen.'],['Kühl & dunkel','Angemischt im Kühlschrank bei 2–8 °C.'],['DHL in 2 Werktagen','Neutral verpackt, mit Sendungsnummer.']];let fc=-1;
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;fc=fc===i?-1:i;$$('#chips button').forEach((x,k)=>x.classList.toggle('on',k===fc));$('#fp').classList.toggle('on',fc>=0);if(fc>=0){$('#fpb').textContent=F[fc][0];$('#fps').textContent=F[fc][1]}};
+// 9 progress carousel
+const pcs=$('#pcs');pcs.onscroll=()=>{const m=pcs.scrollWidth-pcs.clientWidth,k=m?pcs.scrollLeft/m:0;$('#pbi').style.width=(30+70*k)+'%';$('#swp').style.opacity=0};
+// 10 add button
+$('#addb').onclick=e=>{const b=e.currentTarget;if(b.dataset.busy)return;b.dataset.busy=1;b.innerHTML='<span class="sp"></span>';setTimeout(()=>{b.classList.add('ok');b.textContent='✓ Im Warenkorb'},700);setTimeout(()=>{b.classList.remove('ok');b.textContent='In den Warenkorb';delete b.dataset.busy},2400)};
+// 11 parallax + tilt
+const pv=$('#pv'),pimg=pv.querySelector('img');let tilt=0;
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt=Math.max(-20,Math.min(20,e.gamma))});
+// 12 countdown (Berlin)
+const cd=()=>{const now=new Date(),bn=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Berlin'}));const end=new Date(bn);end.setHours(14,0,0,0);if(bn>end)end.setDate(end.getDate()+1);const ms=end-bn,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);$('#cdt').textContent=h+' Std '+String(m).padStart(2,'0')+' Min '+String(s).padStart(2,'0')+' Sek';$('#ck').style.setProperty('--p',Math.max(4,100-ms/864e3)+'%')};cd();setInterval(cd,1000);
+// scroll handler
+const onS=()=>{const r=trv.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('l',i<n));
+ const q=pv.getBoundingClientRect(),kk=(innerHeight/2-(q.top+q.height/2))/innerHeight;pimg.style.transform='translateY('+(kk*-60)+'px) rotate('+(kk*14+tilt*.6)+'deg)'};
+addEventListener('scroll',onS,{passive:true});setInterval(onS,120);onS();
+}
+</script>
+</body>
+</html>
