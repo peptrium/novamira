@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit
 .hero .ey{font-size:13px;color:#A9AFB7;font-weight:500}
 .hero h1{margin-top:8px}
 .hero p{color:#BFC4CA;margin:12px 0 0;max-width:30em}
-.hero .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/0.82;background:#0A0B0D}
+.hero .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/0.82;background:#F2F3F5}
 .hero .pic img{width:100%;height:100%;object-fit:cover}.hero .tag2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-6px}.hero .tag2 b{font-family:Sora;font-size:20px;display:block}.hero .tag2 small{color:#A9AFB7;font-size:13px}.hero .tag2 .pr{background:#fff;color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;white-space:nowrap}
 .hero .tag{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .hero .tag b{font-family:Sora;font-size:22px;display:block}
@@ -65,19 +65,19 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit
 .sh a{font-size:14px;font-weight:600;white-space:nowrap;border-bottom:1.5px solid}
 .cats{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .cats::-webkit-scrollbar{display:none}
-.cat{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:var(--soft);display:block}
-.cat .im{aspect-ratio:1;background:#0A0B0D}
+.cat{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;display:block}
+.cat .im{aspect-ratio:1;background:#F2F3F5}
 .cat .im img{width:100%;height:100%;object-fit:cover}
-.cat div.t{padding:10px 12px 12px}
+.cat .im{border-radius:var(--r);overflow:hidden}.cat div.t{padding:9px 2px 0}
 .cat b{display:block;font-size:15px}.cat small{color:var(--mut);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cats{grid-auto-columns:18%}}
-.card{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden}
-.card .im{position:relative;aspect-ratio:1;background:#0A0B0D}
+.card{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;overflow:hidden}
+.card .im{position:relative;aspect-ratio:1;background:#F2F3F5;border-radius:var(--r);overflow:hidden}
 .card .im img{width:100%;height:100%;object-fit:cover}
-.pill{position:absolute;left:9px;top:9px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 9px}
+.pill{position:absolute;left:9px;top:9px;background:#fff;box-shadow:0 1px 6px rgba(13,15,18,.08);color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 9px}
 .pill.pre{background:#FFF4E0;color:var(--warn)}
-.card .b{padding:11px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card .b{padding:10px 2px 4px;display:flex;flex-direction:column;gap:3px;flex:1}
 .card .n{font-weight:600;font-size:15px;line-height:1.25}
 .card .sz{font-size:12.5px;color:var(--mut)}
 .card .pp{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -96,7 +96,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit
 @media(min-width:760px){.sets{grid-template-columns:1fr 1fr}.pen{grid-template-columns:1fr 1fr;align-items:center}.pen .pt{padding:40px}.pen .pb{padding:0 40px 40px}}
 .set{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
 .set .row{display:flex;gap:8px}
-.set .row img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#0A0B0D}
+.set .row img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#F2F3F5}
 .set .pr{display:flex;align-items:baseline;gap:8px}.set .pr b{font-size:20px}
 .set ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut);display:grid;gap:3px}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -141,13 +141,13 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .cnt{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
 /* product page */
 .bc{font-size:13px;color:var(--mut);padding:14px 0 10px}
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none;background:#0A0B0D}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none;background:#F2F3F5}
 .gal::-webkit-scrollbar{display:none}
 .gal div{scroll-snap-align:start;aspect-ratio:1}
 .gal img{width:100%;height:100%;object-fit:cover}
-.gal .info{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px;color:#fff;background:linear-gradient(160deg,#17191D,#0A0B0D)}
+.gal .info{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px;background:#F2F3F5}
 .gal .info b{font-family:Sora;font-size:24px}
-.gal .info span{color:#BFC4CA;font-size:15px}
+.gal .info span{color:var(--mut);font-size:15px}
 .dots{display:flex;gap:6px;justify-content:center;margin:10px 0 0}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{width:18px;background:var(--ink)}
 .pd{display:grid;gap:18px;padding-bottom:110px}
 @media(min-width:860px){.pd{grid-template-columns:1fr 1fr;gap:40px;align-items:start}.pd .left{position:sticky;top:120px}}
@@ -180,7 +180,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .tiers .e{text-align:right;font-size:14px}.tiers .e small{display:block;color:var(--ok);font-size:12.5px;font-weight:600}
 .fbt{display:grid;gap:8px}
 .fbt>div{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px}
-.fbt img{width:50px;height:50px;border-radius:10px;object-fit:cover;background:#0A0B0D;flex:none}
+.fbt img{width:50px;height:50px;border-radius:10px;object-fit:cover;background:#F2F3F5;flex:none}
 .fbt .t{flex:1}.fbt b{display:block;font-size:14.5px}.fbt span{font-size:13.5px;color:var(--mut)}
 .fbt button{height:40px;padding:0 14px;border-radius:11px;background:var(--soft);font-weight:600;font-size:14px;white-space:nowrap}
 .fbt button.ok{background:var(--okbg);color:var(--ok)}
@@ -213,7 +213,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .x{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
 .sheet .bd{flex:1;overflow:auto;padding:16px}
 .mm a,.mm button.g{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;font-size:16px;font-weight:500;border-bottom:1px solid var(--line);min-height:52px;text-align:left}
-.mm .mi{width:42px;height:42px;border-radius:11px;overflow:hidden;background:#0A0B0D;flex:none}
+.mm .mi{width:42px;height:42px;border-radius:11px;overflow:hidden;background:#F2F3F5;flex:none}
 .mm .mi img{width:100%;height:100%;object-fit:cover}
 .mm h5{margin:22px 0 4px;font-size:12.5px;color:var(--mut);font-weight:600}
 .mm .help{margin-top:22px;background:var(--soft);border-radius:var(--r);padding:16px;font-size:14px}
@@ -221,7 +221,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .sin{display:flex;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));align-items:center;border-bottom:1px solid var(--line)}
 .sin input{flex:1;height:48px;border-radius:13px;border:0;background:var(--soft);font:inherit;font-size:16px;padding:0 14px}
 .sres a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.sres img{width:52px;height:52px;border-radius:11px;object-fit:cover;background:#0A0B0D}
+.sres img{width:52px;height:52px;border-radius:11px;object-fit:cover;background:#F2F3F5}
 .sres b{display:block;font-size:15px}.sres span{font-size:13.5px;color:var(--mut)}
 .sres .e{margin-left:auto;font-weight:600;white-space:nowrap}
 .pop{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
@@ -232,7 +232,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .gifts{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:7px}
 .gifts span.ok{color:var(--ok);font-weight:600}
 .ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.ci img{width:66px;height:66px;border-radius:12px;object-fit:cover;background:#0A0B0D;flex:none}
+.ci img{width:66px;height:66px;border-radius:12px;object-fit:cover;background:#F2F3F5;flex:none}
 .ci .t{flex:1}.ci b{display:block;font-size:15px}.ci span{font-size:13px;color:var(--mut)}
 .ci .qty{height:38px;width:max-content;margin-top:8px;border-radius:11px}.ci .qty button{width:36px;font-size:17px}
 .ci .e{text-align:right;font-weight:600;white-space:nowrap}.ci .e s{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
@@ -266,29 +266,27 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .draft{font-size:11.5px;color:var(--mut);text-align:center;padding:10px}
 
 /* v3 */
-.hero3{position:relative;overflow:hidden;color:#fff;background:radial-gradient(130% 70% at 85% 8%,#2A3038 0%,#12151A 38%,#07080A 75%);padding:22px 20px 26px}
-.hero3 .glow{position:absolute;width:320px;height:320px;right:-90px;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(190,205,225,.22),transparent 65%);filter:blur(8px)}
-.hero3 .vis{position:absolute;right:-20px;top:30px;width:210px;height:250px;pointer-events:none}
-.hero3 .vis img{position:absolute;width:122px;right:44px;top:18px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-10px) rotate(3deg)}}
-.hero3 .ring{position:absolute;width:200px;height:200px;left:6px;top:24px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 40px rgba(255,255,255,.04)}
-.hero3 .ring.r2{width:260px;height:260px;left:-24px;top:-6px;border-color:rgba(255,255,255,.06)}
-.hero3 .in{position:relative;z-index:2}
-.badge3{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:8px 14px 8px 8px;font-size:12.5px;color:#C9CDD2;line-height:1.3}
-.badge3 svg{width:34px;height:34px;padding:7px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
-.badge3 b{display:block;color:#fff;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
-.hero3 h1{font-size:clamp(34px,9.4vw,56px);margin-top:150px;line-height:1.05}
-.hero3 .sub{color:#AEB4BB;margin:14px 0 0;font-size:15.5px;max-width:28em}
-.hero3 .ctas{display:grid;gap:10px;margin-top:22px}
-.hero3 .btn{background:#fff;color:var(--ink);height:56px}
-.hero3 .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18)}
-.hero3 .chk{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:15px;font-weight:500}
+.hero3{position:relative;overflow:hidden;background:linear-gradient(180deg,#ECEEF1 0%,#F5F6F8 55%,#fff 100%);padding:26px 0 30px}
+.hero3 .in{padding:0 20px;position:relative;z-index:2}
+.badge3{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:7px 14px 7px 7px;font-size:12.5px;color:var(--mut);line-height:1.3;box-shadow:0 2px 12px rgba(13,15,18,.06)}
+.badge3 svg{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--dark);color:#fff}
+.badge3 b{display:block;color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.hero3 h1{font-size:clamp(34px,9.6vw,58px);margin-top:18px;line-height:1.04;letter-spacing:-.03em}
+.mutc{color:#8A9099}
+.hero3 .sub{color:var(--mut);margin:12px 0 0;font-size:15.5px;max-width:28em}
+.hero3 .vis{margin:10px auto 0;max-width:420px;padding:0 18px;position:relative}
+.hero3 .vis:before{content:'';position:absolute;left:12%;right:12%;top:8%;bottom:20%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%)}
+.hero3 .vis img{position:relative;width:100%;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.hero3 .ctas{display:grid;gap:10px;margin-top:6px}
+.hero3 .btn{height:56px}
+.hero3 .chk{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px;font-size:15px;font-weight:500}
 .hero3 .chk li{display:flex;gap:10px;align-items:center}
-.hero3 .chk svg{width:22px;height:22px;padding:4px;border-radius:50%;background:#fff;color:var(--ink)}
-.hero3 .kpi{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-.hero3 .kpi div{display:grid;gap:2px}.hero3 .kpi div+div{border-left:1px solid rgba(255,255,255,.12);padding-left:14px}
-.hero3 .kpi b{font-family:Sora;font-size:21px}.hero3 .kpi span{font-size:12px;color:#8E959E}
-@media(min-width:760px){.hero3{padding:60px 40px}.hero3 h1{margin-top:30px;max-width:12em}.hero3 .vis{right:8%;top:40px;width:340px;height:400px}.hero3 .vis img{width:260px}.hero3 .ctas{grid-template-columns:auto auto;justify-content:start}.hero3 .kpi{max-width:520px}}
+.hero3 .chk svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--okbg);color:var(--ok)}
+.hero3 .kpi{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 14px rgba(13,15,18,.05)}
+.hero3 .kpi div{display:grid;gap:2px}.hero3 .kpi div+div{border-left:1px solid var(--line);padding-left:14px}
+.hero3 .kpi b{font-family:Sora;font-size:20px}.hero3 .kpi span{font-size:12px;color:var(--mut)}
+@media(min-width:860px){.hero3{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px max(40px,calc(50% - 540px))}.hero3 .vis{grid-row:1/3;grid-column:2;max-width:520px}.hero3 .ctas{grid-template-columns:auto auto;justify-content:start}}
 .qs{display:grid;gap:10px;grid-template-columns:1fr 1fr}.qs span{font-size:13px!important}
 @media(min-width:760px){.qs{grid-template-columns:repeat(4,1fr)}}
 .qs div{background:#fff;border-radius:var(--r);padding:16px;display:grid;gap:4px}
@@ -302,7 +300,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .bnd .bh{display:flex;justify-content:space-between;align-items:center}
 .bnd .sv{background:var(--okbg);color:var(--ok);font-size:12px;font-weight:700;border-radius:7px;padding:3px 8px}
 .bnd .bi{display:flex;align-items:center;gap:8px;color:var(--mut)}
-.bnd .bi img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#0A0B0D}
+.bnd .bi img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#F2F3F5}
 .bnd .bt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut)}.bnd .bt b{color:var(--ink);font-size:17px;white-space:nowrap}
 .bnd .btn{height:48px}
 .tl{border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px}
@@ -337,9 +335,9 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .up{opacity:0;transform:translateY(18px);animation:upa .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes upa{to{opacity:1;transform:none}}
 .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
-.tick{background:#0D0F12;color:#C9CDD2;border-top:1px solid #1C1F24;border-bottom:1px solid #1C1F24;overflow:hidden;white-space:nowrap;font-size:13px;padding:12px 0}
+.tick{background:#fff;color:var(--mut);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:13px;padding:12px 0}
 .tick div{display:inline-flex;gap:34px;animation:tk 32s linear infinite;padding-left:34px}
-.tick span{display:inline-flex;align-items:center;gap:8px}.tick svg{width:16px;height:16px;color:#7DD3A5}
+.tick span{display:inline-flex;align-items:center;gap:8px;font-weight:500}.tick svg{width:16px;height:16px;color:var(--ok)}
 @keyframes tk{to{transform:translateX(-50%)}}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -350,7 +348,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .card{transition:transform .25s,box-shadow .25s}
 .card:active{transform:scale(.98)}
 .card .im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){.card:hover{box-shadow:0 18px 40px rgba(13,15,18,.1);transform:translateY(-3px)}.card:hover .im img{transform:scale(1.05)}}
+@media(hover:hover){.card:hover{transform:translateY(-3px)}.card:hover .im img{transform:scale(1.05)}}
 .proof{background:#07080A;color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
 .proof .hd2{text-align:center;padding:0 20px;position:relative;z-index:3}
 .proof .ey2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E}
@@ -395,11 +393,11 @@ header.sc{box-shadow:0 6px 24px rgba(13,15,18,.07)}
 .mm .nb{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--dark);color:#fff}
 .mm .nb.g{background:var(--okbg);color:var(--ok)}
 .mm .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.mm .feat a{display:block;border:0;padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#0A0B0D;color:#fff;position:relative}
+.mm .feat a{display:block;border:0;padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#F2F3F5;color:var(--ink);position:relative}
 .mm .feat img{width:100%;aspect-ratio:1;object-fit:cover;opacity:.9}
-.mm .feat span{position:absolute;left:10px;right:10px;bottom:9px;font-size:14px;font-weight:600;line-height:1.2}
-.mm .feat span small{color:#C9CDD2}
-.mm .feat a:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.mm .feat span{display:block;padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.25;background:#fff}
+.mm .feat span small{color:var(--mut)}
+.mm .feat a{border:1px solid var(--line)!important}
 .mm .feat span{z-index:1}
 .prv{display:grid;gap:10px}
 .prv .rc2{border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -469,10 +467,10 @@ const P=[{"id": 65, "n": "Retatrutide", "full": "Retatrutide", "s": "retatrutide
 const $=s=>document.querySelector(s), app=$('#app');
 const eur=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const im=p=>'img/'+p.img+'.webp';
+const im=p=>'img/t'+p.img.slice(1)+'.webp';
 const byId=id=>P.find(p=>p.id===id);
 const minP=p=>Math.min(...p.v.map(v=>v.p));
-const CATS=[['stoffwechsel','Stoffwechsel','p415'],['regeneration','Regeneration & Heilung','p439'],['aesthetik','Ästhetik','p416'],['fokus','Fokus','p440'],['energie','Energie','p417'],['pens','Peptrium-Pens','p535'],['zubehoer','Zubehör','p418']];
+const CATS=[['stoffwechsel','Stoffwechsel','t415'],['regeneration','Regeneration & Heilung','t439'],['aesthetik','Ästhetik','t416'],['fokus','Fokus','t440'],['energie','Energie','t417'],['pens','Peptrium-Pens','t535'],['zubehoer','Zubehör','t418']];
 const catName=k=>(CATS.find(c=>c[0]===k)||[])[1];
 const inCat=(p,k)=>p.c.includes(catName(k));
 const FREE=150, GIFTS=[[200,'Injektionskit'],[350,'GHK-Cu 50 mg'],[500,'Retatrutide 10 mg']];
@@ -509,9 +507,9 @@ function drawCart(){
  let h='<div class="ship">'+(need>0?'Noch <b>'+eur(need)+'</b> bis zum Gratisversand':'✓ <b>Gratisversand</b>'+(nextG?' · noch '+eur(nextG[0]-t.sub)+' bis '+nextG[1]+' gratis':' · alle Geschenke freigeschaltet'))+
   '<div class="bar"><i style="width:'+Math.min(100,t.sub/500*100)+'%"></i></div><div class="gifts">'+[[150,'Versand'],...GIFTS.map(g=>[g[0],g[1].split(' ')[0]])].map(g=>'<span class="'+(t.sub>=g[0]?'ok':'')+'">'+g[0]+' € '+g[1]+'</span>').join('')+'</div></div>';
  h+=cart.map(c=>{const[p,v]=findV(c.v);const u=unit(p,v,c.q);return '<div class="ci"><img src="'+im(p)+'" alt=""><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+(u<v.p?' · Mengenrabatt':'')+'</span><div class="qty"><button data-q="'+c.v+'" data-d="-1" aria-label="weniger">−</button><span>'+c.q+'</span><button data-q="'+c.v+'" data-d="1" aria-label="mehr">+</button></div></div><div class="e">'+(u<v.p?'<s>'+eur(v.p*c.q)+'</s>':'')+eur(u*c.q)+'</div></div>'}).join('');
- h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/p416.webp':g[1].startsWith('Reta')?'img/p415.webp':'img/p566.webp')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
+ h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/t416.webp':g[1].startsWith('Reta')?'img/t415.webp':'img/t566.webp')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
  const hasVial=cart.some(c=>{const[p]=findV(c.v);return!p.pen&&!p.acc}), hasBac=cart.some(c=>findV(c.v)[0].id===74);
- if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/p418.webp" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
+ if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/t418.webp" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
  $('#cBd').innerHTML=h;
  $('#cFt').innerHTML=(t.reg>t.sub?'<div class="r sv"><span>Du sparst</span><span>−'+eur(t.reg-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL)</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto · Guthaben · Lieferung in 2 Werktagen</div>';
 }
@@ -525,12 +523,12 @@ function vStart(){
  const fill=best.length<8?P.filter(p=>!best.includes(p)&&!p.acc).slice(0,8-best.length):[];
  const reta=byId(65);
  app.innerHTML=`
- <section class="hero3"><div class="glow"></div>
-  <div class="vis up"><div class="ring"></div><div class="ring r2"></div><img src="img/bottle.webp" alt="Retatrutide Vial"></div>
-  <div class="in"><span class="badge3 up d1">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
-  <h1 class="up d2">Laborgeprüfte Peptide <span class="chrome">für deine Forschung.</span></h1>
-  <p class="sub up d3">Sorgfältig analysiert, neutral verpackt und in 2 Werktagen aus Deutschland bei dir.</p>
-  <div class="ctas up d4"><a class="btn" href="#shop">Zu den Produkten <span aria-hidden="true">→</span></a><a class="btn ghost" href="#qualitaet">${ico.lab} So prüfen wir</a></div>
+ <section class="hero3">
+  <div class="in"><span class="badge3 up">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
+  <h1 class="up d1">Laborgeprüfte Peptide <span class="mutc">für deine Forschung.</span></h1>
+  <p class="sub up d2">Sorgfältig analysiert, neutral verpackt und in 2 Werktagen aus Deutschland bei dir.</p></div>
+  <div class="vis up d2"><img src="img/hero-group.webp" alt="Peptrium Vials und Pen"></div>
+  <div class="in"><div class="ctas up d3"><a class="btn" href="#shop">Zu den Produkten <span aria-hidden="true">→</span></a><a class="btn line" href="#qualitaet">${ico.lab} So prüfen wir</a></div>
   <ul class="chk up d4"><li>${ico.check}Reinheit per HPLC geprüft</li><li>${ico.check}Identität per LC-MS bestätigt</li><li>${ico.check}Diskret verpackt, DHL mit Sendungsnummer</li></ul>
   <div class="kpi up d5"><div><b>≥ 99 %</b><span>Reinheit (HPLC)</span></div><div><b>2 Tage</b><span>Lieferzeit</span></div><div><b>4,8 ★</b><span>Bewertung</span></div></div></div>
  </section>
@@ -609,7 +607,7 @@ function vProduct(slug){
   ${p.v.length>1?'<div><p class="lab">Größe</p><div class="sizes" id="sizes">'+p.v.map((v,i)=>'<button class="size '+(i?'':'on')+'" data-i="'+i+'"><b>'+esc(v.l)+'</b><span>'+eur(v.p)+'</span></button>').join('')+'</div></div>':''}
   ${p.q?'<div><p class="lab">Mengenrabatt</p><div class="tiers" id="tiers"></div></div>':''}
   <div class="buy"><div class="qty"><button id="qm" aria-label="weniger">−</button><span id="qv">1</span><button id="qp" aria-label="mehr">+</button></div><button class="btn" id="addB">In den Warenkorb</button></div>
-  ${!p.acc&&!p.pen?'<div class="bnd"><div class="bh"><b>Als Komplett-Set</b><span class="sv">Alles dabei</span></div><div class="bi"><img src="'+im(p)+'" alt=""><span>+</span><img src="img/p418.webp" alt=""><span>+</span><img src="img/p566.webp" alt=""></div><div class="bt"><span>'+esc(p.n)+' + Bac Water + Insulinspritzen</span><b>'+eur(p.v[0].p+9.9+9.9)+'</b></div><button class="btn line" data-set="'+p.v[0].id+',74,80">+ Set in den Warenkorb</button></div>':''}
+  ${!p.acc&&!p.pen?'<div class="bnd"><div class="bh"><b>Als Komplett-Set</b><span class="sv">Alles dabei</span></div><div class="bi"><img src="'+im(p)+'" alt=""><span>+</span><img src="img/t418.webp" alt=""><span>+</span><img src="img/t566.webp" alt=""></div><div class="bt"><span>'+esc(p.n)+' + Bac Water + Insulinspritzen</span><b>'+eur(p.v[0].p+9.9+9.9)+'</b></div><button class="btn line" data-set="'+p.v[0].id+',74,80">+ Set in den Warenkorb</button></div>':''}
   <div class="tl"><p class="lab" style="margin:0 0 12px">Voraussichtliche Lieferung</p><div class="tls"><div class="on"><i>${ico.check}</i><b>Heute</b><span>Bestellt</span></div><div><i>${ico.box}</i><b>Nach Zahlung</b><span>Versendet</span></div><div><i>${ico.truck}</i><b>${delDate()}</b><span>Bei dir</span></div></div><span class="mut" style="font-size:12.5px">Bei Vorkasse ab Zahlungseingang. DHL mit Sendungsnummer.${p.pre?' Vorbestellung: Versand sobald neue Ware da ist.':''}</span></div>
   <div class="paym"><span>Vorkasse</span><span>Krypto</span><span>Guthaben</span><span>🔒 SSL</span></div>
   <div class="trust"><div>${ico.lab}Laborgeprüft</div><div>${ico.box}Diskret verpackt</div><div>${ico.lock}Sicher bezahlen</div></div>
@@ -660,13 +658,13 @@ function vKonto(){
  app.innerHTML=`<section class="w" style="padding-bottom:60px"><div class="bc"><a href="#start">Start</a> › Konto</div><h1 style="font-size:32px">Hallo, Alex</h1><p class="mut" style="margin:6px 0 18px">Beispielkonto – so könnte dein Kundenkonto aussehen.</p>
  <div class="pts rv"><div style="font-size:13px;color:#8E959E">Dein Punktestand · Gold</div><div><span style="font-family:Sora;font-size:44px;font-weight:700">1.240</span> <span style="color:#7DD3A5">Punkte = 12,40 €</span></div><div class="bar" style="background:rgba(255,255,255,.15)"><i style="width:62%"></i></div><p style="font-size:13.5px">Noch 760 Punkte bis 20 € Rabatt · 5 % zurück auf jede Bestellung</p></div>
  <div class="sh" style="margin-top:26px"><h2 style="font-size:24px">Letzte Bestellung</h2></div>
- <div class="ci" style="border:1px solid var(--line);border-radius:var(--r);padding:14px"><img src="img/p415.webp" alt=""><div class="t"><b>#3412 · Retatrutide 20 mg</b><span>Versendet · DHL 3581…</span></div><a class="btn" style="width:auto;padding:0 14px;height:42px;font-size:14px" href="#p-retatrutide">Nochmal</a></div>
+ <div class="ci" style="border:1px solid var(--line);border-radius:var(--r);padding:14px"><img src="img/t415.webp" alt=""><div class="t"><b>#3412 · Retatrutide 20 mg</b><span>Versendet · DHL 3581…</span></div><a class="btn" style="width:auto;padding:0 14px;height:42px;font-size:14px" href="#p-retatrutide">Nochmal</a></div>
  <div class="tools" style="margin-top:14px"><a href="#konto"><span class="ti">${ico.box}</span><span><b>Bestellungen & Sendungen</b><span>Status, Sendungsnummer, Rechnung</span></span></a><a href="#konto"><span class="ti">${ico.lock}</span><span><b>Guthaben & Abo</b><span>Aufladen, Lieferungen verwalten</span></span></a><a href="#konto"><span class="ti">${ico.chat}</span><span><b>Freunde werben</b><span>10 % für Freunde, 20 % für dich</span></span></a></div></section>`;
 }
 /* menu */
-$('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/p415.webp" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/p535.webp" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
- '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/p416.webp" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/p535.webp" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/p418.webp" alt=""></span>Zubehör</a>'+
- '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','p415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','p439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','p440'],['energie','Energie','z. B. MOTS-c','p417'],['aesthetik','Ästhetik','z. B. GHK-Cu','p416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
+$('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/t415.webp" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/t535.webp" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
+ '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/t416.webp" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/t535.webp" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/t418.webp" alt=""></span>Zubehör</a>'+
+ '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','t415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','t439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','t440'],['energie','Energie','z. B. MOTS-c','t417'],['aesthetik','Ästhetik','z. B. GHK-Cu','t416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
  '<div class="grp">Werkzeuge & Wissen</div><a href="#rechner" data-close>Peptid-Rechner</a><a href="#rechner" data-close>Retatrutide-Dosierung</a><a href="#start-tools" data-close>Lagerungs-Guide</a><a href="#start-tools" data-close>Peptid-Lexikon</a><a href="#start-tools" data-close>Ratgeber</a>'+
  '<div class="grp">Peptrium</div><a href="#start" data-close>Über uns</a><a href="#start" data-close>Partner-Programm</a><a href="#konto" data-close>Bestellstatus</a><a href="#start" data-close>Kontakt</a>'+
  '<div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
