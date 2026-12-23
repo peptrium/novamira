@@ -1,5 +1,18 @@
 # Was ich von dir brauche – damit der Shop hochwertig wird
 
+
+## 0. Festgelegter Bildstil (Stand 23.12.2026)
+
+Vorlage: `img/kpv-referenz-schwarz.jpg` (dein KPV-Bild, Deckel schwarz).
+
+- **Flasche:** klares Glas, Pulver unten sichtbar
+- **Deckel:** **schwarz** (Flip-off), darunter silberne Bördelkappe – bei ALLEN Produkten gleich
+- **Etikett:** hellsilber, schwarze Streifen oben/unten, Logo + „Peptrium“, Produktname groß, mg in Rahmen, „RESEARCH USE ONLY“
+- **Licht/Hintergrund:** helles Studiolicht, hellgrauer Verlauf, weicher Schatten + Spiegelung unten
+- **Ansicht:** gerade von vorne, Flasche mittig, gleiche Größe im Bild
+- **Format:** mind. 1200 × 1500 px; zusätzlich gern als Freisteller (PNG ohne Hintergrund)
+- Bei jedem Bild prüfen: Name und mg richtig geschrieben, Logo unverzerrt
+
 ## 1. Produktfotos (am wichtigsten)
 
 Am besten macht das ein Produktfotograf, sonst geht es auch mit einem guten Handy, einer Lichtbox und Tageslicht.
