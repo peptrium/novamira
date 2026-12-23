@@ -1153,7 +1153,6 @@ html.cl .pd .badges,html.cl .pd .chipsx{display:none}
 @media(max-width:899px){.c-cta{max-width:none}}
 
 .clsw .seg{width:240px}
-html.cl .band,html.cl .feat2{background:transparent}
 html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 </style>
 </head>
@@ -1739,7 +1738,7 @@ function prodState(p,OUT){
  if(OUT){const sk=$('.stock');if(sk){sk.className='stock out';sk.innerHTML='<i></i>Gerade ausverkauft'}['#tiers','#addB','#sizes'].forEach(x=>{const e=$(x);if(e){const w=e.closest('div');(x==='#addB'?e:w||e).style.display='none'}});const st=$('#stk');if(st)st.style.display='none';['#bix'].forEach(x=>{const e=$(x);if(e)e.style.display='none'});const ab=$('#addB');if(ab&&ab.parentElement)ab.parentElement.style.display='none';document.querySelectorAll('.pd .lab').forEach(l=>{if(/Mengenrabatt/.test(l.textContent))l.style.display='none'})}
  if(OUT||p.pre){const sk=$('.stock');if(!sk||$('#wdF'))return;const d=document.createElement('div');d.className='wdx';d.innerHTML='<b>'+(OUT?'Benachrichtigen, wenn wieder da':'Info, sobald lieferbar')+'</b><span>Wir schicken dir eine Mail, sobald '+esc(p.n)+' '+(OUT?'wieder auf Lager':'lieferbar')+' ist.</span><form id="wdF" novalidate><input type="email" placeholder="deine@mail.de" inputmode="email"><button class="btn">Eintragen</button></form>';sk.after(d);
   $('#wdF').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');if(!/.+@.+\..+/.test(i.value)){i.classList.add('bad');return}d.innerHTML='<b>'+ico.check+' Eingetragen</b><span>Wir melden uns, sobald es soweit ist. (Demo)</span>'}}}
-const clMode=()=>{const v=LS2.g('spx_cl');return v==='1'||v==='2'?v:'0'};const isCl=()=>clMode()!=='0';
+const clMode=()=>{const v=LS2.g('spx_cl');return v==='0'||v==='1'?v:'2'};const isCl=()=>clMode()!=='0';
 function clSw(){const m=clMode();return '<div class="clsw w"><span>Ansicht</span><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+[['0','Aktuell'],['2','Mix'],['1','Clean']].map(x=>'<button type="button" data-cl="'+x[0]+'" class="'+(m===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;LS2.s('spx_cl',b.dataset.cl);document.documentElement.classList.toggle('cl',isCl());app.innerHTML='';route();if(location.hash.startsWith('#p-'))scrollTo(0,0);toast({0:'Aktuelle Ansicht',1:'Clean-Ansicht',2:'Mix-Ansicht'}[clMode()])});
 document.documentElement.classList.toggle('cl',isCl());
