@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peptrium Shop-Entwurf</title>
+<meta name="claude:search" content="Klickbarer Entwurf eines neu gestalteten Online-Shops für Forschungspeptide, optimiert für das Handy. Mit Menü, Suche, Kategorien, Produktseiten mit Größenwahl, Mengenrabatt-Tabelle und Mini-Rechner, Warenkorb mit Gratisversand-Fortschritt und einer Muster-Kasse. Heller, ruhiger Look mit dunklen Produktbildern.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#F4F4F2;--line:#E6E6E3;--ink:#0D0F12;--mut:#6B7077;--dark:#0D0F12;--ok:#1E7F4F;--okbg:#E9F5EE;--warn:#9A5B00;--warnbg:#FFF4E0;--r:18px}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.08}
+h1{font-size:clamp(32px,8.6vw,46px)}h2{font-size:clamp(25px,6.4vw,34px)}h3{font-size:18px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{max-width:100%;display:block}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+.band{padding:44px 0}
+.mut{color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;background:var(--dark);color:#fff;font-weight:600;font-size:16px;width:100%}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.ib:focus:not(:focus-visible){outline:0}.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.ib:focus-visible{outline:3px solid #8AB4FF;outline-offset:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.scroll::-webkit-scrollbar{display:none}
+.ic{width:20px;height:20px;flex:none}
+/* header */
+.promo{background:var(--dark);color:#D9DCE0;font-size:12.5px;text-align:center;padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top))}
+.promo b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px}
+.hd .l,.hd .r{display:flex;gap:4px}.hd .r{justify-content:flex-end}
+.ib{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:48px;border-radius:12px;font-size:10.5px;font-weight:500;color:var(--mut);gap:2px}
+.ib svg{color:var(--ink)}
+.badge{position:absolute;top:3px;right:7px;min-width:18px;height:18px;border-radius:9px;background:var(--dark);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:700;font-size:19px;letter-spacing:.01em}
+.logo img{width:30px;height:30px}
+.sbar{padding:0 0 12px}
+.sbar button{display:flex;align-items:center;gap:10px;width:100%;height:46px;border-radius:13px;background:var(--soft);padding:0 14px;color:var(--mut);font-size:15px;text-align:left}
+/* hero */
+.hero{background:var(--dark);color:#fff;overflow:hidden;position:relative}
+.hero .w{display:grid;gap:18px;padding-top:30px;padding-bottom:30px}
+.hero .ey{font-size:13px;color:#A9AFB7;font-weight:500}
+.hero h1{margin-top:8px}
+.hero p{color:#BFC4CA;margin:12px 0 0;max-width:30em}
+.hero .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/0.82;background:#F2F3F5}
+.hero .pic img{width:100%;height:100%;object-fit:cover}.hero .tag2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-6px}.hero .tag2 b{font-family:Sora;font-size:20px;display:block}.hero .tag2 small{color:#A9AFB7;font-size:13px}.hero .tag2 .pr{background:#fff;color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.hero .tag{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hero .tag b{font-family:Sora;font-size:22px;display:block}
+.hero .tag small{color:#C9CDD2;font-size:13px}
+.hero .tag .pr{background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero .cta .btn{background:#fff;color:var(--ink)}
+.hero .cta .btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+.checks{display:grid;gap:8px;margin:2px 0 0;padding:0;list-style:none;font-size:14.5px;color:#D9DCE0}
+.checks li{display:flex;gap:9px;align-items:center}
+.checks svg{color:#7DD3A5}
+/* sections */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.sh a{font-size:14px;font-weight:600;white-space:nowrap;border-bottom:1.5px solid}
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.cats::-webkit-scrollbar{display:none}
+.cat{scroll-snap-align:start;border-radius:var(--r);overflow:hidden;display:block}
+.cat .im{aspect-ratio:1;background:#F2F3F5}
+.cat .im img{width:100%;height:100%;object-fit:cover}
+.cat .im{border-radius:var(--r);overflow:hidden}.cat div.t{padding:9px 2px 0}
+.cat b{display:block;font-size:15px}.cat small{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cats{grid-auto-columns:18%}}
+.card{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;overflow:hidden}
+.card .im{position:relative;aspect-ratio:1;background:#F2F3F5;border-radius:var(--r);overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:9px;top:9px;background:#fff;box-shadow:0 1px 6px rgba(13,15,18,.08);color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 9px}
+.pill.pre{background:#FFF4E0;color:var(--warn)}
+.card .b{padding:10px 2px 4px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card .n{font-weight:600;font-size:15px;line-height:1.25}
+.card .sz{font-size:12.5px;color:var(--mut)}
+.card .pp{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card .pp b{font-size:16px}.card .pp s{color:var(--mut);font-size:12.5px;font-weight:400}
+.add{width:42px;height:42px;border-radius:12px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.card .q{font-size:12px;color:var(--ok);font-weight:500}
+.pen{background:var(--soft);border-radius:26px;overflow:hidden;display:grid}
+.pen .pt{padding:26px 22px 0}
+.pen .pt p{margin:10px 0 0;color:var(--mut)}
+.pen img{width:112%;max-width:none;margin:6px -6% -10px}
+.pen .pb{padding:0 22px 24px;display:grid;gap:10px}
+.pen .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pen .opts a{background:#fff;border-radius:14px;padding:10px;font-size:13px;text-align:center;border:1px solid var(--line)}
+.pen .opts b{display:block;font-size:14px}
+.sets{display:grid;gap:12px}
+@media(min-width:760px){.sets{grid-template-columns:1fr 1fr}.pen{grid-template-columns:1fr 1fr;align-items:center}.pen .pt{padding:40px}.pen .pb{padding:0 40px 40px}}
+.set{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.set .row{display:flex;gap:8px}
+.set .row img{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#F2F3F5}
+.set .pr{display:flex;align-items:baseline;gap:8px}.set .pr b{font-size:20px}
+.set ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut);display:grid;gap:3px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.why{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.why div{background:var(--soft);border-radius:var(--r);padding:16px}
+.why b{display:block;font-size:15px;margin-top:10px}.why span{font-size:13.5px;color:var(--mut)}
+.why svg{width:26px;height:26px;display:block}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps i{counter-increment:s;flex:none;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.steps i:before{content:counter(s)}
+.steps b{display:block}.steps span{color:var(--mut);font-size:14.5px}
+.pts{background:var(--dark);color:#fff;border-radius:26px;padding:24px 22px;display:grid;gap:16px}
+.pts p{color:#BFC4CA;margin:0}
+.pts .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pts .lv div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;color:#BFC4CA}
+.pts .lv b{display:block;color:#fff;font-size:17px}
+.pts .note{font-size:12.5px;color:#8E959E}
+.tools{display:grid;gap:10px}
+@media(min-width:760px){.tools{grid-template-columns:repeat(3,1fr)}}
+.tools a{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tools .ti{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.tools b{display:block}.tools span{font-size:13.5px;color:var(--mut)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;font-weight:600;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:22px;font-weight:400;color:var(--mut);flex:none}
+details[open] summary:after{content:'–'}
+details .c{padding:0 0 18px;color:var(--mut);font-size:15px}
+.revnote{border:1.5px dashed var(--line);border-radius:var(--r);padding:18px;color:var(--mut);font-size:14.5px}
+footer{background:var(--dark);color:#BFC4CA;font-size:14px;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:26px 0}
+footer h4{color:#fff;font-size:14px;margin:0 0 10px}
+footer a{display:block;padding:5px 0}
+footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-top:20px;margin-top:10px}
+/* shop page */
+.ph{padding:22px 0 4px}
+.ph p{margin:8px 0 0}
+.tb{position:sticky;top:105px;z-index:5;background:#fff;padding:12px 0;border-bottom:1px solid var(--line)}
+.tb .row{display:flex;gap:8px;margin-top:10px}
+.tb select{height:40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;padding:0 12px}
+.cnt{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
+/* product page */
+.bc{font-size:13px;color:var(--mut);padding:14px 0 10px}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none;background:#F2F3F5}
+.gal::-webkit-scrollbar{display:none}
+.gal div{scroll-snap-align:start;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .info{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px;background:#F2F3F5}
+.gal .info b{font-family:Sora;font-size:24px}
+.gal .info span{color:var(--mut);font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 0}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{width:18px;background:var(--ink)}
+.pd{display:grid;gap:18px;padding-bottom:110px}
+@media(min-width:860px){.pd{grid-template-columns:1fr 1fr;gap:40px;align-items:start}.pd .left{position:sticky;top:120px}}
+.pd h1{font-size:clamp(30px,8vw,40px)}
+.pd .al{color:var(--mut);font-size:14px;margin-top:6px}
+.stock{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ok)}
+.stock i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.stock.pre{color:var(--warn)}.stock.pre i{background:#E7A33E}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:Sora;font-size:32px}
+.price s{color:var(--mut)}
+.price .sv{background:var(--okbg);color:var(--ok);font-size:13px;font-weight:600;border-radius:8px;padding:3px 8px}
+.lab{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.size{border:1.5px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center;min-height:62px}
+.size b{display:block;font-size:15px}.size span{font-size:13px;color:var(--mut)}
+.size.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;height:54px}
+.qty button{width:44px;height:100%;font-size:20px}
+.qty span{min-width:26px;text-align:center;font-weight:600}
+.del{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:13px 14px;font-size:14px}
+.del b{display:block;font-size:15px}.del span{color:var(--mut)}
+.tiers{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tiers button{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;width:100%;padding:12px 14px;border-top:1px solid var(--line);text-align:left;min-height:56px}
+.tiers button:first-child{border-top:0}
+.tiers button.on{background:var(--soft)}
+.tiers .x{font-weight:700}
+.tiers .d{background:var(--okbg);color:var(--ok);font-size:12.5px;font-weight:700;border-radius:7px;padding:3px 7px;justify-self:start}
+.tiers .e{text-align:right;font-size:14px}.tiers .e small{display:block;color:var(--ok);font-size:12.5px;font-weight:600}
+.fbt{display:grid;gap:8px}
+.fbt>div{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px}
+.fbt img{width:50px;height:50px;border-radius:10px;object-fit:cover;background:#F2F3F5;flex:none}
+.fbt .t{flex:1}.fbt b{display:block;font-size:14.5px}.fbt span{font-size:13.5px;color:var(--mut)}
+.fbt button{height:40px;padding:0 14px;border-radius:11px;background:var(--soft);font-weight:600;font-size:14px;white-space:nowrap}
+.fbt button.ok{background:var(--okbg);color:var(--ok)}
+.calc{background:var(--soft);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.calc .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{font-size:12.5px;color:var(--mut);display:grid;gap:4px}
+.calc input{height:46px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:16px;padding:0 10px;width:100%;background:#fff}
+.calc .res{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:12px 14px}
+.calc .res b{font-family:Sora;font-size:26px}
+.syr{height:16px;flex:1;border-radius:8px;background:repeating-linear-gradient(90deg,#D8DBDF 0 1px,transparent 1px 10%);border:1.5px solid #C9CDD2;position:relative;overflow:hidden}
+.syr i{position:absolute;left:0;top:0;bottom:0;background:#BFD8FF}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12.5px;text-align:center;color:var(--mut)}
+.trust div{border:1px solid var(--line);border-radius:14px;padding:10px 6px}
+.trust svg{display:block;margin:0 auto 4px}
+.dis{font-size:13px;color:var(--mut);background:var(--soft);border-radius:14px;padding:12px 14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.sticky.on{transform:none;visibility:visible;transition:transform .25s}
+.sticky .t{flex:1}.sticky small{display:block;color:var(--mut);font-size:12.5px}.sticky b{font-size:18px}
+.sticky .btn{width:auto;padding:0 22px;height:50px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(13,15,18,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;visibility:hidden;display:flex;flex-direction:column}
+.sheet.left{left:0;top:0;bottom:0;width:min(88vw,400px);transform:translateX(-105%)}
+.sheet.right{right:0;top:0;bottom:0;width:min(92vw,430px);transform:translateX(105%)}
+.sheet.top{left:0;right:0;top:0;max-height:100%;transform:translateY(-105%)}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet .sh2{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.sheet .sh2 b{font-family:Sora;font-size:18px}
+.x{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.sheet .bd{flex:1;overflow:auto;padding:16px}
+.mm a,.mm button.g{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;font-size:16px;font-weight:500;border-bottom:1px solid var(--line);min-height:52px;text-align:left}
+.mm .mi{width:42px;height:42px;border-radius:11px;overflow:hidden;background:#F2F3F5;flex:none}
+.mm .mi img{width:100%;height:100%;object-fit:cover}
+.mm h5{margin:22px 0 4px;font-size:12.5px;color:var(--mut);font-weight:600}
+.mm .help{margin-top:22px;background:var(--soft);border-radius:var(--r);padding:16px;font-size:14px}
+.mm .help b{display:block;font-size:15px}
+.sin{display:flex;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));align-items:center;border-bottom:1px solid var(--line)}
+.sin input{flex:1;height:48px;border-radius:13px;border:0;background:var(--soft);font:inherit;font-size:16px;padding:0 14px}
+.sres a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sres img{width:52px;height:52px;border-radius:11px;object-fit:cover;background:#F2F3F5}
+.sres b{display:block;font-size:15px}.sres span{font-size:13.5px;color:var(--mut)}
+.sres .e{margin-left:auto;font-weight:600;white-space:nowrap}
+.pop{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+/* cart */
+.ship{background:var(--soft);border-radius:14px;padding:13px 14px;font-size:14px}
+.bar{height:7px;border-radius:4px;background:#DDDFE2;margin-top:9px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:4px;transition:width .3s}
+.gifts{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:7px}
+.gifts span.ok{color:var(--ok);font-weight:600}
+.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci img{width:66px;height:66px;border-radius:12px;object-fit:cover;background:#F2F3F5;flex:none}
+.ci .t{flex:1}.ci b{display:block;font-size:15px}.ci span{font-size:13px;color:var(--mut)}
+.ci .qty{height:38px;width:max-content;margin-top:8px;border-radius:11px}.ci .qty button{width:36px;font-size:17px}
+.ci .e{text-align:right;font-weight:600;white-space:nowrap}.ci .e s{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.ci.gift .e{color:var(--ok)}
+.cf{border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.cf .r{display:flex;justify-content:space-between;font-size:14.5px}.cf .r.t{font-size:18px;font-weight:700}
+.cf .r.sv{color:var(--ok);font-weight:600}
+.cf .pm{font-size:12.5px;color:var(--mut);text-align:center}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+/* checkout */
+.co{display:grid;gap:22px;padding:18px 0 60px}
+@media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;align-items:start}}
+.co h3{margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.co h3 i{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}
+.f{display:grid;gap:10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f3{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.f input,.f select{height:52px;border-radius:13px;border:1.5px solid var(--line);font:inherit;font-size:16px;padding:0 14px;width:100%;background:#fff}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.pay input{width:20px;height:20px;accent-color:var(--ink)}
+.pay label:has(input:checked){border-color:var(--ink)}
+.pay b{display:block;font-size:15px}.pay span{font-size:13px;color:var(--mut)}
+.sum{background:var(--soft);border-radius:var(--r);padding:16px}
+.sum .ci{border-color:#E1E2DF}
+.cons{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.cons input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ink)}
+.done{text-align:center;padding:50px 0 80px;display:grid;gap:14px;justify-items:center}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--dark);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;z-index:70;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.draft{font-size:11.5px;color:var(--mut);text-align:center;padding:10px}
+
+/* v3 */
+.hero3{position:relative;overflow:hidden;background:linear-gradient(180deg,#ECEEF1 0%,#F5F6F8 55%,#fff 100%);padding:26px 0 30px}
+.hero3 .in{padding:0 20px;position:relative;z-index:2}
+.badge3{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:7px 14px 7px 7px;font-size:12.5px;color:var(--mut);line-height:1.3;box-shadow:0 2px 12px rgba(13,15,18,.06)}
+.badge3 svg{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--dark);color:#fff}
+.badge3 b{display:block;color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.hero3 h1{font-size:clamp(34px,9.6vw,58px);margin-top:18px;line-height:1.04;letter-spacing:-.03em}
+.mutc{color:#8A9099}
+.hero3 .sub{color:var(--mut);margin:12px 0 0;font-size:15.5px;max-width:28em}
+.hero3 .vis{margin:10px auto 0;max-width:420px;padding:0 18px;position:relative}
+.hero3 .vis:before{content:'';position:absolute;left:12%;right:12%;top:8%;bottom:20%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%)}
+.hero3 .vis img{position:relative;width:100%;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.hero3 .ctas{display:grid;gap:10px;margin-top:6px}
+.hero3 .btn{height:56px}
+.hero3 .chk{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px;font-size:15px;font-weight:500}
+.hero3 .chk li{display:flex;gap:10px;align-items:center}
+.hero3 .chk svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--okbg);color:var(--ok)}
+.hero3 .kpi{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 14px rgba(13,15,18,.05)}
+.hero3 .kpi div{display:grid;gap:2px}.hero3 .kpi div+div{border-left:1px solid var(--line);padding-left:14px}
+.hero3 .kpi b{font-family:Sora;font-size:20px}.hero3 .kpi span{font-size:12px;color:var(--mut)}
+@media(min-width:860px){.hero3{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px max(40px,calc(50% - 540px))}.hero3 .vis{grid-row:1/3;grid-column:2;max-width:520px}.hero3 .ctas{grid-template-columns:auto auto;justify-content:start}}
+.qs{display:grid;gap:10px;grid-template-columns:1fr 1fr}.qs span{font-size:13px!important}
+@media(min-width:760px){.qs{grid-template-columns:repeat(4,1fr)}}
+.qs div{background:#fff;border-radius:var(--r);padding:16px;display:grid;gap:4px}
+.qs i{font-style:normal;font-family:Sora;font-weight:700;font-size:13px;color:var(--mut)}
+.qs b{font-size:16px}.qs span{font-size:14px;color:var(--mut)}
+.coa{margin-top:12px;display:flex;gap:16px;align-items:center;background:var(--dark);color:#fff;border-radius:var(--r);padding:16px}
+.coa .doc{width:64px;height:84px;background:#fff;border-radius:6px;padding:9px 8px;display:grid;gap:5px;align-content:start;flex:none;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.coa .doc div{height:4px;border-radius:2px;background:#D5D8DC}.coa .doc .l1{width:70%;background:#0D0F12}.coa .doc .pk{height:20px;background:linear-gradient(90deg,transparent 40%,#7DD3A5 45%,#7DD3A5 52%,transparent 57%);border-bottom:1px solid #C9CDD2;border-radius:0}
+.coa b{display:block;font-size:16px}.coa span{display:block;font-size:13.5px;color:#AEB4BB}.coa em{display:block;font-size:12px;color:#E7A33E;margin-top:4px;font-style:normal}
+.bnd{border:1.5px solid var(--ink);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.bnd .bh{display:flex;justify-content:space-between;align-items:center}
+.bnd .sv{background:var(--okbg);color:var(--ok);font-size:12px;font-weight:700;border-radius:7px;padding:3px 8px}
+.bnd .bi{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.bnd .bi img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#F2F3F5}
+.bnd .bt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut)}.bnd .bt b{color:var(--ink);font-size:17px;white-space:nowrap}
+.bnd .btn{height:48px}
+.tl{border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px}
+.tls{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin-bottom:10px;text-align:center}
+.tls:before{content:'';position:absolute;left:16%;right:16%;top:19px;height:2px;background:var(--line)}
+.tls div{display:grid;justify-items:center;gap:2px;position:relative}
+.tls i{width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.tls .on i{background:var(--dark);border-color:var(--dark);color:#fff}
+.tls b{font-size:13px}.tls span{font-size:12px;color:var(--mut)}
+.paym{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.paym span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--mut);font-weight:500}
+/* v2 premium */
+.chrome{background:linear-gradient(180deg,#fff 0%,#E4E7EB 38%,#9AA1AA 62%,#F2F4F6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2{position:relative;background:#050608;color:#fff;overflow:hidden;min-height:max(640px,calc(100svh - 150px));max-height:920px;display:flex;flex-direction:column}
+.hero2 .bg{position:absolute;inset:0;background:url(img/hero.webp) center bottom/cover no-repeat;top:22%;transform:scale(1.08);animation:hz 9s ease-out forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero2:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#050608 0%,#050608 24%,transparent 40%,transparent 58%,rgba(5,6,8,.9) 88%,#050608)}
+.hero2 .in{position:relative;z-index:2;padding:30px 20px 0;text-align:center}
+.hero2 .ey{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9CDD2;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero2 .ey i{width:6px;height:6px;border-radius:50%;background:#7DD3A5;box-shadow:0 0 0 0 rgba(125,211,165,.7);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(125,211,165,0)}100%{box-shadow:0 0 0 0 rgba(125,211,165,0)}}
+.hero2 h1{font-size:clamp(38px,11vw,64px);margin-top:16px;line-height:1.02}
+.hero2 .sub{color:#AEB4BB;margin:12px auto 0;max-width:24em;font-size:15.5px}
+.hero2 .bot{position:relative;z-index:2;margin-top:auto;padding:0 20px 24px;display:grid;gap:12px}
+.hero2 .btn{background:#fff;color:var(--ink);height:56px;font-size:16.5px;box-shadow:0 10px 40px rgba(255,255,255,.12)}
+.hero2 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero2 .row2{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.hero2 .stat{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:#AEB4BB;flex-wrap:wrap}
+.hero2 .stat b{color:#fff;font-weight:600}
+.hero2 .stat span{display:flex;align-items:center;gap:5px}
+.star{color:#F5C451}
+.up{opacity:0;transform:translateY(18px);animation:upa .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes upa{to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
+.tick{background:#fff;color:var(--mut);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-size:13px;padding:12px 0}
+.tick div{display:inline-flex;gap:34px;animation:tk 32s linear infinite;padding-left:34px}
+.tick span{display:inline-flex;align-items:center;gap:8px;font-weight:500}.tick svg{width:16px;height:16px;color:var(--ok)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid>.rv:nth-child(2n){transition-delay:.08s}
+.stars{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
+.stars b{color:var(--ink);font-weight:600}
+.stars i{font-style:normal;color:#E0A526;letter-spacing:-1px}
+.card{transition:transform .25s,box-shadow .25s}
+.card:active{transform:scale(.98)}
+.card .im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.card:hover{transform:translateY(-3px)}.card:hover .im img{transform:scale(1.05)}}
+.proof{background:#07080A;color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
+.proof .hd2{text-align:center;padding:0 20px;position:relative;z-index:3}
+.proof .ey2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E}
+.proof h2{margin-top:10px}
+.proof .sum2{display:inline-flex;align-items:center;gap:14px;margin-top:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 18px}
+.proof .sum2 b{font-family:Sora;font-size:34px}
+.proof .sum2 .st{color:#F5C451;font-size:18px;letter-spacing:2px;text-align:left}
+.proof .sum2 small{display:block;color:#8E959E;font-size:12.5px;letter-spacing:0}
+.mq{position:relative;height:178px;margin-top:22px;z-index:1}
+.mq .rc{position:absolute;top:0;left:0;width:272px;height:164px;background:linear-gradient(160deg,#16191E,#0E1013);border:1px solid #23272D;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;will-change:transform}
+.mq .rc .st{color:#F5C451;font-size:13px;letter-spacing:2px}
+.mq .rc p{margin:0;font-size:14px;line-height:1.45;color:#D9DCE0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mq .rc .who{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#8E959E}
+.mq .rc .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#E9ECEF,#8E959E);color:#0D0F12;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.proof .bot2{position:absolute;z-index:2;width:112px;right:-22px;top:330px;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));will-change:transform}
+.proof .fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#07080A,transparent 12%,transparent 88%,#07080A)}
+.pen2{background:radial-gradient(120% 80% at 70% 40%,#1D2127,#07080A 70%);color:#fff;border-radius:28px;overflow:hidden;position:relative}
+.pen2 .pt{padding:30px 22px 0;position:relative;z-index:2}
+.pen2 .pt p{color:#AEB4BB;margin:10px 0 0}
+.pen2 .pimg{position:relative;height:270px}
+.pen2 .pimg img{position:absolute;width:104%;max-width:none;left:-2%;top:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.pen2 .pimg img:not(.on){opacity:0;transform:translateX(30px) rotate(3deg)}
+.pen2 .pb{padding:0 22px 24px;display:grid;gap:12px;position:relative;z-index:2}
+.pen2 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px}
+.pen2 .tabs button{height:42px;border-radius:11px;font-size:14px;font-weight:600;color:#AEB4BB;transition:.25s}
+.pen2 .tabs button.on{background:#fff;color:var(--ink)}
+.pen2 .pinfo{display:flex;justify-content:space-between;align-items:flex-end}
+.pen2 .pinfo>div>b{font-family:Sora;font-size:26px}.pen2 .pinfo small{color:#AEB4BB;display:block;font-size:13px}
+.pen2 .btn{background:#fff;color:var(--ink)}
+.pen2 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px;color:#C9CDD2}
+.pen2 li{display:flex;gap:8px;align-items:center}.pen2 li svg{color:#7DD3A5;width:18px;height:18px}
+.fly{position:fixed;z-index:80;width:60px;height:60px;border-radius:14px;object-fit:cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.bump{animation:bp .45s}@keyframes bp{40%{transform:scale(1.35)}}
+header{transition:box-shadow .25s}
+header.sc{box-shadow:0 6px 24px rgba(13,15,18,.07)}
+#app{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.promo span{display:inline-block;animation:pf .5s}
+@keyframes pf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mm .grp{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 6px;font-weight:600}
+.mm a small{display:block;font-size:12.5px;color:var(--mut);font-weight:400}
+.mm .nb{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--dark);color:#fff}
+.mm .nb.g{background:var(--okbg);color:var(--ok)}
+.mm .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mm .feat a{display:block;border:0;padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#F2F3F5;color:var(--ink);position:relative}
+.mm .feat img{width:100%;aspect-ratio:1;object-fit:cover;opacity:.9}
+.mm .feat span{display:block;padding:8px 10px 10px;font-size:14px;font-weight:600;line-height:1.25;background:#fff}
+.mm .feat span small{color:var(--mut)}
+.mm .feat a{border:1px solid var(--line)!important}
+.mm .feat span{z-index:1}
+.prv{display:grid;gap:10px}
+.prv .rc2{border:1px solid var(--line);border-radius:16px;padding:14px}
+.prv .rc2 .st{color:#E0A526;letter-spacing:2px;font-size:13px}
+.prv .rc2 p{margin:6px 0;font-size:14.5px}
+.prv .rc2 small{color:var(--mut)}
+.rsum{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:16px;padding:14px 16px}
+.rsum b{font-family:Sora;font-size:36px}
+.rbars{flex:1;display:grid;gap:4px;font-size:11.5px;color:var(--mut)}
+.rbars div{display:grid;grid-template-columns:10px 1fr;gap:8px;align-items:center}
+.rbars i{height:6px;border-radius:3px;background:#E1E2DF;position:relative;overflow:hidden}
+.rbars i:after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:#E0A526;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="promo" id="promo"><span>Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland</span></div>
+<header>
+ <div class="w">
+  <div class="hd">
+   <div class="l"><button class="ib" id="bMenu" aria-label="Menü"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menü</button></div>
+   <a href="#start" class="logo"><img src="img/a374.webp" alt="">Peptrium</a>
+   <div class="r">
+    <a class="ib" href="#konto" aria-label="Konto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Konto</a>
+    <button class="ib" id="bCart" aria-label="Warenkorb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Warenkorb<span class="badge" id="cnt" hidden>0</span></button>
+   </div>
+  </div>
+  <div class="sbar"><button id="bSearch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Peptid oder Produkt suchen</button></div>
+ </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+ <div class="w">
+  <a href="#start" class="logo" style="color:#fff"><img src="img/a374.webp" alt="">Peptrium</a>
+  <div class="cols">
+   <div><h4>Shop</h4><a href="#shop">Alle Produkte</a><a href="#k-pens">Peptrium-Pens</a><a href="#k-zubehoer">Zubehör</a><a href="#start-sets">Sets</a></div>
+   <div><h4>Hilfe</h4><a href="#start-faq">Häufige Fragen</a><a href="#start">Versand &amp; Lieferzeit</a><a href="#start">Bestellstatus</a><a href="#start">Kontakt</a></div>
+   <div><h4>Werkzeuge</h4><a href="#start-tools">Peptid-Rechner</a><a href="#start-tools">Lagerungs-Guide</a><a href="#start-tools">Ratgeber</a></div>
+   <div><h4>Rechtliches</h4><a href="#start">Impressum</a><a href="#start">Datenschutz</a><a href="#start">AGB</a><a href="#start">Widerruf</a></div>
+  </div>
+  <div class="lg">Alle Produkte ausschließlich für Laborforschungszwecke. Nicht für den menschlichen oder veterinärmedizinischen Gebrauch.<br>Entwurf – Preise und Produkte aus dem Shop vom 23.12.2026, Bestellungen hier sind nicht echt.</div>
+ </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="sheet left" id="menu" aria-label="Menü">
+ <div class="sh2"><b>Menü</b><button class="x" data-close aria-label="Schließen">✕</button></div>
+ <div class="bd mm" id="menuBd"></div>
+</aside>
+<aside class="sheet top" id="search" aria-label="Suche">
+ <div class="sin"><input id="q" type="search" placeholder="Peptid oder Produkt suchen" autocomplete="off"><button class="x" data-close aria-label="Schließen">✕</button></div>
+ <div class="bd" id="sres"></div>
+</aside>
+<aside class="sheet right" id="cart" aria-label="Warenkorb">
+ <div class="sh2"><b id="cTitle">Warenkorb</b><button class="x" data-close aria-label="Schließen">✕</button></div>
+ <div class="bd" id="cBd"></div>
+ <div class="cf" id="cFt"></div>
+</aside>
+<div class="sticky" id="stk"><div class="t"><small id="stkN"></small><b id="stkP"></b></div><button class="btn" id="stkB">In den Warenkorb</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P=/*DATA*/;const X=/*EXTRA*/,REV=X.rev,RAT=X.rat;
+const $=s=>document.querySelector(s), app=$('#app');
+const eur=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=p=>'img/t'+p.img.slice(1)+'.webp';
+const byId=id=>P.find(p=>p.id===id);
+const minP=p=>Math.min(...p.v.map(v=>v.p));
+const CATS=[['stoffwechsel','Stoffwechsel','t415'],['regeneration','Regeneration & Heilung','t439'],['aesthetik','Ästhetik','t416'],['fokus','Fokus','t440'],['energie','Energie','t417'],['pens','Peptrium-Pens','t535'],['zubehoer','Zubehör','t418']];
+const catName=k=>(CATS.find(c=>c[0]===k)||[])[1];
+const inCat=(p,k)=>p.c.includes(catName(k));
+const FREE=150, GIFTS=[[200,'Injektionskit'],[350,'GHK-Cu 50 mg'],[500,'Retatrutide 10 mg']];
+const TIERS=[[1,0],[3,.10],[5,.15],[10,.20]];
+const unit=(p,v,q)=>{if(!p.q)return v.p;let d=0;TIERS.forEach(t=>{if(q>=t[0])d=t[1]});return v.p*(1-d)};
+const ico={
+ check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ truck:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+ box:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+ lab:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>',
+ chat:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ lock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ calc:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg>',
+ snow:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7 4 17"/></svg>',
+ book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>'
+};
+/* delivery date: Vorkasse → ships after payment; assume paid today, 2 working days */
+const starsH=id=>{const r=RAT[id];return r?'<span class="stars"><i>★</i><b>'+String(r[0]).replace('.',',')+'</b>('+r[1]+')</span>':''};
+const delDate=()=>{const d=new Date();let n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()%6)n++;}return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})};
+
+/* cart state */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('spx_cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('spx_cart',JSON.stringify(cart))}catch(e){}};
+const findV=vid=>{for(const p of P){const v=p.v.find(x=>x.id===vid);if(v)return[p,v]}return[]};
+function fly(src,from){try{const r=from.getBoundingClientRect(),c=$('#bCart').getBoundingClientRect(),f=document.createElement('img');f.src=src;f.className='fly';f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top+r.height/2-30)+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='translate('+(c.left+c.width/2-r.left-r.width/2)+'px,'+(c.top+c.height/2-r.top-r.height/2)+'px) scale(.25)';f.style.opacity='.4'});setTimeout(()=>{f.remove();const b=$('#cnt');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')},720)}catch(e){}}
+function addCart(vid,q=1,open=true){const it=cart.find(c=>c.v===vid);it?it.q+=q:cart.push({v:vid,q});save();drawCart();if(open)openS('cart');else toast('Hinzugefügt ✓')}
+function totals(){let sub=0,reg=0,n=0;cart.forEach(c=>{const[p,v]=findV(c.v);if(!p)return;const u=unit(p,v,c.q);sub+=u*c.q;reg+=(v.r||v.p)*c.q;n+=c.q});return{sub,reg,n}}
+function drawCart(){
+ const t=totals();$('#cnt').hidden=!t.n;$('#cnt').textContent=t.n;$('#cTitle').textContent='Warenkorb'+(t.n?' ('+t.n+')':'');
+ if(!cart.length){$('#cBd').innerHTML='<div class="empty"><p>Dein Warenkorb ist leer.</p><a class="btn" href="#shop" data-close>Produkte ansehen</a></div>';$('#cFt').innerHTML='';return}
+ const ship=t.sub>=FREE?0:4.9, need=FREE-t.sub, nextG=GIFTS.find(g=>t.sub<g[0]);
+ const gifts=GIFTS.filter(g=>t.sub>=g[0]);
+ let h='<div class="ship">'+(need>0?'Noch <b>'+eur(need)+'</b> bis zum Gratisversand':'✓ <b>Gratisversand</b>'+(nextG?' · noch '+eur(nextG[0]-t.sub)+' bis '+nextG[1]+' gratis':' · alle Geschenke freigeschaltet'))+
+  '<div class="bar"><i style="width:'+Math.min(100,t.sub/500*100)+'%"></i></div><div class="gifts">'+[[150,'Versand'],...GIFTS.map(g=>[g[0],g[1].split(' ')[0]])].map(g=>'<span class="'+(t.sub>=g[0]?'ok':'')+'">'+g[0]+' € '+g[1]+'</span>').join('')+'</div></div>';
+ h+=cart.map(c=>{const[p,v]=findV(c.v);const u=unit(p,v,c.q);return '<div class="ci"><img src="'+im(p)+'" alt=""><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+(u<v.p?' · Mengenrabatt':'')+'</span><div class="qty"><button data-q="'+c.v+'" data-d="-1" aria-label="weniger">−</button><span>'+c.q+'</span><button data-q="'+c.v+'" data-d="1" aria-label="mehr">+</button></div></div><div class="e">'+(u<v.p?'<s>'+eur(v.p*c.q)+'</s>':'')+eur(u*c.q)+'</div></div>'}).join('');
+ h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/t416.webp':g[1].startsWith('Reta')?'img/t415.webp':'img/t566.webp')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
+ const hasVial=cart.some(c=>{const[p]=findV(c.v);return!p.pen&&!p.acc}), hasBac=cart.some(c=>findV(c.v)[0].id===74);
+ if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/t418.webp" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
+ $('#cBd').innerHTML=h;
+ $('#cFt').innerHTML=(t.reg>t.sub?'<div class="r sv"><span>Du sparst</span><span>−'+eur(t.reg-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL)</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto · Guthaben · Lieferung in 2 Werktagen</div>';
+}
+
+/* cards */
+const card=p=>{const v=p.v[0],more=p.v.length>1;return '<div class="card rv"><a href="#p-'+p.s+'" class="im"><img src="'+im(p)+'" alt="'+esc(p.n)+'" loading="lazy">'+(p.pre?'<span class="pill pre">Vorbestellung</span>':p.sales>40?'<span class="pill">Bestseller</span>':p.id>1050?'<span class="pill">Neu</span>':'')+'</a><div class="b">'+starsH(p.id)+'<a href="#p-'+p.s+'" class="n">'+esc(p.n)+'</a><span class="sz">'+p.v.map(x=>esc(x.l)).join(' · ')+'</span>'+(p.q?'<span class="q">ab 3 Stück −10 %</span>':p.pre?'<span class="q" style="color:var(--warn)">−15 % bei Vorbestellung</span>':'')+'<div class="pp"><b>'+(more?'<small style="font-weight:400;font-size:12px;color:var(--mut)">ab </small>':'')+eur(minP(p))+(v.r>v.p?' <s>'+eur(v.r)+'</s>':'')+'</b>'+(more?'<a class="add" href="#p-'+p.s+'" aria-label="Größe wählen">'+ico.plus+'</a>':'<button class="add" data-add="'+v.id+'" aria-label="In den Warenkorb">'+ico.plus+'</button>')+'</div></div></div>'};
+
+/* views */
+function vStart(){
+ const best=['retatrutide','ghk-cu','peptrium-pen-retatrutide','cagrilintid','bpc-157','mots-c','glow','cjc-1295-ipamorelin'].map(s=>P.find(p=>p.s===s)).filter(Boolean);
+ const fill=best.length<8?P.filter(p=>!best.includes(p)&&!p.acc).slice(0,8-best.length):[];
+ const reta=byId(65);
+ app.innerHTML=`
+ <section class="hero3">
+  <div class="in"><span class="badge3 up">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
+  <h1 class="up d1">Laborgeprüfte Peptide <span class="mutc">für deine Forschung.</span></h1>
+  <p class="sub up d2">Sorgfältig analysiert, neutral verpackt und in 2 Werktagen aus Deutschland bei dir.</p></div>
+  <div class="vis up d2"><img src="img/hero-group.webp" alt="Peptrium Vials und Pen"></div>
+  <div class="in"><div class="ctas up d3"><a class="btn" href="#shop">Zu den Produkten <span aria-hidden="true">→</span></a><a class="btn line" href="#qualitaet">${ico.lab} So prüfen wir</a></div>
+  <ul class="chk up d4"><li>${ico.check}Reinheit per HPLC geprüft</li><li>${ico.check}Identität per LC-MS bestätigt</li><li>${ico.check}Diskret verpackt, DHL mit Sendungsnummer</li></ul>
+  <div class="kpi up d5"><div><b>≥ 99 %</b><span>Reinheit (HPLC)</span></div><div><b>2 Tage</b><span>Lieferzeit</span></div><div><b>4,8 ★</b><span>Bewertung</span></div></div></div>
+ </section>
+ <div class="tick"><div>${(()=>{const t=['Reinheit per HPLC geprüft','Identität per LC-MS bestätigt','Neutral verpackt','DHL mit Sendungsnummer','Gratisversand ab 150 €','Geschenke ab 200 €','Support per Telegram'].map(x=>'<span>'+ico.check+x+'</span>').join('');return t+t})()}</div></div>
+ <section class="band" id="qualitaet" style="background:var(--soft)"><div class="w"><div class="sh rv"><div><div class="mut" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Qualität</div><h2 style="margin-top:6px">So prüfen wir jede Charge</h2></div></div>
+  <div class="qs rv">${[['01','HPLC-Analyse','Misst die Reinheit – wie viel des Pulvers wirklich das Peptid ist. Unser Anspruch: mindestens 99 %.'],['02','LC-MS-Analyse','Bestätigt die Identität über die Molekülmasse. So ist sicher, dass drin ist, was draufsteht.'],['03','Chargennummer','Jedes Vial trägt eine Chargennummer. Der Analysebericht zur Charge ist hier abrufbar.'],['04','Kühl &amp; dunkel gelagert','Lyophilisiert, lichtgeschützt und bis zum Versand korrekt gelagert.']].map(q=>'<div><i>'+q[0]+'</i><b>'+q[1]+'</b><span>'+q[2]+'</span></div>').join('')}</div>
+  <div class="coa rv"><div class="doc"><div class="l1"></div><div class="l2"></div><div class="l2"></div><div class="pk"></div><div class="l2"></div></div><div><b>Analysebericht ansehen</b><span>Beispiel: Retatrutide 10 mg · Charge RT-2412</span><em>Platzhalter – echte Berichte folgen</em></div></div>
+ </div></section>
+ <section class="band"><div class="w"><div class="sh rv"><h2>Forschungsbereiche</h2><a href="#shop">Alle</a></div>
+  <div class="cats rv">${CATS.map(c=>'<a class="cat" href="#k-'+c[0]+'"><div class="im"><img src="img/'+c[2]+'.webp" alt="" loading="lazy"></div><div class="t"><b>'+c[1]+'</b><small>'+P.filter(p=>inCat(p,c[0])).length+' Produkte</small></div></a>').join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Bestseller</h2><a href="#shop">Alle Produkte</a></div><div class="grid">${best.concat(fill).map(card).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="pen2 rv">
+  <div class="pt"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E">Nur bei Peptrium</div><h2 style="margin-top:8px"><span class="chrome">Peptrium-Pen.</span><br>Fertig gemischt.</h2><p>Kein Anmischen, kein Aufziehen. Mit Dosiszähler – frisch befüllt nach deiner Bestellung.</p></div>
+  <div class="pimg" id="penImg"><img class="on" src="img/pen-float-reta.webp" alt="Retatrutide Pen"><img src="img/pen-float-ghk.webp" alt="GHK-Cu Pen"><img src="img/pen-float-motsc.webp" alt="MOTS-c Pen"></div>
+  <div class="pb"><div class="tabs" id="penTabs"><button class="on" data-pen="0">Retatrutide</button><button data-pen="1">GHK-Cu</button><button data-pen="2">MOTS-c</button></div>
+  <div class="pinfo"><div><small id="penSz"></small><b id="penPr"></b></div><span id="penSt"></span></div>
+  <ul><li>${ico.check}Dosiszähler – exakt per Klick</li><li>${ico.check}Passende Pen Nadeln mit einem Tipp dazu</li><li>${ico.check}Gekühlt und diskret verschickt</li></ul>
+  <a class="btn" id="penGo" href="#p-peptrium-pen-retatrutide">Pen ansehen</a></div>
+ </div></div></section>
+ <section class="band" id="start-sets" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Komplett-Sets</h2></div><div class="sets">
+  ${[['Retatrutide Starter-Set','Alles zum Start, einmal klicken.',[555,74,80],[65,74,80]],['Pen-Set Retatrutide','Pen 20 mg + passende Pen Nadeln.',[547,908],[393,908]]].map(s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="set rv"><div class="row">'+s[3].map(i=>'<img src="'+im(byId(i))+'" alt="">').join('')+'</div><div><h3>'+s[0]+'</h3><p class="mut" style="margin:4px 0 0;font-size:14.5px">'+s[1]+'</p></div><ul>'+s[2].map(id=>{const[p,v]=findV(id);return '<li>1× '+esc(p.n)+' '+esc(v.l)+'</li>'}).join('')+'</ul><div class="pr"><b>'+eur(sum)+'</b><span class="mut" style="font-size:13.5px">'+(sum>=FREE?'inkl. Gratisversand':'')+'</span></div><button class="btn" data-set="'+s[2].join(',')+'">Set in den Warenkorb</button></div>'}).join('')}
+ </div></div></section>
+ <section class="band" style="background:#fff;padding-top:0"><div class="w"><div class="sh rv"><h2>Darauf kannst du dich verlassen</h2></div><div class="why rv">
+  <div>${ico.truck}<b>2 Werktage</b><span>Versand aus Deutschland mit DHL und Sendungsnummer.</span></div>
+  <div>${ico.box}<b>Diskret verpackt</b><span>Neutraler Karton ohne Hinweis auf den Inhalt.</span></div>
+  <div>${ico.lab}<b>Laborgeprüft</b><span>Reinheit per HPLC, Identität per LC-MS.</span></div>
+  <div>${ico.chat}<b>Echte Menschen</b><span>Support per Telegram und E-Mail, auf Deutsch.</span></div>
+ </div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="sh rv"><h2>So einfach geht’s</h2></div><div class="steps rv">
+  <div><i></i><span><b>Produkt wählen</b>Größe aussuchen – ab 3 Stück sparst du automatisch.</span></div>
+  <div><i></i><span><b>Bezahlen</b>Per Vorkasse, Krypto oder Guthaben. Die Bankdaten zum Kopieren bekommst du sofort.</span></div>
+  <div><i></i><span><b>Geliefert</b>Wir versenden nach Zahlungseingang – in 2 Werktagen bei dir.</span></div>
+ </div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="pts rv">
+  <div class="mut" style="font-size:13px;color:#8E959E">Peptrium Punkte · geplant</div>
+  <h2>Bestellen. Punkte sammeln. Sparen.</h2>
+  <p>Für jede Bestellung gibt’s Punkte aufs Kundenkonto – einlösbar als Rabatt in der Kasse. Je öfter du bestellst, desto mehr gibt’s zurück.</p>
+  <div class="lv"><div><b>3 %</b>Start</div><div><b>4 %</b>Silber</div><div><b>5 %</b>Gold</div><div><b>7 %</b>Platin</div></div>
+  <a class="btn" style="background:#fff;color:var(--ink)" href="#konto">So sieht dein Konto aus</a>
+  <div class="note">Beispielwerte – das Programm ist für Januar geplant.</div>
+ </div></div></section>
+ <section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Werkzeuge</h2></div><div class="tools rv">
+  <a href="#p-retatrutide"><span class="ti">${ico.calc}</span><span><b>Peptid-Rechner</b><span>Wie viele Einheiten aufziehen? In Sekunden.</span></span></a>
+  <a href="#start"><span class="ti">${ico.snow}</span><span><b>Lagerungs-Guide</b><span>Pulver, angemischt, Pen – richtig lagern.</span></span></a>
+  <a href="#start"><span class="ti">${ico.book}</span><span><b>Ratgeber</b><span>Rekonstitution, Reinheit, Vergleiche.</span></span></a>
+ </div></div></section>
+ <section class="proof" id="proof"><div class="hd2 rv"><div class="ey2">Kundenstimmen</div><h2>Das sagen <span class="chrome">unsere Kunden</span></h2>
+  <div class="sum2"><b>4,8</b><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
+  <div class="mq" data-dir="-1"></div><div class="mq" data-dir="1" style="margin-top:0"></div>
+  <img class="bot2" id="bot2" src="img/bottle.webp" alt=""><div class="fade"></div></section>
+ <section class="band" id="start-faq" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Häufige Fragen</h2></div>
+  ${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung), Krypto oder mit deinem Peptrium-Guthaben.'],['Wie wird verpackt?','Neutral und unauffällig – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück −10 %, ab 5 Stück −15 %, ab 10 Stück −20 % pro Produkt. Dazu Geschenke ab 200 € Bestellwert.'],['Wofür sind die Produkte?','Ausschließlich für die Laborforschung, nicht für den menschlichen oder tierärztlichen Gebrauch.']].map(f=>'<details><summary>'+f[0]+'</summary><div class="c">'+f[1]+'</div></details>').join('')}
+ </div></section>`;
+}
+function vShop(cat){
+ const list0=cat?P.filter(p=>inCat(p,cat)):P;
+ app.innerHTML=`<section class="w ph"><div class="bc"><a href="#start">Start</a> › ${cat?esc(catName(cat)):'Alle Produkte'}</div><h1 style="font-size:clamp(30px,8vw,40px)">${cat?esc(catName(cat)):'Alle Produkte'}</h1><p class="mut">${cat==='pens'?'Fertig gemischt, mit Dosiszähler – kein Anmischen nötig.':cat==='zubehoer'?'Alles, was du zum Anmischen und Aufziehen brauchst.':'Geprüfte Forschungspeptide, fertig gemischte Pens und Zubehör.'}</p></section>
+ <div class="tb"><div class="w"><div class="scroll"><a class="chip ${cat?'':'on'}" href="#shop">Alle</a>${CATS.map(c=>'<a class="chip '+(cat===c[0]?'on':'')+'" href="#k-'+c[0]+'">'+c[1]+'</a>').join('')}</div>
+ <div class="row"><select id="sort" aria-label="Sortieren"><option value="b">Beliebteste</option><option value="pa">Preis aufsteigend</option><option value="pd">Preis absteigend</option><option value="n">Name A–Z</option></select><button class="chip" id="stockOnly">Sofort lieferbar</button></div></div></div>
+ <section class="w"><div class="cnt" id="cntP"></div><div class="grid" id="grid"></div></section><div style="height:50px"></div>`;
+ let so='b',only=false;
+ const draw=()=>{let l=list0.filter(p=>!only||!p.pre);l=[...l].sort((a,b)=>so==='pa'?minP(a)-minP(b):so==='pd'?minP(b)-minP(a):so==='n'?a.n.localeCompare(b.n):b.sales-a.sales);$('#grid').innerHTML=l.map(card).join('');$('#cntP').textContent=l.length+' Produkte'};
+ $('#sort').onchange=e=>{so=e.target.value;draw()};$('#stockOnly').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);draw()};draw();
+}
+function vProduct(slug){
+ const p=P.find(x=>x.s===slug);if(!p){vStart();return}
+ let vi=0,q=1;
+ const fb=p.pen?[908]:p.acc?(p.id===74?[80]:[74]):[74,80];
+ const related=P.filter(x=>x!==p&&!x.acc&&x.c.some(c=>p.c.includes(c))).slice(0,4);
+ app.innerHTML=`<section class="w"><div class="bc"><a href="#start">Start</a> › <a href="#k-${(CATS.find(c=>p.c.includes(c[1]))||['shop'])[0]}">${esc(p.c[0])}</a> › ${esc(p.n)}</div>
+ <div class="pd"><div class="left"><div class="gal" id="gal"><div><img src="${im(p)}" alt="${esc(p.n)}"></div><div class="info"><b>${esc(p.n)}</b><span>${p.pen?'Fertig gemischter Pen mit Dosiszähler. Wird nach deiner Bestellung frisch befüllt.':p.acc?'Passendes Zubehör aus unserem Sortiment.':'Lyophilisiertes Pulver im Vial. Reinheit per HPLC, Identität per LC-MS geprüft.'}</span><span>Neutral verpackt · DHL mit Sendungsnummer</span></div></div><div class="dots" id="dots"><i class="on"></i><i></i></div></div>
+ <div style="display:grid;gap:18px">
+  <div>${RAT[p.id]?'<a href="#" class="stars" id="toRev" style="margin-bottom:6px;font-size:14px"><i>★★★★★</i><b>'+String(RAT[p.id][0]).replace('.',',')+'</b> · '+RAT[p.id][1]+' Bewertungen</a>':''}<h1>${esc(p.n)}</h1>${p.a?'<div class="al">Auch bekannt als: '+esc(p.a)+'</div>':''}</div>
+  <div class="stock ${p.pre?'pre':''}"><i></i>${p.pre?'Vorbestellung – Versand sobald neue Ware da ist':'Auf Lager · sofort versandfertig'}</div>
+  <div class="price" id="price"></div>
+  ${p.v.length>1?'<div><p class="lab">Größe</p><div class="sizes" id="sizes">'+p.v.map((v,i)=>'<button class="size '+(i?'':'on')+'" data-i="'+i+'"><b>'+esc(v.l)+'</b><span>'+eur(v.p)+'</span></button>').join('')+'</div></div>':''}
+  ${p.q?'<div><p class="lab">Mengenrabatt</p><div class="tiers" id="tiers"></div></div>':''}
+  <div class="buy"><div class="qty"><button id="qm" aria-label="weniger">−</button><span id="qv">1</span><button id="qp" aria-label="mehr">+</button></div><button class="btn" id="addB">In den Warenkorb</button></div>
+  ${!p.acc&&!p.pen?'<div class="bnd"><div class="bh"><b>Als Komplett-Set</b><span class="sv">Alles dabei</span></div><div class="bi"><img src="'+im(p)+'" alt=""><span>+</span><img src="img/t418.webp" alt=""><span>+</span><img src="img/t566.webp" alt=""></div><div class="bt"><span>'+esc(p.n)+' + Bac Water + Insulinspritzen</span><b>'+eur(p.v[0].p+9.9+9.9)+'</b></div><button class="btn line" data-set="'+p.v[0].id+',74,80">+ Set in den Warenkorb</button></div>':''}
+  <div class="tl"><p class="lab" style="margin:0 0 12px">Voraussichtliche Lieferung</p><div class="tls"><div class="on"><i>${ico.check}</i><b>Heute</b><span>Bestellt</span></div><div><i>${ico.box}</i><b>Nach Zahlung</b><span>Versendet</span></div><div><i>${ico.truck}</i><b>${delDate()}</b><span>Bei dir</span></div></div><span class="mut" style="font-size:12.5px">Bei Vorkasse ab Zahlungseingang. DHL mit Sendungsnummer.${p.pre?' Vorbestellung: Versand sobald neue Ware da ist.':''}</span></div>
+  <div class="paym"><span>Vorkasse</span><span>Krypto</span><span>Guthaben</span><span>🔒 SSL</span></div>
+  <div class="trust"><div>${ico.lab}Laborgeprüft</div><div>${ico.box}Diskret verpackt</div><div>${ico.lock}Sicher bezahlen</div></div>
+  <div><p class="lab">Oft zusammen gekauft</p><div class="fbt">${fb.map(id=>{const x=byId(id);return '<div><img src="'+im(x)+'" alt=""><div class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.v[0].l)+' · '+eur(x.v[0].p)+'</span></div><button data-fb="'+x.v[0].id+'">+ Dazu</button></div>'}).join('')}</div></div>
+  ${!p.pen&&!p.acc?`<div class="calc"><b>Mini-Rechner</b><div class="in"><label>Menge im Vial (mg)<input id="cmg" type="number" inputmode="decimal" value="${parseFloat(p.v[0].l)||10}"></label><label>Bac Water (ml)<input id="cml" type="number" inputmode="decimal" value="2"></label><label>Pro Entnahme (mg)<input id="cdo" type="number" inputmode="decimal" value="0.5" step="0.1"></label></div><div class="res"><div><b id="cu">10</b> <span class="mut">Einheiten</span></div><div class="syr"><i id="cbar"></i></div></div><span class="mut" style="font-size:13px">U-100-Spritze (1 ml = 100 Einheiten). Nur zur Umrechnung im Labor.</span></div>`:''}
+  <div>${[['Über '+p.n,esc(p.sd||'')+' Ausführliche Beschreibung, Forschungsstand und Quellen stehen hier zum Aufklappen.'],['Lieferform & Lagerung',p.pen?'Fertig gemischter Pen, gekühlt lagern (2–8 °C). Details im Lagerungs-Guide.':'Lyophilisiertes Pulver. Ungeöffnet kühl und dunkel lagern, angemischt im Kühlschrank (2–8 °C).'],['Versand & Bezahlung','Versand mit DHL in 2 Werktagen nach Zahlungseingang. Gratisversand ab 150 €. Bezahlen per Vorkasse, Krypto oder Guthaben.'],['Häufige Fragen','Kurze Antworten zu Größe, Mengenrabatt, Versand und Anmischen.']].map((a,i)=>'<details'+(i?'':' open')+'><summary>'+a[0]+'</summary><div class="c">'+a[1]+'</div></details>').join('')}</div>
+  ${RAT[p.id]?'<div id="revs"><p class="lab" style="font-size:15px;color:var(--ink)">Kundenbewertungen</p><div class="rsum"><b>'+String(RAT[p.id][0]).replace('.',',')+'</b><div class="rbars">'+[[5,84],[4,13],[3,3],[2,0],[1,0]].map(x=>'<div><span>'+x[0]+'</span><i style="--w:'+x[1]+'%"></i></div>').join('')+'</div></div><div class="prv" style="margin-top:10px">'+REV.slice((p.id%5),(p.id%5)+3).map(r=>'<div class="rc2"><div class="st">'+'★'.repeat(r[2])+'</div><p>'+esc(r[1])+'</p><small>'+esc(r[0])+'</small></div>').join('')+'</div></div>':''}
+  <div class="dis">Nur für die Laborforschung. Nicht für den menschlichen oder tierärztlichen Gebrauch.</div>
+ </div></div>
+ ${related.length?'<div class="sh" style="margin-top:10px"><h2>Passt auch</h2></div><div class="grid">'+related.map(card).join('')+'</div>':''}
+ <div style="height:40px"></div></section>`;
+ const draw=()=>{const v=p.v[vi],u=unit(p,v,q);
+  $('#price').innerHTML='<b>'+eur(u*q)+'</b>'+(v.r>v.p?'<s>'+eur(v.r*q)+'</s><span class="sv">−15 % Vorbestellung</span>':u<v.p?'<s>'+eur(v.p*q)+'</s><span class="sv">Du sparst '+eur((v.p-u)*q)+'</span>':'')+(q>1?'<span class="mut" style="font-size:14px;width:100%">'+q+' × '+eur(u)+'</span>':'');
+  $('#qv').textContent=q;
+  if($('#tiers'))$('#tiers').innerHTML=TIERS.map(t=>{const up=v.p*(1-t[1]);return '<button class="'+(q>=t[0]&&TIERS.filter(x=>q>=x[0]).pop()[0]===t[0]?'on':'')+'" data-t="'+t[0]+'"><span class="x">'+t[0]+'×</span>'+(t[1]?'<span class="d">−'+t[1]*100+' %</span>':'<span class="mut" style="font-size:13px">Einzeln</span>')+'<span class="e">je '+eur(up)+(t[1]?'<small>spart '+eur((v.p-up)*t[0])+'</small>':'')+'</span></button>'}).join('');
+  $('#stkN').textContent=p.n+' · '+v.l+(q>1?' · '+q+'×':'');$('#stkP').textContent=eur(u*q);
+ };
+ app.onclick=null;
+ $('#qm').onclick=()=>{q=Math.max(1,q-1);draw()};$('#qp').onclick=()=>{q++;draw()};
+ if($('#sizes'))$('#sizes').onclick=e=>{const b=e.target.closest('.size');if(!b)return;vi=+b.dataset.i;document.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));draw()};
+ if($('#tiers'))$('#tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;q=+b.dataset.t;draw()};
+ const add=()=>addCart(p.v[vi].id,q);$('#addB').onclick=add;$('#stkB').onclick=add;
+ const g=$('#gal');g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+ const calc=()=>{const mg=+$('#cmg').value,ml=+$('#cml').value,d=+$('#cdo').value;if(!(mg>0&&ml>0&&d>0)){$('#cu').textContent='–';return}const u=d/(mg/ml)*100;$('#cu').textContent=(Math.round(u*10)/10).toString().replace('.',',');$('#cbar').style.width=Math.min(100,u)+'%'};
+ if($('#cmg')){['cmg','cml','cdo'].forEach(i=>$('#'+i).oninput=calc);calc()}
+ draw();
+ const io=new IntersectionObserver(es=>$('#stk').classList.toggle('on',!es[0].isIntersecting&&location.hash.startsWith('#p-')));io.observe($('#addB'));window._io&&window._io.disconnect();window._io=io;
+}
+function vKasse(){
+ const t=totals();if(!t.n){app.innerHTML='<section class="w empty"><h2>Dein Warenkorb ist leer</h2><p>Leg erst ein Produkt in den Warenkorb.</p><a class="btn" href="#shop" style="max-width:320px;margin:0 auto">Produkte ansehen</a></section>';return}
+ const ship=t.sub>=FREE?0:4.9;
+ app.innerHTML=`<section class="w"><div class="bc"><a href="#start">Start</a> › Kasse</div><h1 style="font-size:32px">Kasse</h1>
+ <form class="co" id="coF" novalidate><div style="display:grid;gap:26px">
+  <div><h3><i>1</i>Kontakt</h3><div class="f"><input id="em" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><span class="mut" style="font-size:13px">Hierhin schicken wir Bestätigung und Sendungsnummer.</span></div></div>
+  <div><h3><i>2</i>Lieferadresse</h3><div class="f"><div class="f2"><input id="fn" placeholder="Vorname" autocomplete="given-name"><input id="ln" placeholder="Nachname" autocomplete="family-name"></div><input id="st" placeholder="Straße und Hausnummer" autocomplete="address-line1"><div class="f3"><input id="pz" placeholder="PLZ" inputmode="numeric" autocomplete="postal-code"><input id="ort" placeholder="Ort" autocomplete="address-level2"></div><select id="la" aria-label="Land"><option>Deutschland</option><option>Österreich</option></select></div></div>
+  <div><h3><i>3</i>Bezahlung</h3><div class="pay"><label><input type="radio" name="pay" id="p1" checked><span><b>Vorkasse (Überweisung)</b><span>Bankdaten zum Kopieren direkt nach der Bestellung</span></span></label><label><input type="radio" name="pay" id="p2"><span><b>Krypto</b><span>BTC, ETH, USDT und mehr</span></span></label><label><input type="radio" name="pay" id="p3"><span><b>Peptrium-Guthaben</b><span>Mit deinem Konto bezahlen</span></span></label></div></div>
+ </div>
+ <div class="sum"><h3 style="margin-bottom:6px">Deine Bestellung</h3>${cart.map(c=>{const[p,v]=findV(c.v);return '<div class="ci"><img src="'+im(p)+'" alt=""><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+' · '+c.q+'×</span></div><div class="e">'+eur(unit(p,v,c.q)*c.q)+'</div></div>'}).join('')}
+  <div class="cf" style="padding:14px 0 0;border:0">${t.reg>t.sub?'<div class="r sv"><span>Du sparst</span><span>−'+eur(t.reg-t.sub)+'</span></div>':''}<div class="r"><span>Zwischensumme</span><span>${eur(t.sub)}</span></div><div class="r"><span>Versand</span><span>${ship?eur(ship):'Gratis'}</span></div><div class="r t"><span>Gesamt</span><span>${eur(t.sub+ship)}</span></div>
+  <div class="del" style="background:#fff">${ico.truck}<div><b>Bei dir bis ${delDate()}</b><span>bei Zahlung heute</span></div></div>
+  <label class="cons"><input type="checkbox" id="agb"><span>Ich bin mindestens 18 Jahre alt und mit den AGB und Widerrufsbestimmungen einverstanden.</span></label>
+  <button class="btn" type="submit">${ico.lock} Zahlungspflichtig bestellen</button><div class="pm">Entwurf – es wird keine echte Bestellung ausgelöst.</div></div></div>
+ </form></section>`;
+ $('#coF').onsubmit=e=>{e.preventDefault();const miss=['em','fn','ln','st','pz','ort'].filter(i=>!$('#'+i).value.trim());if(!$('#agb').checked)miss.push('agb');document.querySelectorAll('.f input').forEach(i=>i.style.borderColor=miss.includes(i.id)?'#D9534F':'');if(miss.length){toast('Es fehlen noch '+miss.length+' Angaben');const f=$('#'+miss[0]);f.scrollIntoView({block:'center',behavior:'smooth'});return}
+  app.innerHTML='<section class="w done"><div class="ok">'+ico.check+'</div><h1 style="font-size:32px">Danke, '+esc($('#fn').value)+'!</h1><p class="mut" style="max-width:26em">So würde die Bestätigung aussehen: Bankdaten mit Kopier-Buttons, Lieferdatum und Status Bestellt → Bezahlt → Versendet.</p><a class="btn" href="#start" style="max-width:320px">Zurück zum Shop</a><p class="draft">Entwurf – keine echte Bestellung.</p></section>';cart=[];save();drawCart();scrollTo(0,0)};
+}
+function vKonto(){
+ app.innerHTML=`<section class="w" style="padding-bottom:60px"><div class="bc"><a href="#start">Start</a> › Konto</div><h1 style="font-size:32px">Hallo, Alex</h1><p class="mut" style="margin:6px 0 18px">Beispielkonto – so könnte dein Kundenkonto aussehen.</p>
+ <div class="pts rv"><div style="font-size:13px;color:#8E959E">Dein Punktestand · Gold</div><div><span style="font-family:Sora;font-size:44px;font-weight:700">1.240</span> <span style="color:#7DD3A5">Punkte = 12,40 €</span></div><div class="bar" style="background:rgba(255,255,255,.15)"><i style="width:62%"></i></div><p style="font-size:13.5px">Noch 760 Punkte bis 20 € Rabatt · 5 % zurück auf jede Bestellung</p></div>
+ <div class="sh" style="margin-top:26px"><h2 style="font-size:24px">Letzte Bestellung</h2></div>
+ <div class="ci" style="border:1px solid var(--line);border-radius:var(--r);padding:14px"><img src="img/t415.webp" alt=""><div class="t"><b>#3412 · Retatrutide 20 mg</b><span>Versendet · DHL 3581…</span></div><a class="btn" style="width:auto;padding:0 14px;height:42px;font-size:14px" href="#p-retatrutide">Nochmal</a></div>
+ <div class="tools" style="margin-top:14px"><a href="#konto"><span class="ti">${ico.box}</span><span><b>Bestellungen & Sendungen</b><span>Status, Sendungsnummer, Rechnung</span></span></a><a href="#konto"><span class="ti">${ico.lock}</span><span><b>Guthaben & Abo</b><span>Aufladen, Lieferungen verwalten</span></span></a><a href="#konto"><span class="ti">${ico.chat}</span><span><b>Freunde werben</b><span>10 % für Freunde, 20 % für dich</span></span></a></div></section>`;
+}
+/* menu */
+$('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/t415.webp" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/t535.webp" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
+ '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/t416.webp" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/t535.webp" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/t418.webp" alt=""></span>Zubehör</a>'+
+ '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','t415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','t439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','t440'],['energie','Energie','z. B. MOTS-c','t417'],['aesthetik','Ästhetik','z. B. GHK-Cu','t416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
+ '<div class="grp">Werkzeuge & Wissen</div><a href="#rechner" data-close>Peptid-Rechner</a><a href="#rechner" data-close>Retatrutide-Dosierung</a><a href="#start-tools" data-close>Lagerungs-Guide</a><a href="#start-tools" data-close>Peptid-Lexikon</a><a href="#start-tools" data-close>Ratgeber</a>'+
+ '<div class="grp">Peptrium</div><a href="#start" data-close>Über uns</a><a href="#start" data-close>Partner-Programm</a><a href="#konto" data-close>Bestellstatus</a><a href="#start" data-close>Kontakt</a>'+
+ '<div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
+/* search */
+const popular=['Retatrutide','GHK-Cu','Pen','BPC-157','Bac Water'];
+const doSearch=()=>{const t=$('#q').value.trim().toLowerCase();const l=t?P.filter(p=>(p.n+' '+p.full+' '+p.a+' '+p.c.join(' ')).toLowerCase().includes(t)):P.slice(0,5);
+ $('#sres').innerHTML=(t?'':'<p class="lab">Beliebte Suchen</p><div class="pop">'+popular.map(x=>'<button class="chip" data-pop="'+x+'">'+x+'</button>').join('')+'</div><p class="lab">Bestseller</p>')+'<div class="sres">'+(l.length?l.map(p=>'<a href="#p-'+p.s+'" data-close><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><span>'+p.v.map(v=>esc(v.l)).join(' · ')+'</span></span><span class="e">'+(p.v.length>1?'ab ':'')+eur(minP(p))+'</span></a>').join(''):'<p class="mut">Nichts gefunden. Versuch es mit einem anderen Namen.</p>')+'</div>'};
+$('#q').oninput=doSearch;
+/* overlays */
+let curS=null;
+function openS(id){closeS(true);curS=$('#'+id);curS.classList.add('on');$('#ov').classList.add('on');document.documentElement.style.overflow='hidden';if(id==='search'){doSearch();setTimeout(()=>$('#q').focus(),250)}}
+function closeS(keep){if(curS)curS.classList.remove('on');curS=null;if(!keep){$('#ov').classList.remove('on');document.documentElement.style.overflow=''}}
+$('#bMenu').onclick=()=>openS('menu');$('#bCart').onclick=()=>{drawCart();openS('cart')};$('#bSearch').onclick=()=>openS('search');$('#ov').onclick=()=>closeS();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-close]');if(c)closeS();
+ const a=e.target.closest('[data-add]');if(a){e.preventDefault();const[fp]=findV(+a.dataset.add);if(!curS)fly(im(fp),a);addCart(+a.dataset.add,1,false);if(curS&&curS.id==='cart')drawCart()}
+ const f=e.target.closest('[data-fb]');if(f){fly(im(findV(+f.dataset.fb)[0]),f);addCart(+f.dataset.fb,1,false);f.textContent='✓ Dabei';f.classList.add('ok')}
+ const s=e.target.closest('[data-set]');if(s){s.dataset.set.split(',').forEach(id=>addCart(+id,1,false));drawCart();openS('cart')}
+ const qb=e.target.closest('[data-q]');if(qb){const it=cart.find(x=>x.v===+qb.dataset.q);it.q+=+qb.dataset.d;if(it.q<1)cart=cart.filter(x=>x!==it);save();drawCart()}
+ const pp=e.target.closest('[data-pop]');if(pp){$('#q').value=pp.dataset.pop;doSearch()}
+});
+/* router */
+function route(){const h=location.hash.slice(1)||'start';$('#stk').classList.remove('on');if(curS)closeS();
+ if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='konto')vKonto();else if(h==='rechner'){location.hash='#p-retatrutide';return}
+ else{if(!$('.hero'))vStart();const el=h.startsWith('start-')&&document.getElementById(h);if(el){el.scrollIntoView();return}}
+ if(!h.startsWith('start-'))scrollTo(0,0)}
+function fx(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+ const app2=$('#app');app2.style.animation='none';void app2.offsetWidth;app2.style.animation='';
+ document.querySelectorAll('.mq').forEach(mqStart);
+ const pt=$('#penTabs');if(pt){const ids=[393,395,396];const setPen=i=>{const p=byId(ids[i]);document.querySelectorAll('#penImg img').forEach((m,k)=>m.classList.toggle('on',k===i));pt.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));$('#penSz').textContent=p.v.map(v=>v.l).join(' · ');$('#penPr').textContent='ab '+eur(minP(p));$('#penSt').innerHTML=starsH(p.id).replace('class="stars"','class="stars" style="color:#AEB4BB"').replace('<b>','<b style="color:#fff">');$('#penGo').href='#p-'+p.s};pt.onclick=e=>{const b=e.target.closest('[data-pen]');if(b){setPen(+b.dataset.pen);clearInterval(window._pt)}};setPen(0);clearInterval(window._pt);let k=0;window._pt=setInterval(()=>{if(!document.body.contains(pt))return clearInterval(window._pt);k=(k+1)%3;setPen(k)},3800)}
+ const tr=$('#toRev');if(tr)tr.onclick=e=>{e.preventDefault();$('#revs').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+/* marquee: each card moved by rAF */
+function mqStart(row){if(row.dataset.on)return;row.dataset.on=1;const dir=+row.dataset.dir,list=dir<0?REV.slice(0,5):REV.slice(5);const W=272,G=14;let n=Math.max(list.length,Math.ceil((innerWidth+2*(W+G))/(W+G)));const cards=[];for(let i=0;i<n;i++){const r=list[i%list.length],c=document.createElement('div');c.className='rc';c.innerHTML='<div class="st">'+'★'.repeat(r[2])+'<span style="color:#3A3F46">'+'★'.repeat(5-r[2])+'</span></div><p>'+esc(r[1])+'</p><div class="who"><span class="av">'+esc(r[0][0])+'</span>'+esc(r[0])+'</div>';row.appendChild(c);cards.push(c)}
+ const tot=n*(W+G);let off=0,last=performance.now(),vis=true,hold=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(row);row.addEventListener('touchstart',()=>hold=true,{passive:true});row.addEventListener('touchend',()=>hold=false);
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function f(t){if(!document.body.contains(row))return;const dt=Math.min(64,t-last);last=t;if(vis&&!hold&&!reduce)off+=dir*46*dt/1000;cards.forEach((c,i)=>{let x=((i*(W+G)+off)%tot+tot)%tot-(W+G);c.style.transform='translate3d('+x+'px,0,0)'});requestAnimationFrame(f)})(last)}
+/* scroll effects: header shadow, bottle */
+addEventListener('scroll',()=>{$('header').classList.toggle('sc',scrollY>10);const pr=$('#proof'),b=$('#bot2');if(pr&&b){const r=pr.getBoundingClientRect(),k=(innerHeight-r.top)/(innerHeight+r.height);b.style.transform='translateY('+((k-.5)*-120)+'px) rotate('+(-18+k*30)+'deg)'}},{passive:true});
+/* promo rotation */
+{const m=['Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland','<b>Gratisversand</b> ab 150 €','<b>Geschenke</b> ab 200 € Bestellwert','Neutral verpackt · <b>DHL</b> mit Sendungsnummer'];let i=0;setInterval(()=>{i=(i+1)%m.length;$('#promo').innerHTML='<span>'+m[i]+'</span>'},3500)}
+const _route=route;route=function(){_route();fx()};
+addEventListener('hashchange',route);drawCart();route();
+}
+</script>
+</body>
+</html>

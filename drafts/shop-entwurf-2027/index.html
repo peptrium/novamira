@@ -265,6 +265,45 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .draft{font-size:11.5px;color:var(--mut);text-align:center;padding:10px}
 
+
+/* dark theme */
+html.dk{--bg:#0A0B0D;--soft:#15181C;--line:#262A30;--ink:#F2F3F5;--mut:#959CA5;--dark:#F2F3F5;--okbg:rgba(125,211,165,.12);--ok:#7DD3A5;--warnbg:rgba(231,163,62,.14);--warn:#E7A33E}
+html.dk body{background:var(--bg)}
+html.dk header{background:rgba(10,11,13,.9);border-color:var(--line)}
+html.dk .promo{background:#000;border-bottom:1px solid #1A1D21}
+html.dk .btn{color:#0D0F12}
+html.dk .btn.ghost{background:var(--soft);color:var(--ink)}
+html.dk .btn.line{background:transparent;color:var(--ink);border-color:#3A3F46}
+html.dk .add,html.dk .chip.on,html.dk .badge,html.dk .steps i,html.dk .co h3 i,html.dk .tls .on i,html.dk .mm .nb,html.dk .badge3 svg{color:#0D0F12}
+html.dk .chip,html.dk .tb,html.dk .tb select,html.dk .sheet,html.dk .sticky,html.dk .card,html.dk .qs div,html.dk .tls i,html.dk .mm .feat span,html.dk .tl,html.dk .f input,html.dk .f select,html.dk .calc input,html.dk .calc .res,html.dk .sres a,html.dk .size,html.dk .pay label{background:var(--bg);color:var(--ink);border-color:var(--line)}
+html.dk .card,html.dk .qs div{background:transparent}
+html.dk .qs div{background:var(--soft)}
+html.dk .sbar button,html.dk .sin input,html.dk .x{background:var(--soft);color:var(--mut)}
+html.dk .ib svg{color:var(--ink)}
+html.dk .hero3{background:radial-gradient(120% 60% at 50% 35%,#1E2228 0%,#0F1114 55%,#0A0B0D 100%)}
+html.dk .badge3,html.dk .hero3 .kpi{background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none}
+html.dk .hero3 .vis:before{background:radial-gradient(circle,rgba(170,185,205,.22) 0,rgba(255,255,255,0) 70%)}
+html.dk .mutc{background:linear-gradient(180deg,#fff,#9AA1AA);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.dk .tick{background:#0D0F12}
+html.dk #qualitaet{background:#0F1114!important}
+html.dk .coa{background:var(--soft)}
+html.dk .card .im,html.dk .cat .im,html.dk .gal,html.dk .gal div,html.dk [style*="F2F3F5"]{background:#0E1013!important}
+html.dk .gal .info{background:var(--soft)}
+html.dk .pill{background:rgba(10,11,13,.75);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+html.dk .pill.pre{color:var(--warn)}
+html.dk .why div,html.dk .ship,html.dk .del,html.dk .calc,html.dk .dis,html.dk .sum,html.dk .rsum,html.dk .mm .help,html.dk .tools .ti{background:var(--soft)}
+html.dk .tiers button.on{background:var(--soft)}
+html.dk .pts{background:linear-gradient(160deg,#1A1D22,#0F1114);border:1px solid var(--line)}
+html.dk .pen2{border:1px solid var(--line)}
+html.dk .bar{background:#2A2E34}
+html.dk .ov{background:rgba(0,0,0,.6)}
+html.dk footer{background:#000}
+html.dk .toast{background:#F2F3F5;color:#0D0F12}
+html.dk .stars i{color:#F5C451}
+.thsw{position:fixed;right:0;top:46%;z-index:45;display:flex;flex-direction:column;border-radius:14px 0 0 14px!important;background:rgba(13,15,18,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.thsw button{height:34px;padding:0 9px;border-radius:10px;font-size:12px;font-weight:600;color:#AEB4BB}
+.thsw button.on{background:#fff;color:#0D0F12}
+
 /* v3 */
 .hero3{position:relative;overflow:hidden;background:linear-gradient(180deg,#ECEEF1 0%,#F5F6F8 55%,#fff 100%);padding:26px 0 30px}
 .hero3 .in{padding:0 20px;position:relative;z-index:2}
@@ -460,6 +499,7 @@ header.sc{box-shadow:0 6px 24px rgba(13,15,18,.07)}
 </aside>
 <div class="sticky" id="stk"><div class="t"><small id="stkN"></small><b id="stkP"></b></div><button class="btn" id="stkB">In den Warenkorb</button></div>
 <div class="toast" id="toast"></div>
+<div class="thsw" role="group" aria-label="Look wählen"><button data-th="li">Hell</button><button data-th="dk">Dunkel</button></div>
 
 <script>
 {
@@ -711,6 +751,13 @@ addEventListener('scroll',()=>{$('header').classList.toggle('sc',scrollY>10);con
 /* promo rotation */
 {const m=['Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland','<b>Gratisversand</b> ab 150 €','<b>Geschenke</b> ab 200 € Bestellwert','Neutral verpackt · <b>DHL</b> mit Sendungsnummer'];let i=0;setInterval(()=>{i=(i+1)%m.length;$('#promo').innerHTML='<span>'+m[i]+'</span>'},3500)}
 const _route=route;route=function(){_route();fx()};
+/* theme switch */
+let TH='dk';try{TH=localStorage.getItem('spx_th')||'dk'}catch(e){}
+const swap=()=>document.querySelectorAll('img').forEach(m=>{const a=m.getAttribute('src')||'';const n=TH==='dk'?a.replace(/img\/t(\d+)\.webp/,'img/d$1.webp'):a.replace(/img\/d(\d+)\.webp/,'img/t$1.webp');if(n!==a)m.setAttribute('src',n)});
+const setTh=t=>{TH=t;document.documentElement.classList.toggle('dk',t==='dk');document.querySelectorAll('.thsw button').forEach(b=>b.classList.toggle('on',b.dataset.th===t));try{localStorage.setItem('spx_th',t)}catch(e){};swap()};
+new MutationObserver(()=>{if(TH==='dk')swap()}).observe(document.body,{childList:true,subtree:true});
+document.querySelector('.thsw').onclick=e=>{const b=e.target.closest('[data-th]');if(b)setTh(b.dataset.th)};
+setTh(TH);
 addEventListener('hashchange',route);drawCart();route();
 }
 </script>
