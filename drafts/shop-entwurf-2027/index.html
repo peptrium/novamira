@@ -1242,8 +1242,7 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 @media(min-width:860px){.nlw{grid-template-columns:1fr 1.1fr;align-items:center;padding:48px}.nlfm{grid-template-columns:1fr auto}.nlfm .btn{padding:0 26px}}
 
 /* v35 Hero ruhiger */
-.hy .sweep,.hy .rg{display:none!important}
-.hvis .halo{opacity:.7}
+/* (v35-Ausblendung in v40 zurückgenommen) */
 
 /* v36 Aufräumen */
 .bsx{padding-top:28px}
@@ -1260,6 +1259,27 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 @media(max-width:899px){.hvis{right:-6px!important}.btl{width:104px;left:100px;top:8px}}
 .btl{filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
 @media(max-width:859px){.hy h1{font-size:clamp(28px,7.9vw,40px)}}
+
+/* v40 Hero: Ringe + Glanz zurück, an neuer Flasche ausgerichtet */
+.hvis{--bw:104px;--bx:100px;--by:8px}
+.btl{width:var(--bw)!important;left:var(--bx)!important;top:var(--by)!important}
+.hvis .rg,.hvis .rg.r2,.hvis .rg.r3{display:block!important;left:calc(var(--bx) + var(--bw)/2 - var(--d)/2);top:calc(var(--by) + var(--bw)*1.05 - var(--d)/2);width:var(--d);height:var(--d)}
+.hvis .rg{--d:calc(var(--bw)*2.15);border:1.5px solid rgba(255,255,255,.30)}
+.hvis .rg.r2{--d:calc(var(--bw)*2.85);border:1px solid rgba(255,255,255,.16)}
+.hvis .rg.r3{--d:calc(var(--bw)*1.55);border:1px dashed rgba(255,255,255,.20);animation:rot 48s linear infinite}
+.hvis .rg.r3:before{display:none}
+.hvis .rg.r2:before{width:4px;height:4px;top:-2px;opacity:.7}
+.hvis .halo{left:calc(var(--bx) + var(--bw)/2 - var(--bw)*1.1);top:calc(var(--by) + var(--bw)*1.05 - var(--bw)*1.1);width:calc(var(--bw)*2.2);height:calc(var(--bw)*2.2);opacity:1;background:radial-gradient(circle,rgba(205,220,240,.30),rgba(205,220,240,.08) 45%,transparent 68%)}
+.btl .sweep{display:block!important;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%);background-size:300% 100%;animation:sw 6s ease-in-out infinite}
+.hvis .flr{position:absolute;left:calc(var(--bx) - var(--bw)*.15);top:calc(var(--by) + var(--bw)*2.2);width:calc(var(--bw)*1.3);height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,205,225,.35),transparent);filter:blur(4px);animation:flr 6s ease-in-out infinite}
+@keyframes flr{50%{transform:scaleX(.82);opacity:.6}}
+.hvis .spk{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.7);opacity:0;animation:spk 5s ease-in-out infinite}
+.hvis .s1{left:calc(var(--bx) - 14px);top:calc(var(--by) + var(--bw)*.6)}
+.hvis .s2{left:calc(var(--bx) + var(--bw) + 16px);top:calc(var(--by) + var(--bw)*1.4);animation-delay:1.7s}
+.hvis .s3{left:calc(var(--bx) + var(--bw)*.7);top:calc(var(--by) - 10px);animation-delay:3.3s}
+@keyframes spk{0%,100%{opacity:0;transform:translateY(6px) scale(.6)}40%{opacity:1;transform:translateY(-4px) scale(1)}70%{opacity:0}}
+@media(min-width:900px){.hvis{--bw:118px;--bx:72px;--by:30px}}
+@media(prefers-reduced-motion:reduce){.hvis .rg,.hvis .spk,.btl .sweep,.hvis .flr{animation:none}}
 </style>
 </head>
 <body>
@@ -1417,7 +1437,7 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  const reta=byId(65);
  app.innerHTML=clSw()+`
  <section class="hy">
-  <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="btl"><img src="img/hv-reta.webp" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
+  <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="rg r3"></div><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><div class="flr"></div><div class="btl"><img src="img/hv-reta.webp" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
   <div class="in">
    <span class="hb2 up">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
    <h1 class="up d1">Laborgeprüfte Peptide <span class="shine">für deine Forschung.</span></h1>
