@@ -1177,6 +1177,69 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 #start-tools{padding-top:36px!important}
 .whof{padding-top:36px!important}
 .pd .trust{display:none}
+
+/* v34 Hero kompakter + Scroll-Anreiz */
+.hy .ctas{grid-template-columns:1fr}
+@media(max-width:859px){
+ .hy{padding-bottom:18px}
+ .hvis{right:-34px;top:28px}
+ .btl{width:94px;left:70px;top:0}
+ .hy h1{margin-top:20px;max-width:62%;font-size:clamp(30px,8.4vw,40px)}
+ .hy .sub{max-width:60%;font-size:14.5px}
+ .hy .ctas{margin-top:22px}
+ .hy .hk{margin-top:16px;padding-top:14px}
+}
+.hcue{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;font-size:13px;font-weight:600;color:#C9CDD2;order:9}
+.hcue i{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;position:relative}
+.hcue i:after{content:'';position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:hcu 1.6s ease-in-out infinite}
+@keyframes hcu{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.hy .in{display:flex;flex-direction:column}
+.hy .in>.hk{order:8}
+@media(prefers-reduced-motion:reduce){.hcue i:after{animation:none}}
+
+.hrl{order:9;margin-top:16px}
+.hrlh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8E959E;font-weight:600;margin-bottom:8px}.hrlh a{letter-spacing:0;text-transform:none;font-size:13px;color:#fff}
+.hrlt{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}.hrlt::-webkit-scrollbar{display:none}
+.hrlt a{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.hrlt img{width:44px;height:44px;border-radius:11px;object-fit:cover}
+.hrlt b{display:block;font-size:13.5px;white-space:nowrap}.hrlt small{font-size:12px;color:#AEB4BB}
+.hrlt a:active{background:rgba(255,255,255,.12)}
+@media(min-width:860px){.hrlt{margin:0;padding:0;flex-wrap:wrap}}
+.hrlt{scroll-padding:0 20px}
+.hy .in>.hb2{align-self:flex-start}
+@media(min-width:860px){.hy .ctas{align-self:flex-start;min-width:300px}.hy .hk{align-self:flex-start;width:440px}.hrl{max-width:860px}}
+
+/* v34 Bundles + Newsletter */
+.bxt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 12px;padding:0 20px}.bxt::-webkit-scrollbar{display:none}
+.bxt button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;color:var(--ink)}
+.bxt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bxc{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:#fff;display:grid}
+.bxi{position:relative;background:#F2F4F5;aspect-ratio:5/4}.bxi img{width:100%;height:100%;object-fit:cover;animation:bxin .45s ease}.bxi .pill{position:absolute;left:14px;top:14px}
+@keyframes bxin{from{opacity:0;transform:scale(1.03)}}
+.bxb{padding:18px 18px 20px;display:grid;gap:12px}.bxb h3{margin:0;font-size:22px;letter-spacing:-.02em}.bxd{margin:-6px 0 0;color:var(--mut);font-size:14px}
+.bxv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bxv span{font-size:13px;color:var(--mut);margin-right:4px}.bxv button{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px}.bxv button.on{border:1.5px solid var(--ink)}
+.bxl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.bxl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.bxl img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#F2F4F5}.bxl span{flex:1;min-width:0}.bxl b{display:block;font-size:14.5px}.bxl small{font-size:12.5px;color:var(--mut)}.bxl em{font-style:normal;font-weight:600;font-size:14px}
+.bxs{display:flex;justify-content:space-between;align-items:baseline}.bxs span{color:var(--mut);font-size:14px}.bxs b{font:700 26px Sora;letter-spacing:-.02em}
+.bxf{margin:-8px 0 0;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut)}.bxf .ic{width:16px}
+.bxb .btn{height:var(--hb)}
+@media(min-width:860px){.bxc{grid-template-columns:1.1fr 1fr}.bxi{aspect-ratio:auto;min-height:100%}.bxb{padding:28px}.bxt{margin:0 0 14px;padding:0}}
+.nls{padding:56px 0}
+.nlw{position:relative;overflow:hidden;border-radius:28px;background:var(--dg);color:#fff;padding:26px 20px 24px;display:grid;gap:22px}
+.nlw:before{content:'';position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(200,215,235,.18),transparent 65%)}
+.nlt{display:grid;place-items:center;position:relative}
+.tk{position:relative;display:flex;width:100%;max-width:330px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#F4F6F8,#B9C0C8 45%,#EEF1F4 70%,#9EA6AF);color:#0D0F12;box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-3deg);animation:tkf 6s ease-in-out infinite}
+@keyframes tkf{50%{transform:rotate(-1deg) translateY(-6px)}}
+.tkm{flex:1;padding:16px 18px;display:grid;gap:2px}.tkm small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.7}.tkm b{font:800 46px/1 Sora;letter-spacing:-.04em}.tkm span{font-size:12.5px;font-weight:600}
+.tkc{width:104px;border-left:2px dashed rgba(13,15,18,.35);display:grid;place-content:center;text-align:center;padding:8px;font-family:Sora}.tkc span{font-size:11px;font-weight:700;letter-spacing:.08em}.tkc b{font-size:18px;letter-spacing:.1em}
+.tsh{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 48%,transparent 60%);background-size:250% 100%;animation:tsh 4s ease-in-out infinite}
+@keyframes tsh{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+@media(prefers-reduced-motion:reduce){.tk,.tsh{animation:none}}
+.nlx2{position:relative;display:grid;gap:12px}.nlx2 h2{margin:0;font-size:clamp(30px,8vw,44px);line-height:1.04;letter-spacing:-.035em}.nlx2 p{margin:0;color:#AEB4BB;font-size:14.5px}
+.nlfm{display:grid;gap:8px}.nlfm input{height:var(--hi);border-radius:var(--r-s);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:0 16px;font:inherit;font-size:16px}.nlfm input::placeholder{color:#8E959E}.nlfm input.bad{border-color:#F28B82}.nlfm .btn{height:var(--hb)}
+.nlst{display:flex;align-items:center;gap:6px;font-size:12px;color:#8E959E}.nlst span{display:flex;align-items:center;gap:6px;white-space:nowrap}.nlst i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;font-size:11px}.nlst span.on{color:#fff}.nlst span.on i{background:#fff;color:#0D0F12;border-color:#fff}.nlst em{flex:1;height:1px;background:rgba(255,255,255,.15)}
+.nlsm{font-size:12px!important;color:#8E959E!important}.nlsm a{color:#C9CDD2;text-decoration:underline}
+.nlok{display:flex;gap:12px;background:rgba(255,255,255,.08);border-radius:var(--r-m);padding:14px}.nlok .ic{width:22px;flex:none}.nlok b{display:block}.nlok span{font-size:14px;color:#C9CDD2}
+@media(min-width:860px){.nlw{grid-template-columns:1fr 1.1fr;align-items:center;padding:48px}.nlfm{grid-template-columns:1fr auto}.nlfm .btn{padding:0 26px}}
 </style>
 </head>
 <body>
@@ -1339,8 +1402,8 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
    <span class="hb2 up">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
    <h1 class="up d1">Laborgeprüfte Peptide <span class="shine">für deine Forschung.</span></h1>
    <p class="sub up d2">Sorgfältig analysiert, neutral verpackt und in 2 Werktagen aus Deutschland bei dir.</p>
-   <div class="ctas up d3"><a class="btn pill3" href="#shop">Zu den Produkten <i aria-hidden="true">→</i></a><a class="btn gl" href="#qualitaet">${ico.lab} So prüfen wir</a></div>
-   <div class="hk up d5"><div><b>≥ <span data-cu="99">99</span> %</b><span>Reinheit</span></div><div><b><span data-cu="2">2</span> Tage</b><span>Lieferzeit</span></div><div><b><i class="star">★</i> <span data-cu="4.8" data-dd="1">4,8</span></b><span>Bewertung</span></div></div>
+   <div class="ctas up d3"><a class="btn pill3" href="#shop">Zu den Produkten <i aria-hidden="true">→</i></a></div>
+   <div class="hrl up d5"><div class="hrlh"><span>Gerade beliebt</span><a href="#shop">Alle Produkte →</a></div><div class="hrlt">${[65,393,68,1051,1055].map(id=>{const p=byId(id);return '<a href="#p-'+p.s+'"><img src="img/d'+p.img.slice(1)+'.webp" alt="" loading="lazy"><span><b>'+esc(p.n.replace('Peptrium-Pen ','').replace(' Pen',' Pen'))+'</b><small>ab '+eur(minP(p))+'</small></span></a>'}).join('')}</div></div><div class="hk up d5"><div><b>≥ <span data-cu="99">99</span> %</b><span>Reinheit</span></div><div><b><span data-cu="2">2</span> Tage</b><span>Lieferzeit</span></div><div><b><i class="star">★</i> <span data-cu="4.8" data-dd="1">4,8</span></b><span>Bewertung</span></div></div>
   </div>
  </section>
  <div class="tick"><div>${(()=>{const t=['Reinheit per HPLC geprüft','Identität per LC-MS bestätigt','Neutral verpackt','DHL mit Sendungsnummer','Gratisversand ab 150 €','Geschenke ab 200 €','Support per Telegram'].map(x=>'<span>'+ico.check+x+'</span>').join('');return t+t})()}</div></div>
@@ -1361,8 +1424,7 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
   <a class="btn" id="penGo" href="#p-peptrium-pen-retatrutide">Pen ansehen</a></div>
  </div></div></section>
  <section class="band whof nwx" data-nw="35" style="padding-top:0"><div class="w"><div class="wh rv"><div class="ey5">Für jeden das Richtige</div><h2>Nicht jeder braucht <span class="mutc2">dasselbe.</span></h2></div><div class="wacc rv"><details open><summary><span class="pn">01</span>Ich fange gerade an</summary><div class="c"><p>Das Starter-Set: Retatrutide 10 mg, Bac Water und Spritzen – alles für den Start in einer Bestellung. Dazu der Peptid-Rechner, damit das Anmischen sitzt.</p><a class="lk" href="#start-sets">Starter-Set ansehen →</a></div></details><details><summary><span class="pn">02</span>Ich will nichts anmischen</summary><div class="c"><p>Der Peptrium-Pen kommt fertig gemischt, mit Dosiszähler – frisch befüllt nach deiner Bestellung. Passende Pen Nadeln mit einem Tipp dazu.</p><a class="lk" href="#k-pens">Zu den Pens →</a></div></details><details><summary><span class="pn">03</span>Ich bestelle regelmäßig</summary><div class="c"><p>Ab 3 Stück −10 %, ab 5 −15 %, ab 10 −20 %. Mit Kundenkonto sammelst du Punkte und bestellst mit einem Tipp nach.</p><a class="lk" href="#shop">Zum Sortiment →</a></div></details><details><summary><span class="pn">04</span>Ich weiß noch nicht, was passt</summary><div class="c"><p>Drei kurze Fragen im Peptid-Finder – oder schreib uns direkt auf Telegram.</p><a class="lk" href="#finder">Peptid-Finder starten →</a></div></details></div></div></section>
- <section class="band" id="start-sets" style="padding-top:0"><div class="w"><div class="sh rv"><div><div class="mut" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Bundles</div><h2 style="margin-top:6px">Komplett-Sets</h2></div></div>
-  <div class="setsx rv">${SETS.map(bundleCard).join('')}</div><div class="pbar2 lt"><i></i></div></div></section>
+ ${bunSec()}
  <section class="band" id="qualitaet" style="background:var(--soft)"><div class="w"><div class="sh rv"><div><div class="mut" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Qualität</div><h2 style="margin-top:6px">So prüfen wir</h2></div></div>
   <div class="stack2">${[['01','HPLC-Analyse','Misst die Reinheit – wie viel des Pulvers wirklich das Peptid ist. Unser Anspruch: mindestens 99 %.'],['02','LC-MS-Analyse','Bestätigt die Identität über die Molekülmasse. So ist sicher, dass drin ist, was draufsteht.'],['03','Kühl &amp; dunkel gelagert','Lyophilisiert, lichtgeschützt und bis zum Versand korrekt gelagert.']].map((q,i)=>'<div class="sc2" style="top:'+(128+i*14)+'px"><i>'+q[0]+'</i><b>'+q[1]+'</b><span>'+q[2]+'</span></div>').join('')}</div>
  </div></section>
@@ -1397,10 +1459,12 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
   <div class="sum2"><b>4,8</b><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
   <div class="mq" data-dir="-1"></div><div class="mq" data-dir="1" style="margin-top:0"></div>
   <img class="bot2" id="bot2" src="img/bottle.webp" alt=""><div class="fade"></div></section>
+ ${nlSec()}
  <section class="band" id="start-faq" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Häufige Fragen</h2></div>
   <div class="askc rv nwx" data-nw="34"><span class="hf-av big"><img src="img/a374.webp" alt=""></span><b>Frag uns direkt</b><p>Die meisten Fragen sind im Chat schneller geklärt als hier im Text. Schreib uns – dir antwortet ein Mensch aus dem Team, kein Bot.</p><a class="cbtn tg" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="ci">${TGI}</span>Auf Telegram schreiben</a><a class="cbtn ml" href="mailto:info@peptrium.com"><span class="ci">${MLI}</span>E-Mail schreiben</a></div>
   ${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung), Krypto oder mit deinem Peptrium-Guthaben.'],['Wie wird verpackt?','Neutral und unauffällig – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück −10 %, ab 5 Stück −15 %, ab 10 Stück −20 % pro Produkt. Dazu Geschenke ab 200 € Bestellwert.'],['Wofür sind die Produkte?','Ausschließlich für die Laborforschung, nicht für den menschlichen oder tierärztlichen Gebrauch.']].map(f=>'<details><summary>'+f[0]+'</summary><div class="c">'+f[1]+'</div></details>').join('')}
  </div></section>`;
+setTimeout(()=>{bunInit();nlInit()},0);
 }
 function vShop(cat){
  const list0=cat?P.filter(p=>inCat(p,cat)):P;
@@ -1798,6 +1862,24 @@ function prodClean(p){if(!isCl()||$('.c-bbx'))return;const cta=$('#addB');if(!ct
  const anchor=$('#bix')||cta.parentElement;anchor.after(box);
  const sw=document.createElement('div');sw.innerHTML=clSw();app.prepend(sw.firstChild);
  if(!p.acc){const q=document.createElement('section');q.className='w c-sec c-pq';q.innerHTML='<div class="c-h"><h2>So prüfen wir '+esc(p.n.replace(/ Pen$/,''))+'</h2></div><div class="c-steps sm">'+[['HPLC','Reinheit ≥ 99 %'],['LC-MS','Identität bestätigt'],['Bericht','folgt je Charge']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>';const rv=$('#revs');(rv||app.lastElementChild).before(q)}}
+function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">Mit einem Tipp.</span></h2></div></div><div class="bx rv" id="bx"></div></div></section>`}
+function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
+ const nm=x=>x.replace('Retatrutide Starter-Set','Starter-Set').replace('Pen-Set Retatrutide','Pen-Set').replace(' Komplett-Set','-Set');
+ const desc=['Peptid, Bac Water und Spritzen – alles, was du zum Anmischen brauchst.','Fertig gemischt mit Dosiszähler – plus passende Pen Nadeln.','GHK-Cu mit Bac Water und Spritzen in einer Bestellung.','BPC-157 mit Bac Water und Spritzen in einer Bestellung.'];
+ const draw=()=>{const s=SETS[k];const ids=s[2].slice();const mp=findV(ids[0])[0];ids[0]=sel[k]||ids[0];const items=ids.map(id=>findV(id));const sum=items.reduce((a,x)=>a+x[1].p,0);
+  el.innerHTML='<div class="bxt" role="tablist">'+SETS.map((x,i)=>'<button role="tab" data-bk="'+i+'" class="'+(i===k?'on':'')+'">'+esc(nm(x[0]))+'</button>').join('')+'</div>'
+  +'<div class="bxc"><div class="bxi"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bxb"><h3>'+esc(s[0])+'</h3><p class="bxd">'+desc[k]+'</p>'
+  +(mp.v.length>1?'<div class="bxv"><span>Größe</span>'+mp.v.map(v=>'<button data-bv="'+v.id+'" class="'+(v.id===ids[0]?'on':'')+'">'+esc(v.l)+'</button>').join('')+'</div>':'')
+  +'<ul class="bxl">'+items.map(([p,v])=>'<li><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><small>'+esc(v.l)+'</small></span><em>'+eur(v.p)+'</em></li>').join('')+'</ul>'
+  +'<div class="bxs"><span>Zusammen</span><b>'+eur(sum)+'</b></div><p class="bxf">'+(sum>=FREE?ico.check+' Gratisversand inklusive':ico.truck+' Noch '+eur(FREE-sum)+' bis Gratisversand')+'</p>'
+  +'<button class="btn" data-set="'+ids.join(',')+'">'+ico.plus+' Set in den Warenkorb</button></div></div>'};
+ el.onclick=e=>{const a=e.target.closest('[data-bk]');if(a){k=+a.dataset.bk;draw();return}const b=e.target.closest('[data-bv]');if(b){sel[k]=+b.dataset.bv;draw()}};draw()}
+function nlSec(){return `<section class="nls" id="insider"><div class="w"><div class="nlw rv"><div class="nlt"><div class="tk"><div class="tkm"><small>Willkommens-Code</small><b>10 %</b><span>auf deine erste Bestellung</span></div><div class="tkc"><span>HALLO-</span><b>•••••</b></div><i class="tsh"></i></div></div>
+ <div class="nlx2"><div class="ey5">Peptrium Insider</div><h2>10 % für dich.<br><span class="mutc2">Und alles zuerst.</span></h2><p>Neue Produkte, Aktionen und „Wieder da“-Hinweise bekommst du vor allen anderen. Kein Spam, jederzeit abmeldbar.</p>
+ <form class="nlfm" id="nlS" novalidate><input type="email" inputmode="email" autocomplete="email" placeholder="deine@mail.de" aria-label="E-Mail"><button class="btn wht" type="submit">Code sichern</button></form>
+ <div class="nlst"><span class="on"><i>1</i>Anmelden</span><em></em><span><i>2</i>Bestätigen</span><em></em><span><i>3</i>Code nutzen</span></div>
+ <p class="nlsm">Mit der Anmeldung stimmst du dem Newsletter zu (Double-Opt-in). <a href="#recht-datenschutz">Datenschutz</a></p></div></div></div></section>`}
+function nlInit(){const f=$('#nlS');if(!f)return;f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input');if(!/.+@.+\..+/.test(i.value)){i.classList.add('bad');i.focus();return}const w=f.closest('.nlx2');f.outerHTML='<div class="nlok">'+ico.mail+'<span><b>Fast geschafft!</b>Wir haben dir eine Mail geschickt. Tippe dort auf „Bestätigen“ – dann ist dein Code da.</span></div>';w.querySelectorAll('.nlst span')[1].classList.add('on');document.querySelector('.tkc b').textContent='✓';document.querySelector('.tkc span').textContent='POSTFACH '};f.querySelector('input').oninput=e=>e.target.classList.remove('bad')}
 function vStil(){const sw=[['--ink','#0D0F12','Schrift / Dunkel'],['--mut','#6B7077','Nebentext'],['--line','#E6E6E3','Linien'],['--soft','#F4F4F2','Grau-Flächen'],['--ok','#1E7F4F','Erfolg / Gratis'],['--warn','#9A5B00','Achtung / offen'],['--info','#1D4ED8','Info / bezahlt'],['--err','#B4332D','Fehler']];
  app.innerHTML=`<section class="w sgw"><div><div class="bc"><a href="#start">Start</a> › Stil-Guide</div><h1 style="font-size:34px;margin-top:6px">Stil-Guide</h1><p class="sgd" style="margin-top:8px">Die Bausteine für den ganzen Shop. Jede Seite nutzt nur diese – so sieht alles aus einem Guss aus. Grundlage für den Umbau im Januar.</p></div>
  <section><h2>1 · Farben</h2><p class="sgd">Schwarz-Weiß mit Grau als Basis. Farbe nur für Bedeutung – nie zur Deko.</p><div class="sgc">${sw.map(c=>'<div><i style="background:'+c[1]+'"></i><span><b>'+c[2]+'</b>'+c[1]+'</span></div>').join('')}</div><div class="sgk d"><b>Dunkle Fläche</b><span>Ein Verlauf für alle dunklen Karten: Konto-Kopf, Punkte, Danke-Seite, Profile, Hilfe.</span></div></section>
