@@ -61,27 +61,27 @@
  },
  "tuer24": {
   "subject": "Die letzte Tür 🎄 Frohe Weihnachten!",
-  "preheader": "Tür 24 ist offen – und ab morgen gibt’s den Neujahrs-Rabatt.",
+  "preheader": "Tür 24 ist offen – und ab morgen gibt’s eine Flasche gratis zur Wahl.",
   "at": "2026-12-24T09:00:00Z",
   "name": "Winterkalender Tür 24 (Do 24.12. 10 Uhr)"
  },
  "nj_start": {
-  "subject": "Bis zu −20 % bis Neujahr 🎆",
-  "preheader": "Automatisch im Warenkorb – kein Code nötig. Bis 3.1.",
+  "subject": "Neujahr: Such dir eine Flasche aus 🎁",
+  "preheader": "Ab 150 € gratis dazu – z. B. Retatrutide 10 mg. Bis 3.1.",
   "at": "2026-12-25T09:00:00Z",
-  "name": "Neujahrs-Rabatt 1 – Start (Fr 25.12. 10 Uhr)"
+  "name": "Neujahrs-Aktion 1 – Start (Fr 25.12. 10 Uhr)"
  },
  "nj_silvester": {
-  "subject": "Nur heute: +5 % obendrauf 🎆",
-  "preheader": "Silvester-Bonus – bis −25 % automatisch, nur bis Mitternacht.",
+  "subject": "Nur heute: die große Flasche schon ab 150 € 🎆",
+  "preheader": "Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis – bis Mitternacht.",
   "at": "2026-12-31T09:00:00Z",
-  "name": "Neujahrs-Rabatt 2 – Silvester (Do 31.12. 10 Uhr)"
+  "name": "Neujahrs-Aktion 2 – Silvester (Do 31.12. 10 Uhr)"
  },
  "nj_letzter": {
-  "subject": "Letzter Tag: Neujahrs-Rabatt endet heute",
-  "preheader": "Bis 23:59 automatisch bis −20 % im Warenkorb.",
+  "subject": "Letzter Tag: deine Gratis-Flasche 🎁",
+  "preheader": "Heute bis 23:59 – ab 150 € eine Flasche gratis dazu.",
   "at": "2027-01-03T09:00:00Z",
-  "name": "Neujahrs-Rabatt 3 – Letzter Tag (So 3.1. 10 Uhr)"
+  "name": "Neujahrs-Aktion 3 – Letzter Tag (So 3.1. 10 Uhr)"
  },
  "januar": {
   "subject": "Dein Januar-Guthaben ist da ❄",
