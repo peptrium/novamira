@@ -84,7 +84,7 @@ def gifts(th, silv=False):
 
 
 NJ_IMG = lambda L: scene('nl-wk6-nj.jpg', 'n-neujahr.png', L, 'Neujahrs-Aktion')
-PEN = '🖊 <b style="color:#fff">Pen-Tipp:</b> Ein Retatrutide-Pen liegt schon über 250 € – dazu gibt’s eine große Flasche nach Wahl gratis und das Injektionskit mit Pen-Nadeln.'
+PEN = '🖊 <b style="color:#fff">Pens:</b> −15 % auf alle Peptrium-Pens – automatisch im Warenkorb, bis 3.1.'
 
 
 def m_nj_start():

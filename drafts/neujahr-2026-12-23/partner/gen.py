@@ -21,9 +21,9 @@ def story(ey, big, sub, small, foot):
 
 
 FOOT = lambda t: (f'<div style="font:500 12.5px Inter;color:#D6D8EA">{t}</div><div class="code">DEIN CODE</div>'
-                  '<div style="font:500 11px Inter;color:#9A9DB8;margin-top:7px">Mit meinem Code zusätzlich −10 % · peptrium.com</div>')
+                  '<div style="font:500 11px Inter;color:#9A9DB8;margin-top:7px">Mit meinem Code 5 € extra · peptrium.com</div>')
 S = {
-    's-1-start': story('NEUJAHR · BIS 3.1.', '1 Flasche<br>gratis.', 'Du suchst sie dir aus.', 'ab 150 € · ab 250 € die große', FOOT('Auswahl im Warenkorb')),
+    's-1-start': story('NEUJAHR · BIS 3.1.', '1 Flasche<br>gratis.', 'Du suchst sie dir aus.', 'ab 150 € · ab 250 € die große · Pens −15 %', FOOT('Auswahl im Warenkorb')),
     's-2-silvester': story('NUR HEUTE · 31.12.', 'Die große<br>Flasche.', 'Schon ab 150 € gratis.', 'statt ab 250 € – nur bis Mitternacht', FOOT('Guten Rutsch 🥂')),
     's-3-letzter': story('LETZTER TAG · 3.1.', 'Heute<br>bis 23:59.', 'Deine Gratis-Flasche.', 'ab 150 € · du suchst sie dir aus', FOOT('Danach ist Schluss')),
 }
@@ -56,15 +56,15 @@ h1{font:800 44px/1.02 Sora;letter-spacing:-.04em;margin-top:12px}
 <div class="sec"><h2>DIE AKTION</h2><div class="ph">
 <div class="c"><div class="n gold">ab 150 €</div><b>Eine Flasche gratis</b><span>Retatrutide 10 mg, GHK-Cu 50 mg, MOTS-c 10 mg oder BPC-157</span></div>
 <div class="c hot"><div class="n gold">ab 250 €</div><b>Eine große Flasche gratis</b><span>Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW</span></div></div>
-<div class="note">Der Kunde wählt die Flasche im Warenkorb aus, sie liegt automatisch für 0 € drin. <b>Kein extra Code nötig.</b><br>🎆 <b>Silvester (31.12.):</b> nur an diesem Tag gibt es die große Auswahl schon ab 150 €.<br>🖊 <b>Pens:</b> Ein Retatrutide-Pen liegt über 250 € – dazu gibt es eine große Flasche nach Wahl gratis und das Injektionskit mit Pen-Nadeln.</div></div>
+<div class="note">Der Kunde wählt die Flasche im Warenkorb aus, sie liegt automatisch für 0 € drin. <b>Kein extra Code nötig.</b><br>🎆 <b>Silvester (31.12.):</b> nur an diesem Tag gibt es die große Auswahl schon ab 150 €.<br>🖊 <b>Pens: −15 % für alle</b>, automatisch im Warenkorb (Pens zählen nicht für die Gratis-Flasche).</div></div>
 <div class="sec"><h2>FÜR DICH</h2><div class="li">
 <div><i>1</i><span><b>+5 % Provision</b> auf jede Bestellung vom 25.12. bis 3.1. – mit deinem Code oder über deinen Link.</span></div>
-<div><i>2</i><span><b>Dein Code lohnt sich doppelt:</b> deine Follower bekommen <b>−10 % UND die Gratis-Flasche</b>. Die 150-€-Grenze zählt <b>vor</b> deinem Rabatt – z. B. Retatrutide 20 mg + Bac Water (159,80 €) mit deinem Code = 143,82 € und trotzdem Flasche gratis.</span></div>
-<div><i>3</i><span>Über deinen Link genauso: 10 % Empfehlungs-Rabatt + Gratis-Flasche, Bestellung landet bei dir.</span></div></div></div>
+<div><i>2</i><span><b>Dein Code = 5 € extra:</b> deine Follower bekommen mit deinem Code <b>5 € Nachlass auf die ganze Bestellung</b> – zusätzlich zur Gratis-Flasche bzw. den −15 % auf Pens. Die 150-€-Grenze zählt <b>vor</b> den 5 €.</span></div>
+<div><i>3</i><span>Über deinen Link genauso: 5 € Nachlass automatisch, die Bestellung landet bei dir.</span></div></div></div>
 <div class="sec"><h2>BEISPIEL BEI 20 % + 5 % BONUS</h2><div class="ex">
-<div class="r"><span>Retatrutide 20 mg + Bac Water · 143,82 €</span><b>35,96 €</b></div>
-<div class="r"><span>2× Retatrutide 20 mg · 269,82 €</span><b>67,46 €</b></div>
-<div class="r"><span>Pen Retatrutide 20 mg · 238,41 €</span><b>59,60 €</b></div></div></div>
+<div class="r"><span>Retatrutide 20 mg + Bac Water · 154,80 € + Gratis-Flasche</span><b>38,70 €</b></div>
+<div class="r"><span>2× Retatrutide 20 mg · 294,80 € + große Flasche</span><b>73,70 €</b></div>
+<div class="r"><span>Pen Retatrutide 20 mg · 220,17 € (−15 % −5 €)</span><b>55,04 €</b></div></div></div>
 <div class="sec tl"><h2>WANN WAS POSTEN</h2>
 <div class="r"><span>Fr 25.12.</span><div>Story 1 · „1 Flasche gratis – du suchst sie dir aus“</div></div>
 <div class="r"><span>So 27.12.</span><div>Story 1 nochmal (Erinnerung)</div></div>

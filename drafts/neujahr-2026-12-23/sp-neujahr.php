@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) exit;
 
 function sp_nj_opt() {
     $d = ['start' => 1798153200, 'silv' => 1798671600, 'silv_end' => 1798758000, 'end' => 1799017199,
-          't1' => 150, 't2' => 250, 'small' => [555, 1011, 71, 428], 'big' => [556, 1012, 1051, 1055], 'bonus' => 5, 'off' => 0, 'pv' => ''];
+          't1' => 150, 't2' => 250, 'small' => [555, 1011, 71, 428], 'big' => [556, 1012, 1051, 1055], 'bonus' => 5, 'pen_pct' => 15, 'partner_eur' => 5, 'off' => 0, 'pv' => ''];
     $o = get_option('sp_nj');
     $o = is_array($o) ? array_merge($d, $o) : $d;
     if (!$o['pv']) { $o['pv'] = wp_generate_password(12, false, false); update_option('sp_nj', $o, false); }
@@ -36,9 +36,20 @@ function sp_nj_state() {
     return ($t >= $o['silv'] && $t < $o['silv_end']) ? 'silvester' : 'live';
 }
 function sp_nj_is_line($ci) { return !empty($ci['sp_nj_gift']); }
+function sp_nj_pen_ids() { return [393, 395, 396]; }
+function sp_nj_is_pen($ci) {
+    return in_array((int) ($ci['product_id'] ?? 0), sp_nj_pen_ids(), true) && !sp_nj_is_line($ci) && empty($ci['sp_is_gift'])
+        && empty($ci['sp_wk_gift']) && empty($ci['sp_wk_reward']) && empty($ci['sp_abo_interval_days']);
+}
+/** Zählt für die Gratis-Flasche (Pens nicht – die haben −15 %) */
 function sp_nj_line_ok($ci) {
     if (sp_nj_is_line($ci) || !empty($ci['sp_is_gift']) || !empty($ci['sp_wk_gift']) || !empty($ci['sp_wk_reward'])) return false;
+    if (in_array((int) ($ci['product_id'] ?? 0), sp_nj_pen_ids(), true)) return false;
     return (int) ($ci['product_id'] ?? 0) !== 729;
+}
+function sp_nj_is_partner_coupon($code) {
+    $c = new WC_Coupon($code);
+    return $c->get_id() && $c->get_meta('_sp_affiliate_id');
 }
 /** Gezahlter Warenwert (nach Mengenrabatt + Codes). */
 function sp_nj_basis($cart) {
@@ -174,6 +185,51 @@ function sp_nj_order_meta($order) {
 add_action('woocommerce_checkout_create_order', 'sp_nj_order_meta', 20);
 add_action('woocommerce_store_api_checkout_update_order_meta', 'sp_nj_order_meta', 20);
 
+/* Pens: −pen_pct % auf den Normalpreis (nach Mengenrabatt 20, vor Geschenkstufen 30) */
+add_action('woocommerce_before_calculate_totals', function ($cart) {
+    if (!sp_nj_state()) return;
+    $pct = (float) sp_nj_opt()['pen_pct'];
+    foreach ($cart->get_cart() as $key => $ci) {
+        if (!sp_nj_is_pen($ci) || empty($ci['data'])) continue;
+        $reg = (float) $ci['data']->get_regular_price('edit');
+        if ($reg > 0) { $ci['data']->set_price(round($reg * (1 - $pct / 100), 2)); $cart->cart_contents[$key]['sp_nj_pen'] = 1; }
+    }
+}, 27);
+add_action('woocommerce_after_calculate_totals', function ($cart) {
+    if (!sp_nj_state()) return;
+    foreach ($cart->get_cart() as $key => $ci) {
+        if (!sp_nj_is_pen($ci) || empty($ci['data'])) continue;
+        $reg = (float) $ci['data']->get_regular_price('edit');
+        if ($reg > 0) $cart->cart_contents[$key]['line_subtotal'] = round($reg * (int) $ci['quantity'], 2);
+    }
+}, 27);
+add_filter('woocommerce_get_item_data', function ($d, $it) {
+    if (sp_nj_state() && sp_nj_is_pen($it)) $d[] = ['key' => 'Neujahr', 'value' => '−' . (int) sp_nj_opt()['pen_pct'] . ' % auf Pens'];
+    return $d;
+}, 10, 2);
+add_action('woocommerce_checkout_create_order_line_item', function ($li, $key, $v) {
+    if (sp_nj_state() && sp_nj_is_pen($v)) $li->add_meta_data('Neujahr', '−' . (int) sp_nj_opt()['pen_pct'] . ' % auf Pens', true);
+}, 10, 3);
+
+/* Partner-Code / Partner-Link: statt 10 % fest partner_eur € Nachlass auf die Bestellung */
+add_filter('woocommerce_coupon_get_discount_amount', function ($d, $dis, $ci, $single, $coupon) {
+    if (!sp_nj_state() || !$coupon->get_meta('_sp_affiliate_id')) return $d;
+    return 0;
+}, 50, 5);
+add_action('woocommerce_cart_calculate_fees', function ($cart) {
+    if (!sp_nj_state()) return;
+    $fees = $cart->fees_api()->get_fees(); $ref = false;
+    foreach ($fees as $k => $fee) if ((float) $fee->amount < 0 && strpos((string) $fee->name, 'Empfehlungs-Rabatt') === 0) { unset($fees[$k]); $ref = true; }
+    if ($ref) $cart->fees_api()->set_fees($fees);
+    $code = false;
+    foreach ($cart->get_applied_coupons() as $c) if (sp_nj_is_partner_coupon($c)) $code = true;
+    if (!$code && !$ref) return;
+    $items = 0.0;
+    foreach ($cart->get_cart() as $ci) if ((int) $ci['product_id'] !== 729) $items += (float) ($ci['line_total'] ?? 0) + (float) ($ci['line_tax'] ?? 0);
+    $eur = min((float) sp_nj_opt()['partner_eur'], $items);
+    if ($eur > 0) $cart->add_fee('Partner-Vorteil Neujahr', -$eur, false);
+}, 99);
+
 /* Partner: +bonus Prozentpunkte Provision während der Aktion (Code oder Link) */
 add_filter('slicewp_calculate_commission_amount', function ($commission, $amount, $args) {
     if (!sp_nj_state() || empty($args['affiliate_id']) || ($args['type'] ?? '') !== 'sale') return $commission;
@@ -218,7 +274,8 @@ add_action('wp_footer', function () {
     if (is_admin() || is_account_page()) return;
     $o = sp_nj_opt(); $pv = sp_nj_pv();
     if (!$pv && (!empty($o['off']) || time() < $o['start'] - 86400 || time() > $o['end'] + 86400)) return;
-    $cfg = ['pv' => $pv, 't1' => (int) $o['t1'], 't2' => (int) $o['t2'], 'ajax' => admin_url('admin-ajax.php')];
+    $pen = function_exists('is_product') && is_product() && in_array((int) get_queried_object_id(), sp_nj_pen_ids(), true);
+    $cfg = ['pv' => $pv, 't1' => (int) $o['t1'], 't2' => (int) $o['t2'], 'pp' => (int) $o['pen_pct'], 'pe' => (int) $o['partner_eur'], 'pen' => $pen ? 1 : 0, 'ajax' => admin_url('admin-ajax.php')];
     ?>
 <style id="sp-nj-css">
 #sp-top-banner.nj{background:linear-gradient(90deg,#0B0F1E,#1E1B3A,#0B0F1E)!important;border-bottom:1px solid rgba(242,208,138,.28)}
@@ -249,10 +306,11 @@ function st(){if(C.pv)return C.pv==='31'?'silvester':'live';try{var p=new Intl.D
 var S=st();if(!S)return;var SV=S==='silvester';
 function fm(n){return (+n).toFixed(2).replace('.',',')+' €';}
 function banner(){var tb=document.getElementById('sp-top-banner');if(!tb||tb.querySelector('.nj-tb'))return;tb.classList.add('nj');tb.classList.remove('wk');var a=document.createElement('a');a.className='nj-tb';a.href='/alle-produkte/';
- a.innerHTML=SV?'🎆 <b>Nur heute: große Gratis-Flasche schon ab '+C.t1+' €</b> →':'🎆 <b>Ab '+C.t1+' € eine Flasche gratis</b> · du wählst →';tb.appendChild(a);}
+ a.innerHTML=SV?'🎆 <b>Nur heute: große Gratis-Flasche ab '+C.t1+' €</b> · Pens −'+C.pp+' %':'🎆 <b>Ab '+C.t1+' € Flasche gratis</b> · Pens −'+C.pp+' %';tb.appendChild(a);}
 function strip(){var cat=document.querySelector('#sp-cat .body');if(!cat||document.querySelector('.nj-strip'))return;var a=document.createElement('a');a.className='nj-strip';a.href='/alle-produkte/';
- a.innerHTML='<span class="i">🎁</span><span class="t">'+(SV?'Silvester: große Gratis-Flasche ab '+C.t1+' €':'Neujahr: eine Flasche gratis – du wählst')+'<small>'+(SV?'Nur heute: Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis ab '+C.t1+' € Bestellwert.':'Ab '+C.t1+' € z. B. Retatrutide 10 mg · ab '+C.t2+' € z. B. Retatrutide 20 mg. Auswahl im Warenkorb, bis 3.1.')+'</small></span>';cat.insertBefore(a,cat.firstChild);}
+ a.innerHTML='<span class="i">🎁</span><span class="t">'+(SV?'Silvester: große Gratis-Flasche ab '+C.t1+' €':'Neujahr: eine Flasche gratis – du wählst')+'<small>'+(SV?'Nur heute: Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis ab '+C.t1+' € Bestellwert.':'Ab '+C.t1+' € z. B. Retatrutide 10 mg · ab '+C.t2+' € z. B. Retatrutide 20 mg. Auswahl im Warenkorb, bis 3.1.')+' Pens −'+C.pp+' %.</small></span>';cat.insertBefore(a,cat.firstChild);}
 function bb(){if(document.querySelector('.nj-bb'))return;var p=document.querySelector('#rx-buybox .rx-price-row');if(!p)return;var d=document.createElement('div');d.className='nj-bb';
+ if(C.pen){d.innerHTML='🎆 Neujahr: <b>−'+C.pp+' % auf diesen Pen</b> – wird im Warenkorb abgezogen, bis 3.1.';p.parentNode.insertBefore(d,p.nextSibling);return;}
  d.innerHTML=SV?'🎆 Nur heute: <b>ab '+C.t1+' € eine große Flasche gratis</b> (z. B. Retatrutide 20 mg) – du wählst im Warenkorb':'🎁 Neujahr: <b>ab '+C.t1+' € eine Flasche gratis</b> (z. B. Retatrutide 10 mg) · ab '+C.t2+' € eine große (z. B. Retatrutide 20 mg) – du wählst im Warenkorb';p.parentNode.insertBefore(d,p.nextSibling);}
 var D=null,dt=0,busy=0;
 function load(force){if(busy)return;if(!force&&D&&Date.now()-dt<20000)return;if(!force&&dt&&Date.now()-dt<3000)return;busy=1;dt=Date.now();
