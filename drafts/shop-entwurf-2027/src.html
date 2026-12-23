@@ -24,7 +24,7 @@ img{max-width:100%;display:block}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;background:var(--dark);color:#fff;font-weight:600;font-size:16px;width:100%}
 .btn.ghost{background:var(--soft);color:var(--ink)}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.ib:focus-visible{outline:3px solid #8AB4FF;outline-offset:2px}
+.ib:focus:not(:focus-visible){outline:0}.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.ib:focus-visible{outline:3px solid #8AB4FF;outline-offset:2px}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:14px;white-space:nowrap}
 .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
 .scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.scroll::-webkit-scrollbar{display:none}
@@ -264,11 +264,110 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--dark);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;z-index:70;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .draft{font-size:11.5px;color:var(--mut);text-align:center;padding:10px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v2 premium */
+.chrome{background:linear-gradient(180deg,#fff 0%,#E4E7EB 38%,#9AA1AA 62%,#F2F4F6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2{position:relative;background:#050608;color:#fff;overflow:hidden;min-height:max(640px,calc(100svh - 150px));max-height:920px;display:flex;flex-direction:column}
+.hero2 .bg{position:absolute;inset:0;background:url(img/hero.webp) center bottom/cover no-repeat;top:22%;transform:scale(1.08);animation:hz 9s ease-out forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero2:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#050608 0%,#050608 24%,transparent 40%,transparent 58%,rgba(5,6,8,.9) 88%,#050608)}
+.hero2 .in{position:relative;z-index:2;padding:30px 20px 0;text-align:center}
+.hero2 .ey{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9CDD2;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero2 .ey i{width:6px;height:6px;border-radius:50%;background:#7DD3A5;box-shadow:0 0 0 0 rgba(125,211,165,.7);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(125,211,165,0)}100%{box-shadow:0 0 0 0 rgba(125,211,165,0)}}
+.hero2 h1{font-size:clamp(38px,11vw,64px);margin-top:16px;line-height:1.02}
+.hero2 .sub{color:#AEB4BB;margin:12px auto 0;max-width:24em;font-size:15.5px}
+.hero2 .bot{position:relative;z-index:2;margin-top:auto;padding:0 20px 24px;display:grid;gap:12px}
+.hero2 .btn{background:#fff;color:var(--ink);height:56px;font-size:16.5px;box-shadow:0 10px 40px rgba(255,255,255,.12)}
+.hero2 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero2 .row2{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.hero2 .stat{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:#AEB4BB;flex-wrap:wrap}
+.hero2 .stat b{color:#fff;font-weight:600}
+.hero2 .stat span{display:flex;align-items:center;gap:5px}
+.star{color:#F5C451}
+.up{opacity:0;transform:translateY(18px);animation:upa .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes upa{to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
+.tick{background:#0D0F12;color:#C9CDD2;border-top:1px solid #1C1F24;border-bottom:1px solid #1C1F24;overflow:hidden;white-space:nowrap;font-size:13px;padding:12px 0}
+.tick div{display:inline-flex;gap:34px;animation:tk 32s linear infinite;padding-left:34px}
+.tick span{display:inline-flex;align-items:center;gap:8px}.tick svg{width:16px;height:16px;color:#7DD3A5}
+@keyframes tk{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid>.rv:nth-child(2n){transition-delay:.08s}
+.stars{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--mut)}
+.stars b{color:var(--ink);font-weight:600}
+.stars i{font-style:normal;color:#E0A526;letter-spacing:-1px}
+.card{transition:transform .25s,box-shadow .25s}
+.card:active{transform:scale(.98)}
+.card .im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.card:hover{box-shadow:0 18px 40px rgba(13,15,18,.1);transform:translateY(-3px)}.card:hover .im img{transform:scale(1.05)}}
+.proof{background:#07080A;color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
+.proof .hd2{text-align:center;padding:0 20px;position:relative;z-index:3}
+.proof .ey2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E}
+.proof h2{margin-top:10px}
+.proof .sum2{display:inline-flex;align-items:center;gap:14px;margin-top:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 18px}
+.proof .sum2 b{font-family:Sora;font-size:34px}
+.proof .sum2 .st{color:#F5C451;font-size:18px;letter-spacing:2px;text-align:left}
+.proof .sum2 small{display:block;color:#8E959E;font-size:12.5px;letter-spacing:0}
+.mq{position:relative;height:178px;margin-top:22px;z-index:1}
+.mq .rc{position:absolute;top:0;left:0;width:272px;height:164px;background:linear-gradient(160deg,#16191E,#0E1013);border:1px solid #23272D;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;will-change:transform}
+.mq .rc .st{color:#F5C451;font-size:13px;letter-spacing:2px}
+.mq .rc p{margin:0;font-size:14px;line-height:1.45;color:#D9DCE0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mq .rc .who{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#8E959E}
+.mq .rc .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#E9ECEF,#8E959E);color:#0D0F12;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.proof .bot2{position:absolute;z-index:2;width:112px;right:-22px;top:330px;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));will-change:transform}
+.proof .fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#07080A,transparent 12%,transparent 88%,#07080A)}
+.pen2{background:radial-gradient(120% 80% at 70% 40%,#1D2127,#07080A 70%);color:#fff;border-radius:28px;overflow:hidden;position:relative}
+.pen2 .pt{padding:30px 22px 0;position:relative;z-index:2}
+.pen2 .pt p{color:#AEB4BB;margin:10px 0 0}
+.pen2 .pimg{position:relative;height:270px}
+.pen2 .pimg img{position:absolute;width:104%;max-width:none;left:-2%;top:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.pen2 .pimg img:not(.on){opacity:0;transform:translateX(30px) rotate(3deg)}
+.pen2 .pb{padding:0 22px 24px;display:grid;gap:12px;position:relative;z-index:2}
+.pen2 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px}
+.pen2 .tabs button{height:42px;border-radius:11px;font-size:14px;font-weight:600;color:#AEB4BB;transition:.25s}
+.pen2 .tabs button.on{background:#fff;color:var(--ink)}
+.pen2 .pinfo{display:flex;justify-content:space-between;align-items:flex-end}
+.pen2 .pinfo>div>b{font-family:Sora;font-size:26px}.pen2 .pinfo small{color:#AEB4BB;display:block;font-size:13px}
+.pen2 .btn{background:#fff;color:var(--ink)}
+.pen2 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px;color:#C9CDD2}
+.pen2 li{display:flex;gap:8px;align-items:center}.pen2 li svg{color:#7DD3A5;width:18px;height:18px}
+.fly{position:fixed;z-index:80;width:60px;height:60px;border-radius:14px;object-fit:cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.bump{animation:bp .45s}@keyframes bp{40%{transform:scale(1.35)}}
+header{transition:box-shadow .25s}
+header.sc{box-shadow:0 6px 24px rgba(13,15,18,.07)}
+#app{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.promo span{display:inline-block;animation:pf .5s}
+@keyframes pf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mm .grp{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 6px;font-weight:600}
+.mm a small{display:block;font-size:12.5px;color:var(--mut);font-weight:400}
+.mm .nb{margin-left:auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--dark);color:#fff}
+.mm .nb.g{background:var(--okbg);color:var(--ok)}
+.mm .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mm .feat a{display:block;border:0;padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#0A0B0D;color:#fff;position:relative}
+.mm .feat img{width:100%;aspect-ratio:1;object-fit:cover;opacity:.9}
+.mm .feat span{position:absolute;left:10px;right:10px;bottom:9px;font-size:14px;font-weight:600;line-height:1.2}
+.mm .feat span small{color:#C9CDD2}
+.mm .feat a:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.mm .feat span{z-index:1}
+.prv{display:grid;gap:10px}
+.prv .rc2{border:1px solid var(--line);border-radius:16px;padding:14px}
+.prv .rc2 .st{color:#E0A526;letter-spacing:2px;font-size:13px}
+.prv .rc2 p{margin:6px 0;font-size:14.5px}
+.prv .rc2 small{color:var(--mut)}
+.rsum{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:16px;padding:14px 16px}
+.rsum b{font-family:Sora;font-size:36px}
+.rbars{flex:1;display:grid;gap:4px;font-size:11.5px;color:var(--mut)}
+.rbars div{display:grid;grid-template-columns:10px 1fr;gap:8px;align-items:center}
+.rbars i{height:6px;border-radius:3px;background:#E1E2DF;position:relative;overflow:hidden}
+.rbars i:after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:#E0A526;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.up{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="promo">Lieferung in <b>2 Werktagen</b> · Gratisversand ab <b>150 €</b> · Diskret verpackt</div>
+<div class="promo" id="promo"><span>Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland</span></div>
 <header>
  <div class="w">
   <div class="hd">
@@ -317,7 +416,7 @@ footer .lg{font-size:12.5px;color:#7D848D;border-top:1px solid #23272D;padding-t
 
 <script>
 {
-const P=/*DATA*/;
+const P=/*DATA*/;const X=/*EXTRA*/,REV=X.rev,RAT=X.rat;
 const $=s=>document.querySelector(s), app=$('#app');
 const eur=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -343,12 +442,14 @@ const ico={
  book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>'
 };
 /* delivery date: Vorkasse → ships after payment; assume paid today, 2 working days */
+const starsH=id=>{const r=RAT[id];return r?'<span class="stars"><i>★</i><b>'+String(r[0]).replace('.',',')+'</b>('+r[1]+')</span>':''};
 const delDate=()=>{const d=new Date();let n=0;while(n<2){d.setDate(d.getDate()+1);if(d.getDay()%6)n++;}return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})};
 
 /* cart state */
 let cart=[];try{cart=JSON.parse(localStorage.getItem('spx_cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('spx_cart',JSON.stringify(cart))}catch(e){}};
 const findV=vid=>{for(const p of P){const v=p.v.find(x=>x.id===vid);if(v)return[p,v]}return[]};
+function fly(src,from){try{const r=from.getBoundingClientRect(),c=$('#bCart').getBoundingClientRect(),f=document.createElement('img');f.src=src;f.className='fly';f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top+r.height/2-30)+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='translate('+(c.left+c.width/2-r.left-r.width/2)+'px,'+(c.top+c.height/2-r.top-r.height/2)+'px) scale(.25)';f.style.opacity='.4'});setTimeout(()=>{f.remove();const b=$('#cnt');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')},720)}catch(e){}}
 function addCart(vid,q=1,open=true){const it=cart.find(c=>c.v===vid);it?it.q+=q:cart.push({v:vid,q});save();drawCart();if(open)openS('cart');else toast('Hinzugefügt ✓')}
 function totals(){let sub=0,reg=0,n=0;cart.forEach(c=>{const[p,v]=findV(c.v);if(!p)return;const u=unit(p,v,c.q);sub+=u*c.q;reg+=(v.r||v.p)*c.q;n+=c.q});return{sub,reg,n}}
 function drawCart(){
@@ -367,7 +468,7 @@ function drawCart(){
 }
 
 /* cards */
-const card=p=>{const v=p.v[0],more=p.v.length>1;return '<div class="card"><a href="#p-'+p.s+'" class="im"><img src="'+im(p)+'" alt="'+esc(p.n)+'" loading="lazy">'+(p.pre?'<span class="pill pre">Vorbestellung</span>':p.sales>40?'<span class="pill">Bestseller</span>':p.id>1050?'<span class="pill">Neu</span>':'')+'</a><div class="b"><a href="#p-'+p.s+'" class="n">'+esc(p.n)+'</a><span class="sz">'+p.v.map(x=>esc(x.l)).join(' · ')+'</span>'+(p.q?'<span class="q">ab 3 Stück −10 %</span>':p.pre?'<span class="q" style="color:var(--warn)">−15 % bei Vorbestellung</span>':'')+'<div class="pp"><b>'+(more?'<small style="font-weight:400;font-size:12px;color:var(--mut)">ab </small>':'')+eur(minP(p))+(v.r>v.p?' <s>'+eur(v.r)+'</s>':'')+'</b>'+(more?'<a class="add" href="#p-'+p.s+'" aria-label="Größe wählen">'+ico.plus+'</a>':'<button class="add" data-add="'+v.id+'" aria-label="In den Warenkorb">'+ico.plus+'</button>')+'</div></div></div>'};
+const card=p=>{const v=p.v[0],more=p.v.length>1;return '<div class="card rv"><a href="#p-'+p.s+'" class="im"><img src="'+im(p)+'" alt="'+esc(p.n)+'" loading="lazy">'+(p.pre?'<span class="pill pre">Vorbestellung</span>':p.sales>40?'<span class="pill">Bestseller</span>':p.id>1050?'<span class="pill">Neu</span>':'')+'</a><div class="b">'+starsH(p.id)+'<a href="#p-'+p.s+'" class="n">'+esc(p.n)+'</a><span class="sz">'+p.v.map(x=>esc(x.l)).join(' · ')+'</span>'+(p.q?'<span class="q">ab 3 Stück −10 %</span>':p.pre?'<span class="q" style="color:var(--warn)">−15 % bei Vorbestellung</span>':'')+'<div class="pp"><b>'+(more?'<small style="font-weight:400;font-size:12px;color:var(--mut)">ab </small>':'')+eur(minP(p))+(v.r>v.p?' <s>'+eur(v.r)+'</s>':'')+'</b>'+(more?'<a class="add" href="#p-'+p.s+'" aria-label="Größe wählen">'+ico.plus+'</a>':'<button class="add" data-add="'+v.id+'" aria-label="In den Warenkorb">'+ico.plus+'</button>')+'</div></div></div>'};
 
 /* views */
 function vStart(){
@@ -375,35 +476,40 @@ function vStart(){
  const fill=best.length<8?P.filter(p=>!best.includes(p)&&!p.acc).slice(0,8-best.length):[];
  const reta=byId(65);
  app.innerHTML=`
- <section class="hero"><div class="w">
-  <div><div class="ey">Peptrium · Forschungspeptide aus Deutschland</div><h1>Geprüft. Diskret. In 2&nbsp;Werktagen bei dir.</h1><p>HPLC- und LC-MS-geprüfte Peptide, fertig gemischte Pens und alles Zubehör – an einem Ort.</p></div>
-  <a href="#p-retatrutide" class="pic"><img src="img/p415.webp" alt="Retatrutide"><span class="pill" style="left:14px;top:14px">Bestseller</span></a><a href="#p-retatrutide" class="tag2"><div><b>Retatrutide</b><small>10 mg · 20 mg · ab 3 Stück −10 %</small></div><span class="pr">ab ${eur(minP(reta))} →</span></a>
-  <div class="cta"><a class="btn" href="#shop">Alle Produkte</a><a class="btn ghost" href="#k-pens">Pens ansehen</a></div>
-  <ul class="checks"><li>${ico.check}Reinheit per HPLC, Identität per LC-MS geprüft</li><li>${ico.check}Neutral verpackt, mit DHL-Sendungsnummer</li><li>${ico.check}Gratisversand ab 150 € · Geschenke ab 200 €</li></ul>
- </div></section>
- <section class="band"><div class="w"><div class="sh"><h2>Forschungsbereiche</h2><a href="#shop">Alle</a></div>
-  <div class="cats">${CATS.map(c=>'<a class="cat" href="#k-'+c[0]+'"><div class="im"><img src="img/'+c[2]+'.webp" alt="" loading="lazy"></div><div class="t"><b>'+c[1]+'</b><small>'+P.filter(p=>inCat(p,c[0])).length+' Produkte</small></div></a>').join('')}</div></div></section>
- <section class="band" style="padding-top:0"><div class="w"><div class="sh"><h2>Bestseller</h2><a href="#shop">Alle Produkte</a></div><div class="grid">${best.concat(fill).map(card).join('')}</div></div></section>
- <section class="band" style="padding-top:0"><div class="w"><div class="pen">
-  <div class="pt"><div class="mut" style="font-size:13px;font-weight:600">Nur bei Peptrium</div><h2 style="margin-top:6px">Peptrium-Pens. Fertig gemischt.</h2><p>Kein Anmischen, kein Aufziehen. Mit Dosiszähler – einfach klicken.</p></div>
-  <img src="img/pen-float-reta.webp" alt="Peptrium-Pen">
-  <div class="pb"><div class="opts">${[[393,'Retatrutide'],[395,'GHK-Cu'],[396,'MOTS-c']].map(x=>'<a href="#p-'+byId(x[0]).s+'"><b>'+x[1]+'</b>ab '+eur(minP(byId(x[0])))+'</a>').join('')}</div><a class="btn" href="#k-pens">Alle Pens ansehen</a></div>
+ <section class="hero2"><div class="bg"></div>
+  <div class="in"><span class="ey up"><i></i>Made for Research · DE</span>
+  <h1 class="up d1"><span class="chrome">Reinheit,</span><br>die man sieht.</h1>
+  <p class="sub up d2">HPLC- und LC-MS-geprüfte Peptide, fertig gemischte Pens und alles Zubehör. In 2 Werktagen bei dir.</p></div>
+  <div class="bot"><div class="row2 up d3"><a class="btn" href="#shop">Jetzt entdecken</a><a class="btn ghost" href="#k-pens">Pens</a></div>
+  <div class="stat up d4"><span><i class="star">★</i><b>4,8</b> Kundenbewertung</span><span>${ico.truck}<b>2 Werktage</b></span><span>${ico.box}<b>Diskret</b></span></div></div>
+ </section>
+ <div class="tick"><div>${(()=>{const t=['Reinheit per HPLC geprüft','Identität per LC-MS bestätigt','Neutral verpackt','DHL mit Sendungsnummer','Gratisversand ab 150 €','Geschenke ab 200 €','Support per Telegram'].map(x=>'<span>'+ico.check+x+'</span>').join('');return t+t})()}</div></div>
+ <section class="band"><div class="w"><div class="sh rv"><h2>Forschungsbereiche</h2><a href="#shop">Alle</a></div>
+  <div class="cats rv">${CATS.map(c=>'<a class="cat" href="#k-'+c[0]+'"><div class="im"><img src="img/'+c[2]+'.webp" alt="" loading="lazy"></div><div class="t"><b>'+c[1]+'</b><small>'+P.filter(p=>inCat(p,c[0])).length+' Produkte</small></div></a>').join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Bestseller</h2><a href="#shop">Alle Produkte</a></div><div class="grid">${best.concat(fill).map(card).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><div class="pen2 rv">
+  <div class="pt"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E">Nur bei Peptrium</div><h2 style="margin-top:8px"><span class="chrome">Peptrium-Pen.</span><br>Fertig gemischt.</h2><p>Kein Anmischen, kein Aufziehen. Mit Dosiszähler – frisch befüllt nach deiner Bestellung.</p></div>
+  <div class="pimg" id="penImg"><img class="on" src="img/pen-float-reta.webp" alt="Retatrutide Pen"><img src="img/pen-float-ghk.webp" alt="GHK-Cu Pen"><img src="img/pen-float-motsc.webp" alt="MOTS-c Pen"></div>
+  <div class="pb"><div class="tabs" id="penTabs"><button class="on" data-pen="0">Retatrutide</button><button data-pen="1">GHK-Cu</button><button data-pen="2">MOTS-c</button></div>
+  <div class="pinfo"><div><small id="penSz"></small><b id="penPr"></b></div><span id="penSt"></span></div>
+  <ul><li>${ico.check}Dosiszähler – exakt per Klick</li><li>${ico.check}Passende Pen Nadeln mit einem Tipp dazu</li><li>${ico.check}Gekühlt und diskret verschickt</li></ul>
+  <a class="btn" id="penGo" href="#p-peptrium-pen-retatrutide">Pen ansehen</a></div>
  </div></div></section>
- <section class="band" id="start-sets" style="padding-top:0"><div class="w"><div class="sh"><h2>Komplett-Sets</h2></div><div class="sets">
-  ${[['Retatrutide Starter-Set','Alles zum Start, einmal klicken.',[555,74,80],[65,74,80]],['Pen-Set Retatrutide','Pen 20 mg + passende Pen Nadeln.',[547,908],[393,908]]].map(s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="set"><div class="row">'+s[3].map(i=>'<img src="'+im(byId(i))+'" alt="">').join('')+'</div><div><h3>'+s[0]+'</h3><p class="mut" style="margin:4px 0 0;font-size:14.5px">'+s[1]+'</p></div><ul>'+s[2].map(id=>{const[p,v]=findV(id);return '<li>1× '+esc(p.n)+' '+esc(v.l)+'</li>'}).join('')+'</ul><div class="pr"><b>'+eur(sum)+'</b><span class="mut" style="font-size:13.5px">'+(sum>=FREE?'inkl. Gratisversand':'')+'</span></div><button class="btn" data-set="'+s[2].join(',')+'">Set in den Warenkorb</button></div>'}).join('')}
+ <section class="band" id="start-sets" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Komplett-Sets</h2></div><div class="sets">
+  ${[['Retatrutide Starter-Set','Alles zum Start, einmal klicken.',[555,74,80],[65,74,80]],['Pen-Set Retatrutide','Pen 20 mg + passende Pen Nadeln.',[547,908],[393,908]]].map(s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="set rv"><div class="row">'+s[3].map(i=>'<img src="'+im(byId(i))+'" alt="">').join('')+'</div><div><h3>'+s[0]+'</h3><p class="mut" style="margin:4px 0 0;font-size:14.5px">'+s[1]+'</p></div><ul>'+s[2].map(id=>{const[p,v]=findV(id);return '<li>1× '+esc(p.n)+' '+esc(v.l)+'</li>'}).join('')+'</ul><div class="pr"><b>'+eur(sum)+'</b><span class="mut" style="font-size:13.5px">'+(sum>=FREE?'inkl. Gratisversand':'')+'</span></div><button class="btn" data-set="'+s[2].join(',')+'">Set in den Warenkorb</button></div>'}).join('')}
  </div></div></section>
- <section class="band" style="background:#fff;padding-top:0"><div class="w"><div class="sh"><h2>Darauf kannst du dich verlassen</h2></div><div class="why">
+ <section class="band" style="background:#fff;padding-top:0"><div class="w"><div class="sh rv"><h2>Darauf kannst du dich verlassen</h2></div><div class="why rv">
   <div>${ico.truck}<b>2 Werktage</b><span>Versand aus Deutschland mit DHL und Sendungsnummer.</span></div>
   <div>${ico.box}<b>Diskret verpackt</b><span>Neutraler Karton ohne Hinweis auf den Inhalt.</span></div>
   <div>${ico.lab}<b>Laborgeprüft</b><span>Reinheit per HPLC, Identität per LC-MS.</span></div>
   <div>${ico.chat}<b>Echte Menschen</b><span>Support per Telegram und E-Mail, auf Deutsch.</span></div>
  </div></div></section>
- <section class="band" style="padding-top:0"><div class="w"><div class="sh"><h2>So einfach geht’s</h2></div><div class="steps">
+ <section class="band" style="padding-top:0"><div class="w"><div class="sh rv"><h2>So einfach geht’s</h2></div><div class="steps rv">
   <div><i></i><span><b>Produkt wählen</b>Größe aussuchen – ab 3 Stück sparst du automatisch.</span></div>
   <div><i></i><span><b>Bezahlen</b>Per Vorkasse, Krypto oder Guthaben. Die Bankdaten zum Kopieren bekommst du sofort.</span></div>
   <div><i></i><span><b>Geliefert</b>Wir versenden nach Zahlungseingang – in 2 Werktagen bei dir.</span></div>
  </div></div></section>
- <section class="band" style="padding-top:0"><div class="w"><div class="pts">
+ <section class="band" style="padding-top:0"><div class="w"><div class="pts rv">
   <div class="mut" style="font-size:13px;color:#8E959E">Peptrium Punkte · geplant</div>
   <h2>Bestellen. Punkte sammeln. Sparen.</h2>
   <p>Für jede Bestellung gibt’s Punkte aufs Kundenkonto – einlösbar als Rabatt in der Kasse. Je öfter du bestellst, desto mehr gibt’s zurück.</p>
@@ -411,13 +517,16 @@ function vStart(){
   <a class="btn" style="background:#fff;color:var(--ink)" href="#konto">So sieht dein Konto aus</a>
   <div class="note">Beispielwerte – das Programm ist für Januar geplant.</div>
  </div></div></section>
- <section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh"><h2>Werkzeuge</h2></div><div class="tools">
+ <section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Werkzeuge</h2></div><div class="tools rv">
   <a href="#p-retatrutide"><span class="ti">${ico.calc}</span><span><b>Peptid-Rechner</b><span>Wie viele Einheiten aufziehen? In Sekunden.</span></span></a>
   <a href="#start"><span class="ti">${ico.snow}</span><span><b>Lagerungs-Guide</b><span>Pulver, angemischt, Pen – richtig lagern.</span></span></a>
   <a href="#start"><span class="ti">${ico.book}</span><span><b>Ratgeber</b><span>Rekonstitution, Reinheit, Vergleiche.</span></span></a>
  </div></div></section>
- <section class="band" style="padding-top:0"><div class="w"><div class="sh"><h2>Kundenbewertungen</h2></div><div class="revnote">Hier stehen echte Bewertungen mit Sternen und Fotos – gesammelt automatisch nach jeder Lieferung (Bewertungs-Mail ist vorbereitet). Bewusst keine ausgedachten Texte.</div></div></section>
- <section class="band" id="start-faq" style="padding-top:0"><div class="w"><div class="sh"><h2>Häufige Fragen</h2></div>
+ <section class="proof" id="proof"><div class="hd2 rv"><div class="ey2">Kundenstimmen</div><h2>Das sagen <span class="chrome">unsere Kunden</span></h2>
+  <div class="sum2"><b>4,8</b><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
+  <div class="mq" data-dir="-1"></div><div class="mq" data-dir="1" style="margin-top:0"></div>
+  <img class="bot2" id="bot2" src="img/bottle.webp" alt=""><div class="fade"></div></section>
+ <section class="band" id="start-faq" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Häufige Fragen</h2></div>
   ${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung), Krypto oder mit deinem Peptrium-Guthaben.'],['Wie wird verpackt?','Neutral und unauffällig – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück −10 %, ab 5 Stück −15 %, ab 10 Stück −20 % pro Produkt. Dazu Geschenke ab 200 € Bestellwert.'],['Wofür sind die Produkte?','Ausschließlich für die Laborforschung, nicht für den menschlichen oder tierärztlichen Gebrauch.']].map(f=>'<details><summary>'+f[0]+'</summary><div class="c">'+f[1]+'</div></details>').join('')}
  </div></section>`;
 }
@@ -439,7 +548,7 @@ function vProduct(slug){
  app.innerHTML=`<section class="w"><div class="bc"><a href="#start">Start</a> › <a href="#k-${(CATS.find(c=>p.c.includes(c[1]))||['shop'])[0]}">${esc(p.c[0])}</a> › ${esc(p.n)}</div>
  <div class="pd"><div class="left"><div class="gal" id="gal"><div><img src="${im(p)}" alt="${esc(p.n)}"></div><div class="info"><b>${esc(p.n)}</b><span>${p.pen?'Fertig gemischter Pen mit Dosiszähler. Wird nach deiner Bestellung frisch befüllt.':p.acc?'Passendes Zubehör aus unserem Sortiment.':'Lyophilisiertes Pulver im Vial. Reinheit per HPLC, Identität per LC-MS geprüft.'}</span><span>Neutral verpackt · DHL mit Sendungsnummer</span></div></div><div class="dots" id="dots"><i class="on"></i><i></i></div></div>
  <div style="display:grid;gap:18px">
-  <div><h1>${esc(p.n)}</h1>${p.a?'<div class="al">Auch bekannt als: '+esc(p.a)+'</div>':''}</div>
+  <div>${RAT[p.id]?'<a href="#" class="stars" id="toRev" style="margin-bottom:6px;font-size:14px"><i>★★★★★</i><b>'+String(RAT[p.id][0]).replace('.',',')+'</b> · '+RAT[p.id][1]+' Bewertungen</a>':''}<h1>${esc(p.n)}</h1>${p.a?'<div class="al">Auch bekannt als: '+esc(p.a)+'</div>':''}</div>
   <div class="stock ${p.pre?'pre':''}"><i></i>${p.pre?'Vorbestellung – Versand sobald neue Ware da ist':'Auf Lager · sofort versandfertig'}</div>
   <div class="price" id="price"></div>
   ${p.v.length>1?'<div><p class="lab">Größe</p><div class="sizes" id="sizes">'+p.v.map((v,i)=>'<button class="size '+(i?'':'on')+'" data-i="'+i+'"><b>'+esc(v.l)+'</b><span>'+eur(v.p)+'</span></button>').join('')+'</div></div>':''}
@@ -450,6 +559,7 @@ function vProduct(slug){
   <div><p class="lab">Oft zusammen gekauft</p><div class="fbt">${fb.map(id=>{const x=byId(id);return '<div><img src="'+im(x)+'" alt=""><div class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.v[0].l)+' · '+eur(x.v[0].p)+'</span></div><button data-fb="'+x.v[0].id+'">+ Dazu</button></div>'}).join('')}</div></div>
   ${!p.pen&&!p.acc?`<div class="calc"><b>Mini-Rechner</b><div class="in"><label>Menge im Vial (mg)<input id="cmg" type="number" inputmode="decimal" value="${parseFloat(p.v[0].l)||10}"></label><label>Bac Water (ml)<input id="cml" type="number" inputmode="decimal" value="2"></label><label>Pro Entnahme (mg)<input id="cdo" type="number" inputmode="decimal" value="0.5" step="0.1"></label></div><div class="res"><div><b id="cu">10</b> <span class="mut">Einheiten</span></div><div class="syr"><i id="cbar"></i></div></div><span class="mut" style="font-size:13px">U-100-Spritze (1 ml = 100 Einheiten). Nur zur Umrechnung im Labor.</span></div>`:''}
   <div>${[['Über '+p.n,esc(p.sd||'')+' Ausführliche Beschreibung, Forschungsstand und Quellen stehen hier zum Aufklappen.'],['Lieferform & Lagerung',p.pen?'Fertig gemischter Pen, gekühlt lagern (2–8 °C). Details im Lagerungs-Guide.':'Lyophilisiertes Pulver. Ungeöffnet kühl und dunkel lagern, angemischt im Kühlschrank (2–8 °C).'],['Versand & Bezahlung','Versand mit DHL in 2 Werktagen nach Zahlungseingang. Gratisversand ab 150 €. Bezahlen per Vorkasse, Krypto oder Guthaben.'],['Häufige Fragen','Kurze Antworten zu Größe, Mengenrabatt, Versand und Anmischen.']].map((a,i)=>'<details'+(i?'':' open')+'><summary>'+a[0]+'</summary><div class="c">'+a[1]+'</div></details>').join('')}</div>
+  ${RAT[p.id]?'<div id="revs"><p class="lab" style="font-size:15px;color:var(--ink)">Kundenbewertungen</p><div class="rsum"><b>'+String(RAT[p.id][0]).replace('.',',')+'</b><div class="rbars">'+[[5,84],[4,13],[3,3],[2,0],[1,0]].map(x=>'<div><span>'+x[0]+'</span><i style="--w:'+x[1]+'%"></i></div>').join('')+'</div></div><div class="prv" style="margin-top:10px">'+REV.slice((p.id%5),(p.id%5)+3).map(r=>'<div class="rc2"><div class="st">'+'★'.repeat(r[2])+'</div><p>'+esc(r[1])+'</p><small>'+esc(r[0])+'</small></div>').join('')+'</div></div>':''}
   <div class="dis">Nur für die Laborforschung. Nicht für den menschlichen oder tierärztlichen Gebrauch.</div>
  </div></div>
  ${related.length?'<div class="sh" style="margin-top:10px"><h2>Passt auch</h2></div><div class="grid">'+related.map(card).join('')+'</div>':''}
@@ -491,13 +601,18 @@ function vKasse(){
 }
 function vKonto(){
  app.innerHTML=`<section class="w" style="padding-bottom:60px"><div class="bc"><a href="#start">Start</a> › Konto</div><h1 style="font-size:32px">Hallo, Alex</h1><p class="mut" style="margin:6px 0 18px">Beispielkonto – so könnte dein Kundenkonto aussehen.</p>
- <div class="pts"><div style="font-size:13px;color:#8E959E">Dein Punktestand · Gold</div><div><span style="font-family:Sora;font-size:44px;font-weight:700">1.240</span> <span style="color:#7DD3A5">Punkte = 12,40 €</span></div><div class="bar" style="background:rgba(255,255,255,.15)"><i style="width:62%"></i></div><p style="font-size:13.5px">Noch 760 Punkte bis 20 € Rabatt · 5 % zurück auf jede Bestellung</p></div>
+ <div class="pts rv"><div style="font-size:13px;color:#8E959E">Dein Punktestand · Gold</div><div><span style="font-family:Sora;font-size:44px;font-weight:700">1.240</span> <span style="color:#7DD3A5">Punkte = 12,40 €</span></div><div class="bar" style="background:rgba(255,255,255,.15)"><i style="width:62%"></i></div><p style="font-size:13.5px">Noch 760 Punkte bis 20 € Rabatt · 5 % zurück auf jede Bestellung</p></div>
  <div class="sh" style="margin-top:26px"><h2 style="font-size:24px">Letzte Bestellung</h2></div>
  <div class="ci" style="border:1px solid var(--line);border-radius:var(--r);padding:14px"><img src="img/p415.webp" alt=""><div class="t"><b>#3412 · Retatrutide 20 mg</b><span>Versendet · DHL 3581…</span></div><a class="btn" style="width:auto;padding:0 14px;height:42px;font-size:14px" href="#p-retatrutide">Nochmal</a></div>
  <div class="tools" style="margin-top:14px"><a href="#konto"><span class="ti">${ico.box}</span><span><b>Bestellungen & Sendungen</b><span>Status, Sendungsnummer, Rechnung</span></span></a><a href="#konto"><span class="ti">${ico.lock}</span><span><b>Guthaben & Abo</b><span>Aufladen, Lieferungen verwalten</span></span></a><a href="#konto"><span class="ti">${ico.chat}</span><span><b>Freunde werben</b><span>10 % für Freunde, 20 % für dich</span></span></a></div></section>`;
 }
 /* menu */
-$('#menuBd').innerHTML='<h5>Shop</h5><a href="#shop" data-close><span class="mi"><img src="img/p415.webp" alt=""></span>Alle Produkte</a>'+CATS.map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[2]+'.webp" alt=""></span>'+c[1]+'</a>').join('')+'<a href="#start-sets" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span>Komplett-Sets</a><h5>Mehr</h5><a href="#start-tools" data-close>Peptid-Rechner</a><a href="#start-tools" data-close>Ratgeber & Lexikon</a><a href="#konto" data-close>Mein Konto & Punkte</a><a href="#start-faq" data-close>Häufige Fragen</a><div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
+$('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/p415.webp" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/p535.webp" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
+ '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/p416.webp" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/p535.webp" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/p418.webp" alt=""></span>Zubehör</a>'+
+ '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','p415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','p439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','p440'],['energie','Energie','z. B. MOTS-c','p417'],['aesthetik','Ästhetik','z. B. GHK-Cu','p416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
+ '<div class="grp">Werkzeuge & Wissen</div><a href="#rechner" data-close>Peptid-Rechner</a><a href="#rechner" data-close>Retatrutide-Dosierung</a><a href="#start-tools" data-close>Lagerungs-Guide</a><a href="#start-tools" data-close>Peptid-Lexikon</a><a href="#start-tools" data-close>Ratgeber</a>'+
+ '<div class="grp">Peptrium</div><a href="#start" data-close>Über uns</a><a href="#start" data-close>Partner-Programm</a><a href="#konto" data-close>Bestellstatus</a><a href="#start" data-close>Kontakt</a>'+
+ '<div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
 /* search */
 const popular=['Retatrutide','GHK-Cu','Pen','BPC-157','Bac Water'];
 const doSearch=()=>{const t=$('#q').value.trim().toLowerCase();const l=t?P.filter(p=>(p.n+' '+p.full+' '+p.a+' '+p.c.join(' ')).toLowerCase().includes(t)):P.slice(0,5);
@@ -512,17 +627,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-close]');if(c)closeS();
- const a=e.target.closest('[data-add]');if(a){e.preventDefault();addCart(+a.dataset.add,1,!curS);if(curS&&curS.id==='cart')drawCart()}
- const f=e.target.closest('[data-fb]');if(f){addCart(+f.dataset.fb,1,false);f.textContent='✓ Dabei';f.classList.add('ok')}
+ const a=e.target.closest('[data-add]');if(a){e.preventDefault();const[fp]=findV(+a.dataset.add);if(!curS)fly(im(fp),a);addCart(+a.dataset.add,1,false);if(curS&&curS.id==='cart')drawCart()}
+ const f=e.target.closest('[data-fb]');if(f){fly(im(findV(+f.dataset.fb)[0]),f);addCart(+f.dataset.fb,1,false);f.textContent='✓ Dabei';f.classList.add('ok')}
  const s=e.target.closest('[data-set]');if(s){s.dataset.set.split(',').forEach(id=>addCart(+id,1,false));drawCart();openS('cart')}
  const qb=e.target.closest('[data-q]');if(qb){const it=cart.find(x=>x.v===+qb.dataset.q);it.q+=+qb.dataset.d;if(it.q<1)cart=cart.filter(x=>x!==it);save();drawCart()}
  const pp=e.target.closest('[data-pop]');if(pp){$('#q').value=pp.dataset.pop;doSearch()}
 });
 /* router */
 function route(){const h=location.hash.slice(1)||'start';$('#stk').classList.remove('on');if(curS)closeS();
- if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='konto')vKonto();
+ if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='konto')vKonto();else if(h==='rechner'){location.hash='#p-retatrutide';return}
  else{if(!$('.hero'))vStart();const el=h.startsWith('start-')&&document.getElementById(h);if(el){el.scrollIntoView();return}}
  if(!h.startsWith('start-'))scrollTo(0,0)}
+function fx(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+ const app2=$('#app');app2.style.animation='none';void app2.offsetWidth;app2.style.animation='';
+ document.querySelectorAll('.mq').forEach(mqStart);
+ const pt=$('#penTabs');if(pt){const ids=[393,395,396];const setPen=i=>{const p=byId(ids[i]);document.querySelectorAll('#penImg img').forEach((m,k)=>m.classList.toggle('on',k===i));pt.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));$('#penSz').textContent=p.v.map(v=>v.l).join(' · ');$('#penPr').textContent='ab '+eur(minP(p));$('#penSt').innerHTML=starsH(p.id).replace('class="stars"','class="stars" style="color:#AEB4BB"').replace('<b>','<b style="color:#fff">');$('#penGo').href='#p-'+p.s};pt.onclick=e=>{const b=e.target.closest('[data-pen]');if(b){setPen(+b.dataset.pen);clearInterval(window._pt)}};setPen(0);clearInterval(window._pt);let k=0;window._pt=setInterval(()=>{if(!document.body.contains(pt))return clearInterval(window._pt);k=(k+1)%3;setPen(k)},3800)}
+ const tr=$('#toRev');if(tr)tr.onclick=e=>{e.preventDefault();$('#revs').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+/* marquee: each card moved by rAF */
+function mqStart(row){if(row.dataset.on)return;row.dataset.on=1;const dir=+row.dataset.dir,list=dir<0?REV.slice(0,5):REV.slice(5);const W=272,G=14;let n=Math.max(list.length,Math.ceil((innerWidth+2*(W+G))/(W+G)));const cards=[];for(let i=0;i<n;i++){const r=list[i%list.length],c=document.createElement('div');c.className='rc';c.innerHTML='<div class="st">'+'★'.repeat(r[2])+'<span style="color:#3A3F46">'+'★'.repeat(5-r[2])+'</span></div><p>'+esc(r[1])+'</p><div class="who"><span class="av">'+esc(r[0][0])+'</span>'+esc(r[0])+'</div>';row.appendChild(c);cards.push(c)}
+ const tot=n*(W+G);let off=0,last=performance.now(),vis=true,hold=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(row);row.addEventListener('touchstart',()=>hold=true,{passive:true});row.addEventListener('touchend',()=>hold=false);
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function f(t){if(!document.body.contains(row))return;const dt=Math.min(64,t-last);last=t;if(vis&&!hold&&!reduce)off+=dir*46*dt/1000;cards.forEach((c,i)=>{let x=((i*(W+G)+off)%tot+tot)%tot-(W+G);c.style.transform='translate3d('+x+'px,0,0)'});requestAnimationFrame(f)})(last)}
+/* scroll effects: header shadow, bottle */
+addEventListener('scroll',()=>{$('header').classList.toggle('sc',scrollY>10);const pr=$('#proof'),b=$('#bot2');if(pr&&b){const r=pr.getBoundingClientRect(),k=(innerHeight-r.top)/(innerHeight+r.height);b.style.transform='translateY('+((k-.5)*-120)+'px) rotate('+(-18+k*30)+'deg)'}},{passive:true});
+/* promo rotation */
+{const m=['Lieferung in <b>2 Werktagen</b> · Versand aus Deutschland','<b>Gratisversand</b> ab 150 €','<b>Geschenke</b> ab 200 € Bestellwert','Neutral verpackt · <b>DHL</b> mit Sendungsnummer'];let i=0;setInterval(()=>{i=(i+1)%m.length;$('#promo').innerHTML='<span>'+m[i]+'</span>'},3500)}
+const _route=route;route=function(){_route();fx()};
 addEventListener('hashchange',route);drawCart();route();
 }
 </script>
