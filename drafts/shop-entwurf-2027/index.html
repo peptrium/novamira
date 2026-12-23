@@ -1174,7 +1174,7 @@ const TGI='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><
 const CICO={"stoffwechsel": "<path d=\"M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 0-5 1-7.5z\"/>", "regeneration": "<path d=\"M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z\"/><path d=\"M9 12h6M12 9v6\"/>", "aesthetik": "<path d=\"M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z\"/>", "fokus": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\".8\" fill=\"currentColor\"/>", "energie": "<path d=\"M13 3L5 13.5h6L10 21l8-10.5h-6z\"/>", "pens": "<path d=\"M4 20l3.5-1 10-10a1.8 1.8 0 0 0-2.5-2.5l-10 10z\"/><path d=\"M13.5 7.5l3 3M2.5 21.5L4 20\"/>", "zubehoer": "<path d=\"M18 3l3 3M16.5 4.5l3 3M19.5 6L9 16.5 7.5 15 18 4.5M7.5 15l-2 2M9 16.5 7 18.5M5.5 17L3 19.5\"/>"};
 const CATS=[['stoffwechsel','Stoffwechsel','t415'],['regeneration','Regeneration & Heilung','t439'],['aesthetik','Ästhetik','t416'],['fokus','Fokus','t440'],['energie','Energie','t417'],['pens','Peptrium-Pens','t535'],['zubehoer','Zubehör','t418']];
 const catName=k=>(CATS.find(c=>c[0]===k)||[])[1];
-const inCat=(p,k)=>p.c.includes(catName(k));
+const inCat=(p,k)=>k==='pens'?!!p.pen:p.c.includes(catName(k));
 const FREE=150, GIFTS=[[200,'Injektionskit'],[350,'GHK-Cu 50 mg'],[500,'Retatrutide 10 mg']];
 const TIERS=[[1,0],[3,.10],[5,.15],[10,.20]];
 const mgOf=v=>{const m=/([\d.,]+)\s*mg/.exec(v.l);return m?parseFloat(m[1].replace(',','.')):0};const pmg=(price,v)=>{const m=mgOf(v);return m?eur(price/m)+' pro mg':''};
