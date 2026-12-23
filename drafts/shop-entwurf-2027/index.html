@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Peptrium Shop-Entwurf</title>
-<meta name="claude:search" content="Klickbarer Entwurf eines neu gestalteten Online-Shops für Forschungspeptide, optimiert für das Handy. Mit Menü, Suche, Kategorien, Produktseiten mit Größenwahl, Mengenrabatt-Tabelle und Mini-Rechner, Warenkorb mit Gratisversand-Fortschritt und einer Muster-Kasse. Heller, ruhiger Look mit dunklen Produktbildern.">
+<meta name="claude:search" content="Klickbarer Entwurf eines neu gestalteten Online-Shops für Forschungspeptide, optimiert für das Handy. Mit Menü, Suche, Kategorien, Produktseiten mit Größenwahl, Mengenrabatt-Tabelle und Warenkorb mit Gratisversand-Fortschritt und einer Muster-Kasse. Heller, ruhiger Look mit dunklen Produktbildern.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -553,6 +553,50 @@ html.dk .cbuy{color:#0D0F12}
 @media(min-width:860px){.setsx{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}
 html.dk .bund{background:var(--soft);border-color:var(--line)}html.dk .bund .bim{background:#0E1013}
 
+
+/* v8 */
+.feat2{background:#07080A;color:#fff;padding:44px 0 40px;overflow:hidden}
+.ey4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E;font-weight:600}
+.feat2 h2{margin-top:6px}.mutc2{color:#6F7680}
+.nav2{display:flex;gap:8px}.nav2 button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:17px}
+.fs{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 18px 4px;scroll-padding:0 18px}
+.fs::-webkit-scrollbar{display:none}
+@media(min-width:860px){.fs{grid-auto-columns:30%;padding:0 max(18px,calc(50% - 532px))}}
+.fc{scroll-snap-align:start;position:relative;border-radius:26px;background:linear-gradient(165deg,#1B1F25,#0E1013 70%);border:1px solid #23272D;padding:14px;display:grid;gap:10px}
+.fpill{position:absolute;left:16px;top:16px;z-index:2;font-size:11.5px;font-weight:600;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E1E4E8}
+.fim{display:block;border-radius:18px;overflow:hidden;aspect-ratio:1.05}
+.fim img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fc:active .fim img{transform:scale(1.04)}
+.fb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 4px}
+.ft b{display:block;font-family:Sora;font-size:19px}.ft span{font-size:12.5px;color:#8E959E}
+.fp{font-weight:700;font-size:17px;white-space:nowrap}.fp small{font-weight:400;color:#8E959E;font-size:12px}
+.fst{padding:0 4px;color:#8E959E}.fst b{color:#fff}
+.fbtn{display:grid;grid-template-columns:1fr auto;gap:8px}.pbtn{white-space:nowrap;padding:0 16px}
+.pbtn{height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#fff}
+.pbtn.w{background:#fff;color:#0D0F12;border-color:#fff}
+.tsb{border-radius:22px;background:var(--soft);padding:18px;display:grid;gap:14px}
+.tsh b{display:block;font-family:Sora;font-size:19px}.tsh span{font-size:13px;color:var(--mut)}
+.tsr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tsr div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;display:grid;gap:2px}
+.tsr b{font-family:Sora;font-size:18px}.tsr span{font-size:12px;color:var(--ok);font-weight:700}
+.tsr div.n span{color:var(--mut);font-weight:500}
+.tsr div:last-child{background:var(--dark);color:#fff}.tsr div:last-child span{color:#7DD3A5}
+.tsg{font-size:13px;color:var(--mut)}
+.finder{margin-top:12px;width:100%;display:flex;align-items:center;gap:14px;text-align:left;border-radius:22px;padding:16px;background:linear-gradient(120deg,#0D0F12,#2A2F37);color:#fff}
+.finder .fi{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.finder b{display:block;font-size:15.5px}.finder small{color:#AEB4BB;font-size:13px}
+.finder .fa{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#fff;color:#0D0F12;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.sheet.bottom{left:0;right:0;bottom:0;max-height:92vh;border-radius:24px 24px 0 0;transform:translateY(105%)}
+.sheet.bottom.on{transform:none}
+.fprog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}.fprog i{height:4px;border-radius:2px;background:var(--line)}.fprog i.on{background:var(--ink)}
+.fopts{display:grid;gap:8px}
+.fopts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;transition:.2s}
+.fopts button:active{border-color:var(--ink);background:var(--soft)}
+.fopts b{font-size:16px}.fopts span{font-size:13.5px;color:var(--mut)}
+.fback{margin-top:14px;font-size:14px;font-weight:600;color:var(--mut);padding:10px 0}
+.rtag{align-self:flex-start;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.08);color:#C9CDD2}
+.mq{height:196px}.mq .rc{height:182px}.mq .rc p{-webkit-line-clamp:3}
+html.dk .tsr div{background:var(--bg)}html.dk .tsr div:last-child{background:#F2F3F5;color:#0D0F12}html.dk .tsr div:last-child span{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -602,6 +646,7 @@ html.dk .bund{background:var(--soft);border-color:var(--line)}html.dk .bund .bim
 </aside>
 <div class="sticky" id="stk"><div class="t"><small id="stkN"></small><b id="stkP"></b></div><button class="btn" id="stkB">In den Warenkorb</button></div>
 <div class="toast" id="toast"></div>
+<aside class="sheet bottom" id="finder" aria-label="Peptid-Finder"><div class="sh2"><b>Peptid-Finder</b><button class="x" data-close aria-label="Schließen">✕</button></div><div class="bd" id="fBd"></div></aside>
 <div class="thsw" role="group" aria-label="Look wählen"><button data-th="li">Mix</button><button data-th="dk">Dunkel</button></div>
 
 <script>
@@ -662,6 +707,12 @@ const card=p=>{const v=p.v[0],more=p.v.length>1,pre=p.pre;return '<div class="ca
 
 const SETS=[['Retatrutide Starter-Set','b-reta',[555,74,80],'Bestseller'],['Pen-Set Retatrutide','b-pen',[547,908],'Neu'],['GHK-Cu Komplett-Set','b-ghk',[1011,74,80],''],['BPC-157 Komplett-Set','b-bpc',[428,74,80],'']];
 const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum)+'</b>'+(sum>=FREE?'<span>✓ inkl. Gratisversand</span>':'<span>Alles für den Start</span>')+'</div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+function finder(){let st=0,a={};const Q=[['Welcher Forschungsbereich?','bereich',[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Cagrilintid'],['regeneration','Regeneration','z. B. BPC-157, TB-500'],['aesthetik','Haut & Ästhetik','z. B. GHK-Cu, GLOW'],['fokus','Fokus','z. B. Semax, Selank'],['energie','Energie','z. B. MOTS-c']]],['Welche Lieferform?','form',[['vial','Vial','Pulver, selbst anmischen'],['pen','Pen','fertig gemischt, mit Dosiszähler'],['egal','Egal','zeig mir beides']]],['Wie erfahren bist du?','erf',[['neu','Einsteiger','ich brauche alles dazu'],['pro','Erfahren','nur das Peptid']]]];
+ const draw=()=>{const b=$('#fBd');if(st<Q.length){const q=Q[st];b.innerHTML='<div class="fprog">'+Q.map((x,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div><p class="lab">Frage '+(st+1)+' von '+Q.length+'</p><h3 style="font-size:22px;margin-bottom:14px">'+q[0]+'</h3><div class="fopts">'+q[2].map(o=>'<button data-fo="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>'+(st?'<button class="fback" data-fb2>← Zurück</button>':'');return}
+  let l=P.filter(p=>inCat(p,a.bereich)&&!p.acc);if(a.form==='pen')l=P.filter(p=>p.pen&&(a.bereich==='stoffwechsel'?p.id===393:a.bereich==='aesthetik'?p.id===395:a.bereich==='energie'?p.id===396:true));else if(a.form==='vial')l=l.filter(p=>!p.pen);if(!l.length)l=P.filter(p=>p.pen);l=l.slice(0,3);
+  const set=a.erf==='neu'?SETS.find(x=>l.some(p=>x[2].some(id=>p.v.some(v=>v.id===id)))):null;
+  b.innerHTML='<div class="fprog">'+Q.map(()=>'<i class="on"></i>').join('')+'</div><p class="lab">Deine Empfehlung</p><h3 style="font-size:22px;margin-bottom:6px">Passend für '+esc(catName(a.bereich)||'')+'</h3><p class="mut" style="margin:0 0 14px;font-size:14px">Ausschließlich für die Laborforschung.</p>'+(set?bundleCard(set):'')+'<div class="grid" style="margin-top:14px">'+l.map(card).join('')+'</div><button class="fback" data-fre>Nochmal starten</button>';b.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))};
+ $('#fBd').onclick=e=>{const o=e.target.closest('[data-fo]');if(o){a[Q[st][1]]=o.dataset.fo;st++;draw()}if(e.target.closest('[data-fb2]')){st--;draw()}if(e.target.closest('[data-fre]')){st=0;a={};draw()}};draw();openS('finder')}
 /* views */
 function vStart(){
  const best=['retatrutide','ghk-cu','peptrium-pen-retatrutide','cagrilintid','bpc-157','mots-c','glow','cjc-1295-ipamorelin'].map(s=>P.find(p=>p.s===s)).filter(Boolean);
@@ -680,6 +731,11 @@ function vStart(){
   </div>
  </section>
  <div class="tick"><div>${(()=>{const t=['Reinheit per HPLC geprüft','Identität per LC-MS bestätigt','Neutral verpackt','DHL mit Sendungsnummer','Gratisversand ab 150 €','Geschenke ab 200 €','Support per Telegram'].map(x=>'<span>'+ico.check+x+'</span>').join('');return t+t})()}</div></div>
+ <section class="feat2"><div class="w"><div class="sh rv"><div><div class="ey4">Gerade beliebt</div><h2>Unsere <span class="mutc2">Bestseller.</span></h2></div><span class="nav2"><button data-fs="-1" aria-label="zurück">←</button><button data-fs="1" aria-label="weiter">→</button></span></div></div>
+  <div class="fs" id="fs">${[65,393,68,1051,1055].map(id=>{const p=byId(id),v=p.v[0];return '<div class="fc"><span class="fpill">'+(p.pen?'Fertig gemischt':p.id>1050?'Neu':'Bestseller')+'</span><a href="#p-'+p.s+'" class="fim"><img src="img/d'+p.img.slice(1)+'.webp" alt="'+esc(p.n)+'" loading="lazy"></a><div class="fb"><div class="ft"><b>'+esc(p.n)+'</b><span>'+p.v.map(x=>esc(x.l)).join(' · ')+'</span></div><div class="fp"><small>ab</small> '+eur(minP(p))+'</div></div>'+starsH(p.id).replace('class="stars"','class="stars fst"')+'<div class="fbtn"><button class="pbtn w" data-add="'+v.id+'">In den Warenkorb</button><a class="pbtn" href="#p-'+p.s+'">Details</a></div></div>'}).join('')}</div>
+ </section>
+ <section class="band tiersb" style="padding-top:8px"><div class="w"><div class="tsb rv"><div class="tsh"><b>Mehr kaufen, mehr sparen</b><span>Pro Produkt, automatisch im Warenkorb</span></div><div class="tsr">${[['1×','Normalpreis'],['3×','−10 %'],['5×','−15 %'],['10×','−20 %']].map((t,i)=>'<div class="'+(i?'':'n')+'"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join('')}</div><div class="tsg">🎁 Dazu Geschenke: ab 200 € Injektionskit · ab 350 € GHK-Cu · ab 500 € Retatrutide</div></div>
+  <button class="finder rv" id="openFinder"><span class="fi">${ico.lab}</span><span><b>Welches Peptid passt zu deiner Forschung?</b><small>3 kurze Fragen – passende Empfehlung in 20 Sekunden</small></span><span class="fa">→</span></button></div></section>
  <section class="band" id="qualitaet" style="background:var(--soft)"><div class="w"><div class="sh rv"><div><div class="mut" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Qualität</div><h2 style="margin-top:6px">So prüfen wir jede Charge</h2></div></div>
   <div class="qs rv">${[['01','HPLC-Analyse','Misst die Reinheit – wie viel des Pulvers wirklich das Peptid ist. Unser Anspruch: mindestens 99 %.'],['02','LC-MS-Analyse','Bestätigt die Identität über die Molekülmasse. So ist sicher, dass drin ist, was draufsteht.'],['03','Chargennummer','Jedes Vial trägt eine Chargennummer. Der Analysebericht zur Charge ist hier abrufbar.'],['04','Kühl &amp; dunkel gelagert','Lyophilisiert, lichtgeschützt und bis zum Versand korrekt gelagert.']].map(q=>'<div><i>'+q[0]+'</i><b>'+q[1]+'</b><span>'+q[2]+'</span></div>').join('')}</div>
   <div class="coa rv"><div class="doc"><div class="l1"></div><div class="l2"></div><div class="l2"></div><div class="pk"></div><div class="l2"></div></div><div><b>Analysebericht ansehen</b><span>Beispiel: Retatrutide 10 mg · Charge RT-2412</span><em>Platzhalter – echte Berichte folgen</em></div></div>
@@ -758,7 +814,6 @@ function vProduct(slug){
   <div class="paym"><span>Vorkasse</span><span>Krypto</span><span>Guthaben</span><span>🔒 SSL</span></div>
   <div class="trust"><div>${ico.lab}Laborgeprüft</div><div>${ico.box}Diskret verpackt</div><div>${ico.lock}Sicher bezahlen</div></div>
   <div><p class="lab">Oft zusammen gekauft</p><div class="fbt">${fb.map(id=>{const x=byId(id);return '<div><img src="'+im(x)+'" alt=""><div class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.v[0].l)+' · '+eur(x.v[0].p)+'</span></div><button data-fb="'+x.v[0].id+'">+ Dazu</button></div>'}).join('')}</div></div>
-  ${!p.pen&&!p.acc?`<div class="calc"><b>Mini-Rechner</b><div class="in"><label>Menge im Vial (mg)<input id="cmg" type="number" inputmode="decimal" value="${parseFloat(p.v[0].l)||10}"></label><label>Bac Water (ml)<input id="cml" type="number" inputmode="decimal" value="2"></label><label>Pro Entnahme (mg)<input id="cdo" type="number" inputmode="decimal" value="0.5" step="0.1"></label></div><div class="res"><div><b id="cu">10</b> <span class="mut">Einheiten</span></div><div class="syr"><i id="cbar"></i></div></div><span class="mut" style="font-size:13px">U-100-Spritze (1 ml = 100 Einheiten). Nur zur Umrechnung im Labor.</span></div>`:''}
   <div>${[['Über '+p.n,esc(p.sd||'')+' Ausführliche Beschreibung, Forschungsstand und Quellen stehen hier zum Aufklappen.'],['Lieferform & Lagerung',p.pen?'Fertig gemischter Pen, gekühlt lagern (2–8 °C). Details im Lagerungs-Guide.':'Lyophilisiertes Pulver. Ungeöffnet kühl und dunkel lagern, angemischt im Kühlschrank (2–8 °C).'],['Versand & Bezahlung','Versand mit DHL in 2 Werktagen nach Zahlungseingang. Gratisversand ab 150 €. Bezahlen per Vorkasse, Krypto oder Guthaben.'],['Häufige Fragen','Kurze Antworten zu Größe, Mengenrabatt, Versand und Anmischen.']].map((a,i)=>'<details'+(i?'':' open')+'><summary>'+a[0]+'</summary><div class="c">'+a[1]+'</div></details>').join('')}</div>
   ${RAT[p.id]?'<div id="revs"><p class="lab" style="font-size:15px;color:var(--ink)">Kundenbewertungen</p><div class="rsum"><b>'+String(RAT[p.id][0]).replace('.',',')+'</b><div class="rbars">'+[[5,84],[4,13],[3,3],[2,0],[1,0]].map(x=>'<div><span>'+x[0]+'</span><i style="--w:'+x[1]+'%"></i></div>').join('')+'</div></div><div class="prv" style="margin-top:10px">'+REV.slice((p.id%5),(p.id%5)+3).map(r=>'<div class="rc2"><div class="st">'+'★'.repeat(r[2])+'</div><p>'+esc(r[1])+'</p><small>'+esc(r[0])+'</small></div>').join('')+'</div></div>':''}
   <div class="dis">Nur für die Laborforschung. Nicht für den menschlichen oder tierärztlichen Gebrauch.</div>
@@ -811,7 +866,7 @@ function vKonto(){
 $('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/t415.webp" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/t535.webp" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
  '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/t416.webp" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/t535.webp" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/t418.webp" alt=""></span>Zubehör</a>'+
  '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','t415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','t439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','t440'],['energie','Energie','z. B. MOTS-c','t417'],['aesthetik','Ästhetik','z. B. GHK-Cu','t416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
- '<div class="grp">Werkzeuge & Wissen</div><a href="#rechner" data-close>Peptid-Rechner</a><a href="#rechner" data-close>Retatrutide-Dosierung</a><a href="#start-tools" data-close>Lagerungs-Guide</a><a href="#start-tools" data-close>Peptid-Lexikon</a><a href="#start-tools" data-close>Ratgeber</a>'+
+ '<div class="grp">Werkzeuge & Wissen</div><a href="#finder" data-close>Peptid-Finder<span class="nb g">Neu</span></a><a href="#rechner" data-close>Peptid-Rechner</a><a href="#rechner" data-close>Retatrutide-Dosierung</a><a href="#start-tools" data-close>Lagerungs-Guide</a><a href="#start-tools" data-close>Peptid-Lexikon</a><a href="#start-tools" data-close>Ratgeber</a>'+
  '<div class="grp">Peptrium</div><a href="#start" data-close>Über uns</a><a href="#start" data-close>Partner-Programm</a><a href="#konto" data-close>Bestellstatus</a><a href="#start" data-close>Kontakt</a>'+
  '<div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
 /* search */
@@ -837,10 +892,10 @@ document.addEventListener('click',e=>{
 });
 /* router */
 function route(){const h=location.hash.slice(1)||'start';$('#stk').classList.remove('on');if(curS)closeS();
- if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='konto')vKonto();else if(h==='rechner'){location.hash='#p-retatrutide';return}
+ if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='konto')vKonto();else if(h==='rechner'){location.hash='#p-retatrutide';return}else if(h==='finder'){history.replaceState(null,'','#start');if(!$('.hy'))vStart();setTimeout(finder,50);return}
  else{if(!$('.hero'))vStart();const el=h.startsWith('start-')&&document.getElementById(h);if(el){el.scrollIntoView();return}}
  if(!h.startsWith('start-'))scrollTo(0,0)}
-function fx(){const st=$('#stage');if(st){requestAnimationFrame(()=>st.classList.add('go'))}
+function fx(){const of=$('#openFinder');if(of)of.onclick=finder;const fs=$('#fs');if(fs)document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>fs.scrollBy({left:+b.dataset.fs*fs.clientWidth*.8,behavior:'smooth'}));const st=$('#stage');if(st){requestAnimationFrame(()=>st.classList.add('go'))}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
  const app2=$('#app');app2.style.animation='none';void app2.offsetWidth;app2.style.animation='';
@@ -849,7 +904,7 @@ function fx(){const st=$('#stage');if(st){requestAnimationFrame(()=>st.classList
  const tr=$('#toRev');if(tr)tr.onclick=e=>{e.preventDefault();$('#revs').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 /* marquee: each card moved by rAF */
-function mqStart(row){if(row.dataset.on)return;row.dataset.on=1;const dir=+row.dataset.dir,list=dir<0?REV.slice(0,5):REV.slice(5);const W=272,G=14;let n=Math.max(list.length,Math.ceil((innerWidth+2*(W+G))/(W+G)));const cards=[];for(let i=0;i<n;i++){const r=list[i%list.length],c=document.createElement('div');c.className='rc';c.innerHTML='<div class="st">'+'★'.repeat(r[2])+'<span style="color:#3A3F46">'+'★'.repeat(5-r[2])+'</span></div><p>'+esc(r[1])+'</p><div class="who"><span class="av">'+esc(r[0][0])+'</span>'+esc(r[0])+'</div>';row.appendChild(c);cards.push(c)}
+function mqStart(row){if(row.dataset.on)return;row.dataset.on=1;const dir=+row.dataset.dir,list=dir<0?REV.slice(0,5):REV.slice(5);const W=272,G=14;let n=Math.max(list.length,Math.ceil((innerWidth+2*(W+G))/(W+G)));const cards=[];for(let i=0;i<n;i++){const r=list[i%list.length],c=document.createElement('div');c.className='rc';const tg=['Retatrutide','GHK-Cu','Retatrutide Pen','BPC-157','MOTS-c','Retatrutide','GLOW','Bac Water','Retatrutide 20 mg','GHK-Cu'][REV.indexOf(r)]||'';c.innerHTML='<span class="rtag">'+tg+'</span><div class="st">'+'★'.repeat(r[2])+'<span style="color:#3A3F46">'+'★'.repeat(5-r[2])+'</span></div><p>'+esc(r[1])+'</p><div class="who"><span class="av">'+esc(r[0][0])+'</span>'+esc(r[0])+'</div>';row.appendChild(c);cards.push(c)}
  const tot=n*(W+G);let off=0,last=performance.now(),vis=true,hold=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(row);row.addEventListener('touchstart',()=>hold=true,{passive:true});row.addEventListener('touchend',()=>hold=false);
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  (function f(t){if(!document.body.contains(row))return;const dt=Math.min(64,t-last);last=t;if(vis&&!hold&&!reduce)off+=dir*46*dt/1000;cards.forEach((c,i)=>{let x=((i*(W+G)+off)%tot+tot)%tot-(W+G);c.style.transform='translate3d('+x+'px,0,0)'});requestAnimationFrame(f)})(last)}
