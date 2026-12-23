@@ -50,7 +50,7 @@ DOOR = {  # n: (Tag, pill, l1, l2, Farbe, sub, Absatz, Info)
     22: ('Di', 'NOCH 3 TÜREN', 'Tür 22', 'ist offen.', '#F2D08A', 'Noch 3 Türen – hol dir deine Schneeflocke.', None, None),
     23: ('Mi', 'DIE VORLETZTE TÜR', 'Die vorletzte Tür', 'ist offen.', '#CFE0FF', 'Morgen ist Schluss – heute wartet Tür 23.', None, None),
     24: ('Do', 'HEILIGABEND · TÜR 24', 'Heute öffnest du', 'die letzte Tür.', '#F2D08A', 'Frohe Weihnachten! Ein letztes Mal: öffnen, freirubbeln, abholen.', None,
-         '🎆 <b style="color:#fff">Ab morgen: Neujahrs-Rabatt.</b> 25.12.–3.1. automatisch bis −20 % im Warenkorb, kein Code nötig.'),
+         '🎁 <b style="color:#fff">Ab morgen: Neujahrs-Aktion.</b> 25.12.–3.1. ab 150 € eine Flasche gratis – du suchst sie dir aus.'),
 }
 
 
@@ -66,44 +66,56 @@ def m_door(n):
     return th, rows
 
 
-def tiers(th, b=0):
-    rows = ''.join(f'<tr><td style="padding:12px 0;border-bottom:1px solid {th["line"]};font-family:{F};font-size:15px;color:{th["lt"]};text-align:left;">ab <b style="color:#fff">{a} €</b> Bestellwert</td>'
-                   f'<td align="right" style="padding:12px 0;border-bottom:1px solid {th["line"]};font-family:{F};font-size:22px;font-weight:800;color:{th["ac"]};">−{p + b} %</td></tr>'
-                   for a, p in [(99, 10), (150, 15), (200, 20)])
-    return card(EY('🎆 NEUJAHRS-RABATT' + (' · SILVESTER +5 %' if b else ''), th) + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
-                + f'<div style="font-size:12.5px;line-height:1.5;color:{th["mu"]};margin-top:10px;">Automatisch im Warenkorb – kein Code nötig. Nicht mit anderen Rabatten kombinierbar: Du bekommst immer den höheren.</div>', th, '#F2D08A')
+SMALL = 'Retatrutide&nbsp;10&nbsp;mg, <span style="white-space:nowrap">GHK-Cu 50 mg</span>, <span style="white-space:nowrap">MOTS-c 10 mg</span> oder <span style="white-space:nowrap">BPC-157</span>'
+BIG = 'Retatrutide&nbsp;20&nbsp;mg, <span style="white-space:nowrap">GHK-Cu 100 mg</span>, Cagrilintid oder GLOW'
 
 
-NJ_IMG = lambda L: scene('nl-wk6-nj.jpg', 'n-neujahr.png', L, 'Neujahrs-Rabatt')
+def gifts(th, silv=False):
+    def row(a, txt, last=False):
+        bd = '' if last else f'border-bottom:1px solid {th["line"]};'
+        return (f'<tr><td valign="top" width="92" style="padding:13px 0;{bd}font-family:{F};font-size:13px;color:{th["mu"]};text-align:left;white-space:nowrap;">ab <b style="color:#fff;font-size:17px;">{a} €</b></td>'
+                f'<td style="padding:13px 0 13px 8px;{bd}font-family:{F};font-size:14.5px;line-height:1.45;color:{th["lt"]};text-align:left;">{txt}</td></tr>')
+    if silv:
+        rows = row(150, f'<b style="color:{th["ac"]}">Nur heute die große Auswahl:</b><br>{BIG}', True)
+    else:
+        rows = row(150, f'<b style="color:#fff">Eine Flasche gratis:</b><br>{SMALL}') + row(250, f'<b style="color:{th["ac"]}">Eine große Flasche gratis:</b><br>{BIG}', True)
+    return card(EY('🎁 DEINE GRATIS-FLASCHE' + (' · SILVESTER' if silv else ''), th) + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
+                + f'<div style="font-size:12.5px;line-height:1.5;color:{th["mu"]};margin-top:10px;">Du suchst sie dir im Warenkorb aus – sie liegt automatisch für 0 € drin. Gilt bis 3.1., solange der Vorrat reicht.</div>', th, '#F2D08A')
+
+
+NJ_IMG = lambda L: scene('nl-wk6-nj.jpg', 'n-neujahr.png', L, 'Neujahrs-Aktion')
+PEN = '🖊 <b style="color:#fff">Pen-Tipp:</b> Ein Retatrutide-Pen liegt schon über 250 € – die große Flasche bekommst du als Nachfüllung gratis dazu, z. B. Retatrutide 20 mg.'
 
 
 def m_nj_start():
     th = TH['dark']; c = 'neujahr-start'; L = utm('https://peptrium.com/alle-produkte/', c)
-    rows = head('NEUJAHRS-RABATT', '🎆&nbsp; 25.12. – 3.1.', 'Bis zu −20 %', 'bis Neujahr.', '#F2D08A', 'Kein Code nötig – der Rabatt steht automatisch im Warenkorb.', NJ_IMG(L))
-    rows += R(P('Danke, dass du beim Winterkalender dabei warst. Zum Jahreswechsel gibt’s noch etwas obendrauf: <b style="color:#fff">je mehr im Warenkorb, desto mehr Rabatt</b>.', th), '24px 24px 6px', th)
-    rows += R(tiers(th), '16px 20px 6px', th)
-    rows += R(info(th, '🎆 <b style="color:#fff">Silvester (31.12.)</b> gibt’s +5 % obendrauf – also bis −25 %.'), '18px 24px 6px', th)
-    rows += R(flake_line(th, ' Gilt bis 31.1.'), '14px 24px 6px', th)
-    rows += R(btn('Jetzt shoppen →', L, th), '20px 22px 8px', th)
-    rows += R(P('Bei Vorkasse zählt der Bestelltag. Versand in 2 Werktagen, diskret verpackt.', th, 12.5, c=th['mu']), '8px 24px 28px', th)
+    rows = head('NEUJAHRS-AKTION', '🎁&nbsp; 25.12. – 3.1.', 'Such dir eine', 'Flasche aus.', '#F2D08A', 'Ab 150 € gibt’s eine Flasche gratis dazu – du wählst, welche.', NJ_IMG(L))
+    rows += R(P('Danke, dass du beim Winterkalender dabei warst. Zum Jahreswechsel legen wir noch eine Flasche obendrauf – <b style="color:#fff">und du entscheidest, welche</b>.', th), '24px 24px 6px', th)
+    rows += R(gifts(th), '16px 20px 6px', th)
+    rows += R(info(th, '🎆 <b style="color:#fff">Silvester (31.12.):</b> Nur an diesem Tag gibt’s die große Auswahl schon ab 150 €.'), '18px 24px 6px', th)
+    rows += R(info(th, PEN), '12px 24px 6px', th)
+    rows += R(btn('Jetzt aussuchen →', L, th), '20px 22px 8px', th)
+    rows += R(P('Bei Vorkasse zählt der Bestelltag. Versand in 2 Werktagen, diskret verpackt.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
+    rows += R(flake_line(th, ' Gilt bis 31.1.'), '14px 24px 28px', th)
     return th, rows
 
 
 def m_nj_silvester():
     th = TH['dark']; c = 'neujahr-silvester'; L = utm('https://peptrium.com/alle-produkte/', c)
-    rows = head('SILVESTER', '🎆&nbsp; NUR HEUTE · 31.12.', 'Nur heute:', '+5 % obendrauf.', '#F2D08A', 'Bis −25 % automatisch im Warenkorb – nur bis Mitternacht.', NJ_IMG(L))
-    rows += R(tiers(th, 5), '22px 20px 6px', th)
-    rows += R(btn('Jetzt bis −25 % sichern →', L, th), '20px 22px 8px', th)
-    rows += R(P('Ab morgen gilt wieder −10/−15/−20 % – bis 3.1.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
-    rows += R(flake_line(th, ' Gilt bis 31.1.'), '16px 24px 28px', th)
+    rows = head('SILVESTER', '🎆&nbsp; NUR HEUTE · 31.12.', 'Nur heute:', 'die große Flasche ab 150 €.', '#F2D08A', 'Statt ab 250 € – nur bis Mitternacht.', NJ_IMG(L))
+    rows += R(gifts(th, True), '22px 20px 6px', th)
+    rows += R(btn('Große Flasche sichern →', L, th), '20px 22px 8px', th)
+    rows += R(P('Ab morgen wieder: ab 150 € kleine, ab 250 € große Auswahl – bis 3.1.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
+    rows += R(info(th, PEN), '14px 24px 6px', th)
+    rows += R(P('Guten Rutsch – und danke für dieses Jahr mit dir. 🥂', th, 14, c=th['lt']), '16px 24px 28px', th)
     return th, rows
 
 
 def m_nj_letzter():
     th = TH['dark']; c = 'neujahr-letzter'; L = utm('https://peptrium.com/alle-produkte/', c)
-    rows = head('NEUJAHRS-RABATT', '⏰&nbsp; LETZTER TAG · 3.1.', 'Letzter Tag:', 'bis −20 % bis 0 Uhr.', '#F2D08A', 'Heute um 23:59 endet der Neujahrs-Rabatt.', NJ_IMG(L))
-    rows += R(tiers(th), '22px 20px 6px', th)
-    rows += R(btn('Noch schnell bestellen →', L, th), '20px 22px 8px', th)
+    rows = head('NEUJAHRS-AKTION', '⏰&nbsp; LETZTER TAG · 3.1.', 'Letzter Tag:', 'deine Gratis-Flasche.', '#F2D08A', 'Heute um 23:59 endet die Neujahrs-Aktion.', NJ_IMG(L))
+    rows += R(gifts(th), '22px 20px 6px', th)
+    rows += R(btn('Noch schnell aussuchen →', L, th), '20px 22px 8px', th)
     rows += R(P('Bei Vorkasse zählt der Bestelltag – überweisen kannst du danach.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
     rows += R(flake_line(th, ' Gilt bis 31.1.'), '16px 24px 28px', th)
     return th, rows
@@ -137,11 +149,11 @@ MAILS = {f'tuer{n}': (lambda n=n: m_door(n), s, ph, at, f'Winterkalender Tür {n
     (21, 'Noch 4 Türen – Tür 21 ist offen', 'Öffnen, freirubbeln, Schneeflocke sichern.', '2026-12-21T09:00:00Z'),
     (22, 'Noch 3 Türen ❄', 'Tür 22 wartet – nur bis 23:59.', '2026-12-22T09:00:00Z'),
     (23, 'Die vorletzte Tür ist offen', 'Morgen ist der Kalender vorbei.', '2026-12-23T09:00:00Z'),
-    (24, 'Die letzte Tür 🎄 Frohe Weihnachten!', 'Tür 24 ist offen – und ab morgen gibt’s den Neujahrs-Rabatt.', '2026-12-24T09:00:00Z')]}
+    (24, 'Die letzte Tür 🎄 Frohe Weihnachten!', 'Tür 24 ist offen – und ab morgen gibt’s eine Flasche gratis zur Wahl.', '2026-12-24T09:00:00Z')]}
 MAILS.update({
-    'nj_start': (m_nj_start, 'Bis zu −20 % bis Neujahr 🎆', 'Automatisch im Warenkorb – kein Code nötig. Bis 3.1.', '2026-12-25T09:00:00Z', 'Neujahrs-Rabatt 1 – Start (Fr 25.12. 10 Uhr)'),
-    'nj_silvester': (m_nj_silvester, 'Nur heute: +5 % obendrauf 🎆', 'Silvester-Bonus – bis −25 % automatisch, nur bis Mitternacht.', '2026-12-31T09:00:00Z', 'Neujahrs-Rabatt 2 – Silvester (Do 31.12. 10 Uhr)'),
-    'nj_letzter': (m_nj_letzter, 'Letzter Tag: Neujahrs-Rabatt endet heute', 'Bis 23:59 automatisch bis −20 % im Warenkorb.', '2027-01-03T09:00:00Z', 'Neujahrs-Rabatt 3 – Letzter Tag (So 3.1. 10 Uhr)'),
+    'nj_start': (m_nj_start, 'Neujahr: Such dir eine Flasche aus 🎁', 'Ab 150 € gratis dazu – z. B. Retatrutide 10 mg. Bis 3.1.', '2026-12-25T09:00:00Z', 'Neujahrs-Aktion 1 – Start (Fr 25.12. 10 Uhr)'),
+    'nj_silvester': (m_nj_silvester, 'Nur heute: die große Flasche schon ab 150 € 🎆', 'Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis – bis Mitternacht.', '2026-12-31T09:00:00Z', 'Neujahrs-Aktion 2 – Silvester (Do 31.12. 10 Uhr)'),
+    'nj_letzter': (m_nj_letzter, 'Letzter Tag: deine Gratis-Flasche 🎁', 'Heute bis 23:59 – ab 150 € eine Flasche gratis dazu.', '2027-01-03T09:00:00Z', 'Neujahrs-Aktion 3 – Letzter Tag (So 3.1. 10 Uhr)'),
     'januar': (m_januar, 'Dein Januar-Guthaben ist da ❄', 'Danke für deinen Winter – hier ist dein Code.', 'automation', 'Winterkalender – Januar-Guthaben (Automation)'),
 })
 SAMPLE = {'[[contact.custom_properties.wk_betrag]]': '24,80 €', '[[contact.custom_properties.wk_code]]': 'WINTER-K7P2XQ',
