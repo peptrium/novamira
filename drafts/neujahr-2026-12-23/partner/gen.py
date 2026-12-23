@@ -56,7 +56,7 @@ h1{font:800 44px/1.02 Sora;letter-spacing:-.04em;margin-top:12px}
 <div class="sec"><h2>DIE AKTION</h2><div class="ph">
 <div class="c"><div class="n gold">ab 150 €</div><b>Eine Flasche gratis</b><span>Retatrutide 10 mg, GHK-Cu 50 mg, MOTS-c 10 mg oder BPC-157</span></div>
 <div class="c hot"><div class="n gold">ab 250 €</div><b>Eine große Flasche gratis</b><span>Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW</span></div></div>
-<div class="note">Der Kunde wählt die Flasche im Warenkorb aus, sie liegt automatisch für 0 € drin. <b>Kein extra Code nötig.</b><br>🎆 <b>Silvester (31.12.):</b> nur an diesem Tag gibt es die große Auswahl schon ab 150 €.<br>🖊 Ein Retatrutide-Pen liegt über 250 € – da gibt es die große Flasche als Nachfüllung dazu.</div></div>
+<div class="note">Der Kunde wählt die Flasche im Warenkorb aus, sie liegt automatisch für 0 € drin. <b>Kein extra Code nötig.</b><br>🎆 <b>Silvester (31.12.):</b> nur an diesem Tag gibt es die große Auswahl schon ab 150 €.<br>🖊 <b>Pens:</b> Ein Retatrutide-Pen liegt über 250 € – dazu gibt es eine große Flasche nach Wahl gratis und das Injektionskit mit Pen-Nadeln.</div></div>
 <div class="sec"><h2>FÜR DICH</h2><div class="li">
 <div><i>1</i><span><b>+5 % Provision</b> auf jede Bestellung vom 25.12. bis 3.1. – mit deinem Code oder über deinen Link.</span></div>
 <div><i>2</i><span><b>Dein Code lohnt sich doppelt:</b> deine Follower bekommen <b>−10 % UND die Gratis-Flasche</b>. Die 150-€-Grenze zählt <b>vor</b> deinem Rabatt – z. B. Retatrutide 20 mg + Bac Water (159,80 €) mit deinem Code = 143,82 € und trotzdem Flasche gratis.</span></div>
