@@ -1281,6 +1281,7 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 @media(min-width:900px){.hvis{--bw:118px;--bx:72px;--by:30px}}
 @media(prefers-reduced-motion:reduce){.hvis .rg,.hvis .spk,.btl .sweep,.hvis .flr{animation:none}}
 /* v41 Bundle-Bild ganz zeigen */
+.bxl em.bxg{color:var(--ok);font-weight:700}
 .bxi{background:#FEFEFE!important}.bxi img{object-fit:contain!important}
 </style>
 </head>
@@ -1881,12 +1882,12 @@ function prodClean(p){if(!isCl()||$('.c-bbx'))return;const cta=$('#addB');if(!ct
 function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">Mit einem Tipp.</span></h2></div></div><div class="bx rv" id="bx"></div></div></section>`}
 function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
  const nm=x=>x.replace('Retatrutide Starter-Set','Starter-Set').replace('Pen-Set Retatrutide','Pen-Set').replace(' Komplett-Set','-Set');
- const desc=['Peptid, Bac Water und Spritzen – alles, was du zum Anmischen brauchst.','Fertig gemischt mit Dosiszähler – plus passende Pen Nadeln.','GHK-Cu mit Bac Water und Spritzen in einer Bestellung.','BPC-157 mit Bac Water und Spritzen in einer Bestellung.'];
+ const desc=['Peptid, Bac Water, Spritzen und Alkoholtupfer – alles, was du zum Anmischen brauchst.','Fertig gemischt mit Dosiszähler – plus passende Pen Nadeln.','GHK-Cu mit Bac Water, Spritzen und Alkoholtupfern in einer Bestellung.','BPC-157 mit Bac Water, Spritzen und Alkoholtupfern in einer Bestellung.'];
  const draw=()=>{const s=SETS[k];const ids=s[2].slice();const mp=findV(ids[0])[0];ids[0]=sel[k]||ids[0];const items=ids.map(id=>findV(id));const sum=items.reduce((a,x)=>a+x[1].p,0);
   el.innerHTML='<div class="bxt" role="tablist">'+SETS.map((x,i)=>'<button role="tab" data-bk="'+i+'" class="'+(i===k?'on':'')+'">'+esc(nm(x[0]))+'</button>').join('')+'</div>'
   +'<div class="bxc"><div class="bxi"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bxb"><h3>'+esc(s[0])+'</h3><p class="bxd">'+desc[k]+'</p>'
   +(mp.v.length>1?'<div class="bxv"><span>Größe</span>'+mp.v.map(v=>'<button data-bv="'+v.id+'" class="'+(v.id===ids[0]?'on':'')+'">'+esc(v.l)+'</button>').join('')+'</div>':'')
-  +'<ul class="bxl">'+items.map(([p,v])=>'<li><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><small>'+esc(v.l)+'</small></span><em>'+eur(v.p)+'</em></li>').join('')+'</ul>'
+  +'<ul class="bxl">'+items.map(([p,v])=>'<li><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><small>'+esc(v.l)+'</small></span><em>'+eur(v.p)+'</em></li>').join('')+(s[1]!=='b-pen'?'<li><img src="img/tupfer.webp" alt=""><span><b>Alkoholtupfer</b><small>10 Stück · im Set</small></span><em class="bxg">Gratis</em></li>':'')+'</ul>'
   +'<div class="bxs"><span>Zusammen</span><b>'+eur(sum)+'</b></div><p class="bxf">'+(sum>=FREE?ico.check+' Gratisversand inklusive':ico.truck+' Noch '+eur(FREE-sum)+' bis Gratisversand')+'</p>'
   +'<button class="btn" data-set="'+ids.join(',')+'">'+ico.plus+' Set in den Warenkorb</button></div></div>'};
  el.onclick=e=>{const a=e.target.closest('[data-bk]');if(a){k=+a.dataset.bk;draw();return}const b=e.target.closest('[data-bv]');if(b){sel[k]=+b.dataset.bv;draw()}};draw()}
