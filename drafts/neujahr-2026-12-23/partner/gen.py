@@ -50,28 +50,26 @@ h1{font:800 44px/1.02 Sora;letter-spacing:-.04em;margin-top:12px}
 .ex .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #E5E6E8;font:500 14px Inter}.ex .r:last-child{border:0}.ex .r b{font:800 16px Sora;white-space:nowrap}
 .tl .r{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .tl .r span{font:700 13px Inter}.tl .r div{font:400 13.5px/1.45 Inter;color:#D0D2E6}
+.st{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}.st div{border-radius:12px;background:#15172A;border:1px solid rgba(255,255,255,.07);padding:10px 4px;text-align:center}.st b{display:block;font:800 20px/1 Sora}.st span{display:block;font:600 12px Inter;color:#F2D08A;margin-top:5px}.st .mx{background:linear-gradient(160deg,#3A3160,#16182C);border-color:rgba(242,208,138,.5)}
 .ft{padding:30px 32px 36px;font:400 12px/1.5 Inter;color:#7A7D96}
 </style></head><body>
-<div class="hd"><div class="lg"><img src="logo.png">Peptrium · Partner</div><div class="ey">NEUJAHR · 25.12. – 3.1.</div><h1>Eine Flasche gratis –<br><span class="gold">du suchst sie aus.</span></h1><div class="sub">Alles für deine Posts zwischen den Jahren – auf einen Blick.</div></div>
+<div class="hd"><div class="lg"><img src="logo.png">Peptrium · Partner</div><div class="ey">NEUJAHR · 25.12. – 3.1.</div><h1>Eine Flasche gratis –<br><span class="gold">du suchst sie aus.</span></h1><div class="sub">Alles zur Aktion und zu deinem Bonus – auf einen Blick.</div></div>
 <div class="sec"><h2>DIE AKTION</h2><div class="ph">
 <div class="c"><div class="n gold">ab 150 €</div><b>Eine Flasche gratis</b><span>Retatrutide 10 mg, GHK-Cu 50 mg, MOTS-c 10 mg oder BPC-157</span></div>
 <div class="c hot"><div class="n gold">ab 250 €</div><b>Eine große Flasche gratis</b><span>Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW</span></div></div>
 <div class="note">Der Kunde wählt die Flasche im Warenkorb aus, sie liegt automatisch für 0 € drin. <b>Kein extra Code nötig.</b><br>🎆 <b>Silvester (31.12.):</b> nur an diesem Tag gibt es die große Auswahl schon ab 150 €.<br>🖊 <b>Pens: −15 % für alle</b>, automatisch im Warenkorb (Pens zählen nicht für die Gratis-Flasche).</div></div>
-<div class="sec"><h2>FÜR DICH</h2><div class="li">
-<div><i>1</i><span><b>+5 % Provision</b> auf jede Bestellung vom 25.12. bis 3.1. – mit deinem Code oder über deinen Link.</span></div>
+<div class="sec"><h2>FÜR DICH · BONUS-STAFFEL LÄUFT WEITER</h2>
+<div class="st"><div><b>5</b><span>+5 %</span></div><div><b>7</b><span>+6 %</span></div><div><b>9</b><span>+7 %</span></div><div><b>11</b><span>+8 %</span></div><div><b>13</b><span>+9 %</span></div><div class="mx"><b>15</b><span>+10 %</span></div></div>
+<div class="note" style="margin-bottom:14px">Bestellungen über dich → <b>bis zu +10 % Provision</b>. Es zählen alle bezahlten Bestellungen vom <b>13.12. bis 3.1.</b> – deine Bestellungen aus der Winteraktion sind schon mitgezählt. Der Bonus gilt <b>rückwirkend für alle</b> Bestellungen im Zeitraum.</div>
+<div class="li">
+<div><i>1</i><span><b>Jede Bestellung zählt</b> – mit deinem Code oder über deinen Link, mit voller Provision.</span></div>
 <div><i>2</i><span><b>Dein Code = 5 € extra:</b> deine Follower bekommen mit deinem Code <b>5 € Nachlass auf die ganze Bestellung</b> – zusätzlich zur Gratis-Flasche bzw. den −15 % auf Pens. Die 150-€-Grenze zählt <b>vor</b> den 5 €.</span></div>
 <div><i>3</i><span>Über deinen Link genauso: 5 € Nachlass automatisch, die Bestellung landet bei dir.</span></div></div></div>
-<div class="sec"><h2>BEISPIEL BEI 20 % + 5 % BONUS</h2><div class="ex">
-<div class="r"><span>Retatrutide 20 mg + Bac Water · 154,80 € + Gratis-Flasche</span><b>38,70 €</b></div>
-<div class="r"><span>2× Retatrutide 20 mg · 294,80 € + große Flasche</span><b>73,70 €</b></div>
-<div class="r"><span>Pen Retatrutide 20 mg · 220,17 € (−15 % −5 €)</span><b>55,04 €</b></div></div></div>
-<div class="sec tl"><h2>WANN WAS POSTEN</h2>
-<div class="r"><span>Fr 25.12.</span><div>Story 1 · „1 Flasche gratis – du suchst sie dir aus“</div></div>
-<div class="r"><span>So 27.12.</span><div>Story 1 nochmal (Erinnerung)</div></div>
-<div class="r"><span>Do 31.12.</span><div>Story 2 · Silvester: große Flasche ab 150 €</div></div>
-<div class="r"><span>So 3.1.</span><div>Story 3 · Letzter Tag, 23:59</div></div></div>
-<div class="sec"><div class="note"><b>TikTok:</b> keine Wirkstoffnamen nennen oder zeigen. Die Story-Vorlagen deuten die Namen nur an. Bitte deinen Code auf „DEIN CODE“ schreiben.</div></div>
-<div class="ft">Fragen? Schreib uns direkt. · Alle Produkte ausschließlich für Laborforschungszwecke.</div>
+<div class="sec"><h2>BEISPIEL · 20 % BASIS</h2><div class="ex">
+<div class="r"><span>9 Bestellungen im Zeitraum</span><b>27 % auf alle 9</b></div>
+<div class="r"><span>15 Bestellungen im Zeitraum</span><b>30 % auf alle 15</b></div>
+<div class="r"><span>z. B. 15 × 200 € Bestellwert</span><b>+300 € extra</b></div></div></div>
+<div class="ft">Zählen: bezahlte Bestellungen ab 50 €. Stornos, Doppelbestellungen und eigene Bestellungen zählen nicht. Der Bonus wird mit der normalen Provision gutgeschrieben.<br><br>Fragen? Schreib uns direkt. · Alle Produkte ausschließlich für Laborforschungszwecke.</div>
 </body></html>'''
 open('info.html', 'w').write(INFO)
 print('ok')
