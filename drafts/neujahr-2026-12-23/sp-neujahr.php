@@ -216,6 +216,10 @@ add_filter('woocommerce_coupon_get_discount_amount', function ($d, $dis, $ci, $s
     if (!sp_nj_state() || !$coupon->get_meta('_sp_affiliate_id')) return $d;
     return 0;
 }, 50, 5);
+add_filter('woocommerce_coupon_message', function ($msg, $code, $coupon) {
+    if ($code !== WC_Coupon::WC_COUPON_SUCCESS || !$coupon || !sp_nj_state() || !$coupon->get_meta('_sp_affiliate_id')) return $msg;
+    return strtoupper($coupon->get_code()) . ' gespeichert ✓ – zur Neujahrs-Aktion gibt’s damit ' . (int) sp_nj_opt()['partner_eur'] . ' € Nachlass auf deine Bestellung 🎆';
+}, 80, 3);
 add_action('woocommerce_cart_calculate_fees', function ($cart) {
     if (!sp_nj_state()) return;
     $fees = $cart->fees_api()->get_fees(); $ref = false;
