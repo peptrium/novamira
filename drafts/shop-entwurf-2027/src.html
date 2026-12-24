@@ -1286,39 +1286,44 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 /* v46 Footer ohne Logo oben */
 footer .w>.cols:first-child{margin-top:0}
 
-/* Hand-Szene (v47) */
-.hnd{background:#F6F5F1;color:#0D0F12;padding:44px 0 0;overflow:hidden;position:relative}
+/* Hand-Szene (v52) */
+.hnd{background:#F6F5F1;color:#0D0F12;padding:40px 0 0;overflow:hidden;position:relative}
 .hnd .w{display:block}
+.hnd .htx{position:relative;z-index:2}
 .hnd .ey5{color:#6A6860}
-.hnd h2{font-size:clamp(28px,7.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px}
-.hnd h2 em{font-style:normal;background:linear-gradient(100deg,#6b7077 0%,#0D0F12 40%,#8a9099 60%,#0D0F12 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hndt 6s ease-in-out infinite}
-@keyframes hndt{50%{background-position:100% 0}}
-.hnd p{color:#4b4a45;font-size:16px;line-height:1.55;margin:0 0 16px;max-width:460px}
-.hnd ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
-.hnd li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:500}
-.hnd li i{width:22px;height:22px;border-radius:50%;background:#0D0F12;color:#fff;display:grid;place-items:center;flex:none}
-.hnd li i svg{width:12px;height:12px}
-.hnd .btn{max-width:300px}
-.hsc{position:relative;width:100vw;max-width:560px;margin:22px 0 0 calc(50% - 50vw);aspect-ratio:1122/1402}
-@media(min-width:560px){.hsc{margin-left:auto;margin-right:calc(50% - 50vw)}}
-.hsc .hglow{position:absolute;left:12%;right:12%;top:6%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));}
-@keyframes hglw{50%{opacity:.55;transform:scale(1.06)}}
-.hsc{overflow:hidden}
+.hnd h2{font-size:clamp(32px,8.6vw,48px);line-height:1.04;letter-spacing:-.025em;margin:8px 0 10px}
+.hnd p{color:#4b4a45;font-size:15.5px;line-height:1.55;margin:0;max-width:440px}
+.hnd ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.hnd li{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.7);border:1px solid #E6E3DC;border-radius:14px;padding:9px 12px;max-width:290px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hnd li i{width:30px;height:30px;border-radius:9px;background:#0D0F12;color:#fff;display:grid;place-items:center;flex:none}
+.hnd li i svg{width:15px;height:15px}
+.hnd li span{display:flex;flex-direction:column;font-size:12.5px;color:#6A6860;line-height:1.3}
+.hnd li b{font-size:14px;color:#0D0F12;font-weight:600}
+.hcta{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.hcta .btn{max-width:300px}
+.hlk{font-size:14px;font-weight:600;color:#0D0F12;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#B9B5AC}
+.hsc{position:relative;width:100vw;max-width:560px;margin:8px 0 0 calc(50% - 50vw);aspect-ratio:1122/1402;overflow:hidden}
+.hsc .hglow{position:absolute;left:12%;right:12%;top:6%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
 .hsc .hfl{position:absolute;inset:0;transform:scale(1.1);transform-origin:60% 60%;will-change:transform}
 .hsc .hfx{position:absolute;inset:0;animation:hflo 7s ease-in-out infinite}
 @keyframes hflo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hsc .hgl{position:absolute;inset:-20% -40%;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(104deg,rgba(255,255,255,0) 41%,rgba(255,252,240,.6) 50%,rgba(255,255,255,0) 59%);animation:hgls 8s cubic-bezier(.45,.05,.55,.95) infinite}
 @keyframes hgls{0%,52%{transform:translateX(-46%)}100%{transform:translateX(46%)}}
-.hsc .hsp{position:absolute;width:16px;height:16px;pointer-events:none;opacity:0;animation:hspk 5.2s ease-in-out infinite}
-.hsc .hsp:before,.hsc .hsp:after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%);box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
-.hsc .hsp:before{width:2px;height:16px}.hsc .hsp:after{width:16px;height:2px}
-.hsc .hsp.a{left:54%;top:23%;animation-delay:2.2s}.hsc .hsp.b{left:41%;top:55%;animation-delay:2.9s;transform:scale(.7)}
-@keyframes hspk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}8%{opacity:1;transform:scale(1) rotate(45deg)}18%{opacity:0;transform:scale(.4) rotate(90deg)}}
-.hsc .hsh{position:absolute;left:22%;right:22%;bottom:-2%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,55,45,.22),transparent);animation:hshd 6s ease-in-out infinite}
-@keyframes hshd{50%{transform:scaleX(.86);opacity:.7}}
+/* Handy: Punkte liegen links neben der Flasche im Bild, Hand kommt früh */
+@media(max-width:899px){
+ .hnd ul{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+ .hnd li{padding:3px 9px 3px 3px;gap:5px;border-radius:99px;max-width:none}
+ .hnd li i{width:22px;height:22px;border-radius:50%}
+ .hnd li i svg{width:12px;height:12px}
+ .hnd li b{font-size:12px;letter-spacing:-.01em}.hnd li span{font-size:0;line-height:0}.hnd li span b{line-height:1.2}
+ .hcta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+ .hcta .btn{display:none}
+ .hsc{margin-top:-56px}
+}
+@media(min-width:560px){.hsc{margin-left:auto;margin-right:calc(50% - 50vw)}}
 @media(min-width:900px){.hnd{padding:0;min-height:min(760px,62vw)}.hnd .htx{width:46%;padding:96px 0}.hsc{position:absolute;right:0;bottom:0;top:0;height:100%;width:auto;max-width:none;margin:0}}
-@media(prefers-reduced-motion:reduce){.hsc *,.hnd h2 em{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hsc *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1485,13 +1490,13 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
   </div>
  </section>
 
+ <section class="band bsx"><div class="w"><div class="sh rv"><div><div class="ey5">Gerade beliebt</div><h2 style="margin-top:6px">Bestseller</h2></div><a href="#shop">Alle Produkte</a></div><div class="grid">${[65,393,68,1051].map(id=>card(byId(id))).join('')}</div></div></section>
  <section class="hnd" id="start-hand"><div class="w">
-  <div class="htx rv"><div class="ey5">Sorgfältig abgefüllt</div><h2>Jede Flasche. <em>Mit Sorgfalt.</em></h2><p>Lyophilisiert, versiegelt und neutral verpackt – so kommt jede Flasche bei dir an. In 2 Werktagen aus Deutschland.</p>
-  <ul><li><i>${ico.check}</i>HPLC &amp; LC-MS geprüft</li><li><i>${ico.check}</i>Versiegelt und neutral verpackt</li><li><i>${ico.check}</i>In 2 Werktagen bei dir</li></ul>
-  <a class="btn" href="#p-retatrutide">Retatrutide ansehen</a></div>
+  <div class="htx rv"><div class="ey5">Retatrutide 10 mg</div><h2>So kommt sie<br>bei dir an.</h2><p>Gefriergetrocknet in der versiegelten Glasflasche – angemischt wird erst im Labor, mit Bac Water.</p>
+  <ul><li><i>${ico.snow}</i><span><b>Als Pulver</b>gekühlt lange haltbar</span></li><li><i>${ico.lock}</i><span><b>Versiegelt</b>Gummistopfen und Kappe</span></li><li><i>${ico.calc}</i><span><b>Mit Bac Water</b>selbst anmischen</span></li></ul>
+  <div class="hcta"><a class="btn" href="#p-retatrutide">Retatrutide ansehen</a><a class="hlk" href="#rechner">Wie viel Bac Water? Zum Rechner →</a></div></div>
   <div class="hsc rv"><div class="hglow"></div><div class="hfl"><div class="hfx"><img src="img/hand-hell3.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i></div></div></div>
  </div></section>
- <section class="band bsx"><div class="w"><div class="sh rv"><div><div class="ey5">Gerade beliebt</div><h2 style="margin-top:6px">Bestseller</h2></div><a href="#shop">Alle Produkte</a></div><div class="grid">${[65,393,68,1051].map(id=>card(byId(id))).join('')}</div></div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
   <div class="wwl rv"><i class="wa">→</i><div class="wwin"><div class="wtr"><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span></div></div></div>
   <div class="bl2 rv">${CATS.map(c=>'<a href="#k-'+c[0]+'"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+CICO[c[0]]+'</svg></span><span><b>'+c[1].replace(/ &.*| und .*/,'')+'</b><small>'+(n=>n+(n===1?' Produkt':' Produkte'))(c[0]==='pens'?P.filter(p=>p.pen).length:P.filter(p=>inCat(p,c[0])).length)+'</small></span><i>→</i></a>').join('')}</div></div></section>
