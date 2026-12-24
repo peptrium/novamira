@@ -13,14 +13,26 @@ if not os.path.exists(MP):
     Image.fromarray(a).save(MP)
 M=Image.open(MP).convert('L');BB=M.getbbox()
 def bac(path):
+    # Klare Flüssigkeit: unten Glas-Struktur aus der Schulter statt Pulver, Füllstand mit Meniskus in der Schulter
     a=np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
-    y0,y1,x0,x1=1054,1130,392,731
-    t=np.abs(np.linspace(-1,1,x1-x0))
-    row=230-34*t**5
-    for y in range(y0,y1):
-        k=(y-y0)/(y1-y0);a[y,x0:x1]=np.stack([row-3-6*k,row-1-4*k,row+2-2*k],-1)
-    a[y0:y0+3,x0:x1]=np.minimum(255,a[y0:y0+3,x0:x1]+20);a[y0+3:y0+5,x0:x1]-=18
-    im=Image.fromarray(a.clip(0,255).astype(np.uint8));r=im.crop((x0-2,y0-2,x1+2,y1+2)).filter(ImageFilter.GaussianBlur(1.1));im.paste(r,(x0-2,y0-2));im.save(path,quality=93)
+    mk=np.asarray(M).astype(np.float32)/255
+    T=a[555:628,392:731].copy()
+    y0,y1,x0,x1=1050,1132,392,731
+    Ti=np.asarray(Image.fromarray(T.clip(0,255).astype(np.uint8)).resize((x1-x0,y1-y0),Image.LANCZOS)).astype(np.float32)
+    t=np.abs(np.linspace(-1,1,x1-x0))[None,:,None]
+    Ti=Ti*np.array([.95,.975,1.0])-18*t**3+np.array([-2,0,4])
+    k=np.ones((y1-y0,1,1));k[:4,0,0]=np.linspace(0,1,4);k[-4:,0,0]=np.linspace(1,0,4)
+    a[y0:y1,x0:x1]=a[y0:y1,x0:x1]*(1-k)+Ti*k
+    # Füllstand in der Schulter
+    L=596;yb=632;xs=np.arange(330,800)
+    for y in range(L,yb):
+        row=a[y,330:800];m=mk[y,330:800][:,None]
+        tt=np.abs(np.linspace(-1,1,len(xs)))[:,None]
+        liq=row*np.array([.88,.92,.965])-16*tt**3
+        a[y,330:800]=row*(1-m)+liq*m
+    for dy,v in [(-2,10),(-1,26),(0,44),(1,30),(2,-20),(3,-26),(4,-14),(5,-6)]:
+        y=L+dy;m=mk[y,330:800][:,None];a[y,330:800]+=v*m
+    im=Image.fromarray(a.clip(0,255).astype(np.uint8));r=im.crop((x0-2,y0-2,x1+2,y1+2)).filter(ImageFilter.GaussianBlur(.6));im.paste(r,(x0-2,y0-2));im.save(path,quality=93)
 for key,n,mg in L:
     full='foto/'+n.replace(' + ','_').replace(' ','_')+'_'+mg.replace(' ','')+'.jpg'
     render(n,mg,full)
