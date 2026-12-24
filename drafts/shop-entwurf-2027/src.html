@@ -1301,10 +1301,10 @@ footer .w>.cols:first-child{margin-top:0}
 .hnd .btn{max-width:300px}
 .hsc{position:relative;width:100vw;max-width:560px;margin:22px 0 0 calc(50% - 50vw);aspect-ratio:1122/1402}
 @media(min-width:560px){.hsc{margin-left:auto;margin-right:calc(50% - 50vw)}}
-.hsc .hglow{position:absolute;left:12%;right:12%;top:6%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:hglw 5s ease-in-out infinite}
+.hsc .hglow{position:absolute;left:12%;right:12%;top:6%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));}
 @keyframes hglw{50%{opacity:.55;transform:scale(1.06)}}
-.hsc .hfl{position:absolute;inset:0}
-@keyframes hflo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-.6deg)}}
+.hsc .hfl{position:absolute;inset:0;transform-origin:100% 100%;animation:hflo 6s ease-in-out infinite;will-change:transform}
+@keyframes hflo{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hsc .hgl{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(img/hand-vmask.png) center/100% 100% no-repeat;mask:url(img/hand-vmask.png) center/100% 100% no-repeat}
 .hsc .hgl:before{content:"";position:absolute;top:-10%;bottom:-10%;left:-30%;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8) 50%,rgba(255,255,255,0));transform:skewX(-16deg);filter:blur(2px);animation:hgls 5.2s cubic-bezier(.5,0,.3,1) infinite}
@@ -1488,7 +1488,7 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
   <div class="htx rv"><div class="ey5">Sorgfältig abgefüllt</div><h2>Jede Flasche. <em>Mit Sorgfalt.</em></h2><p>Lyophilisiert, versiegelt und neutral verpackt – so kommt jede Flasche bei dir an. In 2 Werktagen aus Deutschland.</p>
   <ul><li><i>${ico.check}</i>HPLC &amp; LC-MS geprüft</li><li><i>${ico.check}</i>Versiegelt und neutral verpackt</li><li><i>${ico.check}</i>In 2 Werktagen bei dir</li></ul>
   <a class="btn" href="#p-retatrutide">Retatrutide ansehen</a></div>
-  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><img src="img/hand-hell3.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i><i class="hsp a"></i><i class="hsp b"></i></div></div>
+  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><img src="img/hand-hell3.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i></div></div>
  </div></section>
  <section class="band bsx"><div class="w"><div class="sh rv"><div><div class="ey5">Gerade beliebt</div><h2 style="margin-top:6px">Bestseller</h2></div><a href="#shop">Alle Produkte</a></div><div class="grid">${[65,393,68,1051].map(id=>card(byId(id))).join('')}</div></div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
