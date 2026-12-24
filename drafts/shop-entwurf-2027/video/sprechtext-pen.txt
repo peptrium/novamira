@@ -1,0 +1,12 @@
+Pen-Video – Sprechtext für ElevenLabs (gleiche Stimme wie beim Vertrauensvideo), Länge ca. 28–30 s
+
+[0–4 s]   Ein Pen. Schon fertig gelöst.
+[4–9 s]   Kappe ab – in der Glaspatrone ist das Peptid bereits gelöst. Kein Anmischen, kein Aufziehen.
+[9–14 s]  Am Drehknopf einstellen, im Fenster ablesen. Bis sechzig Einheiten.
+[14–18 s] Jeder Pen wird erst nach deiner Bestellung frisch befüllt.
+[18–23 s] Retatrutide, GHK-Cu oder MOTS-c – in mehreren Größen.
+[23–27 s] Die passenden Pen Nadeln gibt's direkt dazu.
+[27–30 s] Peptrium. Fertig gelöst. Frisch befüllt.
+
+Als EINE MP3 erzeugen und schicken (Dateiname egal). Ich lege sie als video/stimme-pen.mp3 ab,
+passe die Szenen auf die Stimme an und rendere neu (render_pen.js mischt sie automatisch dazu).

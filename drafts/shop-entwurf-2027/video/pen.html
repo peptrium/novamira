@@ -12,48 +12,51 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 .ey{font-size:20px;letter-spacing:.22em;color:#AEB4BB;font-weight:600}
 .sub{font-size:26px;line-height:1.4;color:#C9CDD2}
 .st>.pw{left:0;right:0;top:0;bottom:0;z-index:1}
-.cam{position:absolute;left:0;top:0;width:718px;height:319px;transform-origin:0 0;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}
-.cam img{width:718px;height:319px;display:block}
-.swp{position:absolute;inset:0;-webkit-mask:url(pen/p535.png) 0 0/100% 100%;mask:url(pen/p535.png) 0 0/100% 100%;overflow:hidden}
+.rot{position:absolute;left:-40px;top:580px;width:800px;height:120px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}.cz{position:absolute;inset:0}
+.cz img{position:absolute;left:0;top:0;width:800px;height:120px;display:block}.cz .cap{transform-origin:0 50%}
+.swp{position:absolute;inset:0;-webkit-mask:url(pen/pen2-offen.webp) 0 0/100% 100%;mask:url(pen/pen2-offen.webp) 0 0/100% 100%;overflow:hidden}
 .swp:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);mix-blend-mode:soft-light}
 .call{display:flex;align-items:center;gap:0;width:auto}
 .call .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #0D0F12;box-shadow:0 0 0 8px rgba(255,255,255,.35),0 0 18px rgba(0,0,0,.6);flex:none}
 .call .ln{height:3px;box-shadow:0 0 0 1px rgba(13,15,18,.7);background:linear-gradient(90deg,#fff,rgba(255,255,255,.3));flex:none}.call.r .ln{background:linear-gradient(270deg,#fff,rgba(255,255,255,.3))}
 .call span{background:rgba(13,15,18,.78);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 18px;font-size:22px;color:#C9CDD2;backdrop-filter:blur(8px)}
 .call span b{display:block;color:#fff;font-size:26px;margin-bottom:2px}
+.lab{width:auto;right:auto!important;background:rgba(13,15,18,.8);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 20px;font-size:22px;color:#C9CDD2;backdrop-filter:blur(8px)}.lab b{display:block;color:#fff;font-size:28px;margin-bottom:2px}
 .rip{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid #fff;z-index:4}
 .stp{display:flex;flex-direction:column;align-items:center;gap:14px;width:170px;right:auto!important}
 .stp:nth-of-type(n){}
 .stp b{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
 .stp svg{width:44px;height:44px}.stp span{font-size:24px;font-weight:600}
 .stl{top:807px;left:145px!important;right:145px!important;height:3px;background:rgba(255,255,255,.15);z-index:2!important}.stl i{display:block;height:100%;background:#fff}
-.pn{display:flex;align-items:center;gap:20px}.pn img{width:360px;flex:none;filter:drop-shadow(0 24px 24px rgba(0,0,0,.7))}
-.pn b{display:block;font-size:32px;margin-bottom:10px}.pn span{display:flex;flex-wrap:wrap;gap:8px}
-.pn u{text-decoration:none;font-size:20px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 14px;color:#E6E9EC}
-.nd{height:420px}.nd .np{position:absolute;left:-30px;top:0;width:540px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
-.nd .nn{position:absolute;right:-10px;top:220px;width:300px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
+.pn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px 28px}
+.pn b{display:block;font-size:36px;margin-bottom:14px}.pn span{display:flex;flex-wrap:wrap;gap:8px}
+.pn u{text-decoration:none;font-size:22px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 14px;color:#E6E9EC}
+.nd{height:420px}.nd .np{position:absolute;left:-60px;top:60px;width:720px;transform:rotate(-14deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
+.nd .nn{position:absolute;right:-10px;top:200px;width:280px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
 .end{text-align:center}.end img{width:170px;display:block;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .end .wm{font-size:44px;font-weight:700;letter-spacing:.32em;margin-top:18px;padding-left:.32em}
 .end .ln2{height:2px;margin:30px 60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)}
 .end .tg{font-size:30px;font-weight:600}.end .cta{display:inline-block;margin-top:34px;background:#fff;color:#0A0C0F;font-size:28px;font-weight:700;border-radius:40px;padding:20px 40px}
 .end .ft{margin-top:28px;font-size:20px;color:#6B727B}
 .vig{position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 45%,transparent 60%,rgba(0,0,0,.6));pointer-events:none;z-index:5}
-@keyframes cam{0.000%{transform:translate(108.7px,1388.0px) scale(0.700)}0.667%{transform:translate(108.7px,1388.0px) scale(0.700)}4.667%{transform:translate(51.3px,622.4px) scale(0.860)}11.333%{transform:translate(36.9px,601.0px) scale(0.900)}14.667%{transform:translate(-72.5px,219.5px) scale(2.300)}28.667%{transform:translate(-123.3px,196.5px) scale(2.450)}32.000%{transform:translate(-1014.0px,504.0px) scale(2.400)}45.333%{transform:translate(-1140.0px,503.2px) scale(2.550)}48.667%{transform:translate(80.0px,375.2px) scale(0.780)}60.667%{transform:translate(80.0px,375.2px) scale(0.780)}62.667%{transform:translate(80.0px,375.2px) scale(0.780)}100.000%{transform:translate(80.0px,375.2px) scale(0.780)}}
+@keyframes rot{0.000%{transform:translateY(900px) rotate(-38deg)}0.667%{transform:translateY(900px) rotate(-38deg)}5.000%{transform:translateY(0px) rotate(-38deg)}12.667%{transform:translateY(0px) rotate(-34deg)}14.667%{transform:translateY(0px) rotate(-24deg)}17.333%{transform:translateY(0px) rotate(-10deg)}30.667%{transform:translateY(0px) rotate(-8deg)}33.333%{transform:translateY(0px) rotate(-6deg)}46.667%{transform:translateY(0px) rotate(-5deg)}49.667%{transform:translateY(-150px) rotate(-28deg)}61.333%{transform:translateY(-150px) rotate(-28deg)}100.000%{transform:translateY(-150px) rotate(-28deg)}}
+@keyframes cz{0.000%{transform-origin:50% 50%;transform:scale(1.120)}12.667%{transform-origin:50% 50%;transform:scale(1.080)}15.333%{transform-origin:40% 50%;transform:scale(1.200)}18.000%{transform-origin:24% 52%;transform:scale(2.700)}30.667%{transform-origin:27% 52%;transform:scale(2.850)}33.667%{transform-origin:80% 52%;transform:scale(2.600)}46.667%{transform-origin:82% 52%;transform:scale(2.750)}49.667%{transform-origin:50% 50%;transform:scale(0.720)}100.000%{transform-origin:50% 50%;transform:scale(0.720)}}
+@keyframes cap{0.000%{transform:none;opacity:1}12.333%{transform:none;opacity:1}15.000%{transform:translateX(-42%) translateY(-6%) rotate(-4deg);opacity:1}17.000%{transform:translateX(-70%) translateY(-10%) rotate(-8deg);opacity:0}100.000%{transform:translateX(-70%);opacity:0}}
 @keyframes penfade{0.000%{opacity:0}0.667%{opacity:0}3.000%{opacity:1}60.667%{opacity:1}62.333%{opacity:0}100.000%{opacity:0}}
-@keyframes sweep{0.000%{transform:translateX(-120%)}4.000%{transform:translateX(-120%)}8.667%{transform:translateX(120%)}100.000%{transform:translateX(120%)}}
-@keyframes k1{0.000%{opacity:0;transform:translateY(24px) scale(1)}1.000%{opacity:0;transform:translateY(24px) scale(1)}2.500%{opacity:1;transform:none}10.833%{opacity:1;transform:none}12.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k2{0.000%{opacity:0;transform:translateY(24px) scale(1)}1.333%{opacity:0;transform:translateY(24px) scale(1)}2.833%{opacity:1;transform:none}10.833%{opacity:1;transform:none}12.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k3{0.000%{opacity:0;transform:translateY(24px) scale(1)}12.667%{opacity:0;transform:translateY(24px) scale(1)}14.167%{opacity:1;transform:none}29.500%{opacity:1;transform:none}30.667%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k4{0.000%{opacity:0;transform:translateY(24px) scale(1)}13.000%{opacity:0;transform:translateY(24px) scale(1)}14.500%{opacity:1;transform:none}29.500%{opacity:1;transform:none}30.667%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k5{0.000%{opacity:0;transform:translateY(10px) scale(1)}16.667%{opacity:0;transform:translateY(10px) scale(1)}18.167%{opacity:1;transform:none}28.833%{opacity:1;transform:none}30.000%{opacity:0;transform:translateY(-5px)}100.000%{opacity:0}}
-@keyframes k6{0.000%{opacity:0;transform:translateY(14px) scale(1)}20.000%{opacity:0;transform:translateY(14px) scale(1)}21.500%{opacity:1;transform:none}29.500%{opacity:1;transform:none}30.667%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
-@keyframes k7{0.000%{opacity:0;transform:translateY(24px) scale(1)}32.667%{opacity:0;transform:translateY(24px) scale(1)}34.167%{opacity:1;transform:none}46.167%{opacity:1;transform:none}47.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k8{0.000%{opacity:0;transform:translateY(24px) scale(1)}33.000%{opacity:0;transform:translateY(24px) scale(1)}34.500%{opacity:1;transform:none}46.167%{opacity:1;transform:none}47.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k9{0.000%{opacity:0;transform:translateY(10px) scale(1)}36.000%{opacity:0;transform:translateY(10px) scale(1)}37.500%{opacity:1;transform:none}45.500%{opacity:1;transform:none}46.667%{opacity:0;transform:translateY(-5px)}100.000%{opacity:0}}
-@keyframes rip0{0.000%{opacity:0;transform:scale(.3)}38.000%{opacity:0;transform:scale(.3)}38.167%{opacity:.9;transform:scale(.3)}40.333%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
-@keyframes rip1{0.000%{opacity:0;transform:scale(.3)}40.667%{opacity:0;transform:scale(.3)}40.833%{opacity:.9;transform:scale(.3)}43.000%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
-@keyframes rip2{0.000%{opacity:0;transform:scale(.3)}43.333%{opacity:0;transform:scale(.3)}43.500%{opacity:.9;transform:scale(.3)}45.667%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
-@keyframes k10{0.000%{opacity:0;transform:translateY(14px) scale(1)}38.667%{opacity:0;transform:translateY(14px) scale(1)}40.167%{opacity:1;transform:none}46.167%{opacity:1;transform:none}47.333%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
+@keyframes sweep{0.000%{transform:translateX(-120%)}4.667%{transform:translateX(-120%)}10.000%{transform:translateX(120%)}100.000%{transform:translateX(120%)}}
+@keyframes k1{0.000%{opacity:0;transform:translateY(24px) scale(1)}1.000%{opacity:0;transform:translateY(24px) scale(1)}2.500%{opacity:1;transform:none}11.500%{opacity:1;transform:none}12.667%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k2{0.000%{opacity:0;transform:translateY(24px) scale(1)}1.333%{opacity:0;transform:translateY(24px) scale(1)}2.833%{opacity:1;transform:none}11.500%{opacity:1;transform:none}12.667%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k3{0.000%{opacity:0;transform:translateY(24px) scale(1)}13.333%{opacity:0;transform:translateY(24px) scale(1)}14.833%{opacity:1;transform:none}30.167%{opacity:1;transform:none}31.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k4{0.000%{opacity:0;transform:translateY(24px) scale(1)}13.667%{opacity:0;transform:translateY(24px) scale(1)}15.167%{opacity:1;transform:none}30.167%{opacity:1;transform:none}31.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k5{0.000%{opacity:0;transform:translateY(10px) scale(1)}18.667%{opacity:0;transform:translateY(10px) scale(1)}20.167%{opacity:1;transform:none}29.500%{opacity:1;transform:none}30.667%{opacity:0;transform:translateY(-5px)}100.000%{opacity:0}}
+@keyframes k6{0.000%{opacity:0;transform:translateY(14px) scale(1)}20.000%{opacity:0;transform:translateY(14px) scale(1)}21.500%{opacity:1;transform:none}30.167%{opacity:1;transform:none}31.333%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
+@keyframes k7{0.000%{opacity:0;transform:translateY(24px) scale(1)}33.333%{opacity:0;transform:translateY(24px) scale(1)}34.833%{opacity:1;transform:none}46.833%{opacity:1;transform:none}48.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k8{0.000%{opacity:0;transform:translateY(24px) scale(1)}33.667%{opacity:0;transform:translateY(24px) scale(1)}35.167%{opacity:1;transform:none}46.833%{opacity:1;transform:none}48.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k9{0.000%{opacity:0;transform:translateY(10px) scale(1)}36.333%{opacity:0;transform:translateY(10px) scale(1)}37.833%{opacity:1;transform:none}46.167%{opacity:1;transform:none}47.333%{opacity:0;transform:translateY(-5px)}100.000%{opacity:0}}
+@keyframes rip0{0.000%{opacity:0;transform:scale(.3)}38.667%{opacity:0;transform:scale(.3)}38.833%{opacity:.9;transform:scale(.3)}41.000%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
+@keyframes rip1{0.000%{opacity:0;transform:scale(.3)}41.333%{opacity:0;transform:scale(.3)}41.500%{opacity:.9;transform:scale(.3)}43.667%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
+@keyframes rip2{0.000%{opacity:0;transform:scale(.3)}44.000%{opacity:0;transform:scale(.3)}44.167%{opacity:.9;transform:scale(.3)}46.333%{opacity:0;transform:scale(1.6)}100.000%{opacity:0;transform:scale(1.6)}}
+@keyframes k10{0.000%{opacity:0;transform:translateY(14px) scale(1)}39.333%{opacity:0;transform:translateY(14px) scale(1)}40.833%{opacity:1;transform:none}46.833%{opacity:1;transform:none}48.000%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
 @keyframes k11{0.000%{opacity:0;transform:translateY(24px) scale(1)}49.333%{opacity:0;transform:translateY(24px) scale(1)}50.833%{opacity:1;transform:none}61.167%{opacity:1;transform:none}62.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
 @keyframes k12{0.000%{opacity:0;transform:translateY(24px) scale(1)}49.667%{opacity:0;transform:translateY(24px) scale(1)}51.167%{opacity:1;transform:none}61.167%{opacity:1;transform:none}62.333%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
 @keyframes k13{0.000%{opacity:0;transform:translateY(16px) scale(1)}52.000%{opacity:0;transform:translateY(16px) scale(1)}53.500%{opacity:1;transform:none}60.833%{opacity:1;transform:none}62.000%{opacity:0;transform:translateY(-8px)}100.000%{opacity:0}}
@@ -67,11 +70,12 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 @keyframes k20{0.000%{opacity:0;transform:translateY(40px) scale(1)}64.667%{opacity:0;transform:translateY(40px) scale(1)}66.167%{opacity:1;transform:none}77.833%{opacity:1;transform:none}79.000%{opacity:0;transform:translateY(-20px)}100.000%{opacity:0}}
 @keyframes k21{0.000%{opacity:0;transform:translateY(40px) scale(1)}66.167%{opacity:0;transform:translateY(40px) scale(1)}67.667%{opacity:1;transform:none}77.833%{opacity:1;transform:none}79.000%{opacity:0;transform:translateY(-20px)}100.000%{opacity:0}}
 @keyframes k22{0.000%{opacity:0;transform:translateY(40px) scale(1)}67.667%{opacity:0;transform:translateY(40px) scale(1)}69.167%{opacity:1;transform:none}77.833%{opacity:1;transform:none}79.000%{opacity:0;transform:translateY(-20px)}100.000%{opacity:0}}
-@keyframes k23{0.000%{opacity:0;transform:translateY(24px) scale(1)}80.000%{opacity:0;transform:translateY(24px) scale(1)}81.500%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k24{0.000%{opacity:0;transform:translateY(24px) scale(1)}80.333%{opacity:0;transform:translateY(24px) scale(1)}81.833%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
-@keyframes k25{0.000%{opacity:0;transform:translateY(40px) scale(1)}80.667%{opacity:0;transform:translateY(40px) scale(1)}82.167%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-20px)}100.000%{opacity:0}}
-@keyframes k26{0.000%{opacity:0;transform:translateY(14px) scale(1)}82.667%{opacity:0;transform:translateY(14px) scale(1)}84.167%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
-@keyframes k27{0.000%{opacity:0;transform:translateY(30px) scale(1)}90.333%{opacity:0;transform:translateY(30px) scale(1)}92.333%{opacity:1;transform:none}98.833%{opacity:1;transform:none}100.000%{opacity:0;transform:translateY(-15px)}100.000%{opacity:0}}
+@keyframes k23{0.000%{opacity:0;transform:translateY(14px) scale(1)}68.667%{opacity:0;transform:translateY(14px) scale(1)}70.167%{opacity:1;transform:none}78.167%{opacity:1;transform:none}79.333%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
+@keyframes k24{0.000%{opacity:0;transform:translateY(24px) scale(1)}80.000%{opacity:0;transform:translateY(24px) scale(1)}81.500%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k25{0.000%{opacity:0;transform:translateY(24px) scale(1)}80.333%{opacity:0;transform:translateY(24px) scale(1)}81.833%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-12px)}100.000%{opacity:0}}
+@keyframes k26{0.000%{opacity:0;transform:translateY(40px) scale(1)}80.667%{opacity:0;transform:translateY(40px) scale(1)}82.167%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-20px)}100.000%{opacity:0}}
+@keyframes k27{0.000%{opacity:0;transform:translateY(14px) scale(1)}82.667%{opacity:0;transform:translateY(14px) scale(1)}84.167%{opacity:1;transform:none}88.833%{opacity:1;transform:none}90.000%{opacity:0;transform:translateY(-7px)}100.000%{opacity:0}}
+@keyframes k28{0.000%{opacity:0;transform:translateY(30px) scale(1)}90.333%{opacity:0;transform:translateY(30px) scale(1)}92.333%{opacity:1;transform:none}98.833%{opacity:1;transform:none}100.000%{opacity:0;transform:translateY(-15px)}100.000%{opacity:0}}
 @keyframes sb0{0.000%{width:0}0.000%{width:0}12.000%{width:100%}100.000%{width:100%}}
 @keyframes sb1{0.000%{width:0}12.000%{width:0}31.333%{width:100%}100.000%{width:100%}}
 @keyframes sb2{0.000%{width:0}31.333%{width:0}48.000%{width:100%}100.000%{width:100%}}
@@ -83,20 +87,20 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 @keyframes orb2{0.000%{transform:translate(0,0)}50.000%{transform:translate(180px,-200px)}100.000%{transform:translate(0,0)}}
 </style></head><body><div class="st"><i class="o1"></i><i class="o2"></i>
 <div class="bars"><i><b style="animation:sb0 30.0s linear infinite"></b></i><i><b style="animation:sb1 30.0s linear infinite"></b></i><i><b style="animation:sb2 30.0s linear infinite"></b></i><i><b style="animation:sb3 30.0s linear infinite"></b></i><i><b style="animation:sb4 30.0s linear infinite"></b></i><i><b style="animation:sb5 30.0s linear infinite"></b></i><i><b style="animation:sb6 30.0s linear infinite"></b></i></div>
-<div class="pw" style="animation:penfade 30.0s linear infinite"><div class="cam" style="animation:cam 30.0s cubic-bezier(.45,0,.25,1) infinite"><img src="pen/p535.png"><i class="swp" style="animation:sweep 30.0s linear infinite"></i></div></div>
-<div class="ey" style="top:150px;animation:k1 30.0s linear infinite">NEU · PEPTRIUM PEN</div>
+<div class="pw" style="animation:penfade 30.0s linear infinite"><div class="rot" style="animation:rot 30.0s cubic-bezier(.45,0,.25,1) infinite"><div class="cz" style="animation:cz 30.0s cubic-bezier(.45,0,.25,1) infinite"><img src="pen/pen2-offen.webp"><img class="cap" src="pen/pen2-kappe.webp" style="animation:cap 30.0s cubic-bezier(.5,0,.3,1) infinite"><i class="swp" style="animation:sweep 30.0s linear infinite"></i></div></div></div>
+<div class="ey" style="top:150px;animation:k1 30.0s linear infinite">DER PEPTRIUM PEN</div>
 <div class="h" style="top:190px;animation:k2 30.0s linear infinite">Ein Pen.<br><span class="g">Schon fertig gelöst.</span></div>
-<div class="ey" style="top:150px;animation:k3 30.0s linear infinite">01 · DIE PATRONE</div>
+<div class="ey" style="top:150px;animation:k3 30.0s linear infinite">01 · UNTER DER KAPPE</div>
 <div class="h" style="top:190px;animation:k4 30.0s linear infinite">Kein Anmischen.<br><span class="g">Kein Aufziehen.</span></div>
-<div class="call r" style="top:660px;left:56px!important;right:auto!important;animation:k5 30.0s linear infinite"><span><b>Glaspatrone</b>Peptid bereits gelöst</span><i class="ln" style="width:60px"></i><i class="dot"></i></div>
-<div class="sub" style="top:1010px;animation:k6 30.0s linear infinite">Die Lösung steckt schon in der Glaspatrone –<br>einsatzbereit, sobald der Pen bei dir ist.</div>
-<div class="ey" style="top:150px;animation:k7 30.0s linear infinite">02 · DAS SICHTFENSTER</div>
-<div class="h" style="top:190px;animation:k8 30.0s linear infinite">Klick für Klick.<br><span class="g">Im Blick.</span></div>
-<div class="call r" style="top:655px;left:56px!important;right:auto!important;animation:k9 30.0s linear infinite"><span><b>Dosiszähler</b>direkt im Sichtfenster</span><i class="ln" style="width:20px"></i><i class="dot"></i></div>
-<i class="rip" style="left:660px;top:585px;animation:rip0 30.0s linear infinite"></i>
-<i class="rip" style="left:660px;top:585px;animation:rip1 30.0s linear infinite"></i>
-<i class="rip" style="left:660px;top:585px;animation:rip2 30.0s linear infinite"></i>
-<div class="sub" style="top:1010px;animation:k10 30.0s linear infinite">Ablesen statt rechnen: Das Fenster zeigt,<br>was eingestellt ist.</div>
+<div class="lab" style="top:470px;animation:k5 30.0s linear infinite"><b>Glaspatrone</b>im klaren Halter</div>
+<div class="sub" style="top:1010px;animation:k6 30.0s linear infinite">Das Peptid ist in der Glaspatrone<br>schon gelöst – du siehst sie im klaren Halter.</div>
+<div class="ey" style="top:150px;animation:k7 30.0s linear infinite">02 · FENSTER &amp; DREHKNOPF</div>
+<div class="h" style="top:190px;animation:k8 30.0s linear infinite">Einstellen.<br><span class="g">Ablesen. Fertig.</span></div>
+<div class="lab" style="top:470px;animation:k9 30.0s linear infinite"><b>Sichtfenster</b>bis 60 Einheiten</div>
+<i class="rip" style="left:668px;top:612px;animation:rip0 30.0s linear infinite"></i>
+<i class="rip" style="left:668px;top:612px;animation:rip1 30.0s linear infinite"></i>
+<i class="rip" style="left:668px;top:612px;animation:rip2 30.0s linear infinite"></i>
+<div class="sub" style="top:1010px;animation:k10 30.0s linear infinite">Am Drehknopf einstellen – Skala und Fenster<br>zeigen genau, was eingestellt ist.</div>
 <div class="ey" style="top:150px;animation:k11 30.0s linear infinite">03 · FRISCH BEFÜLLT</div>
 <div class="h" style="top:190px;animation:k12 30.0s linear infinite">Erst nach deiner<br><span class="g">Bestellung befüllt.</span></div>
 <div class="stp" style="top:760px;left:60px!important;animation:k13 30.0s linear infinite"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg></b><span>Bestellt</span></div>
@@ -106,12 +110,13 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 <div class="sub" style="top:1010px;animation:k17 30.0s linear infinite">Darum ist der Pen nie lange vorproduziert.</div>
 <div class="ey" style="top:150px;animation:k18 30.0s linear infinite">04 · DREI PEPTIDE</div>
 <div class="h" style="top:190px;animation:k19 30.0s linear infinite">Drei Peptide.<br><span class="g">Mehrere Größen.</span></div>
-<div class="pn" style="top:420px;animation:k20 30.0s linear infinite"><img src="pen/p549.png"><div><b>Retatrutide</b><span><u>20 mg</u><u>30 mg</u><u>40 mg</u></span></div></div>
-<div class="pn" style="top:670px;animation:k21 30.0s linear infinite"><img src="pen/p598.png"><div><b>GHK-Cu</b><span><u>50 mg</u><u>100 mg</u></span></div></div>
-<div class="pn" style="top:920px;animation:k22 30.0s linear infinite"><img src="pen/p545.png"><div><b>MOTS-c</b><span><u>20 mg</u><u>40 mg</u></span></div></div>
-<div class="ey" style="top:150px;animation:k23 30.0s linear infinite">DAZU</div>
-<div class="h" style="top:190px;animation:k24 30.0s linear infinite">Pen Nadeln<br><span class="g">passend dazu.</span></div>
-<div class="nd" style="top:500px;animation:k25 30.0s linear infinite"><img src="pen/p549.png" class="np"><img src="pen/nadeln.png" class="nn"></div>
-<div class="sub" style="top:1010px;animation:k26 30.0s linear infinite">15 Stück pro Packung · 32G × 4 mm</div>
-<div class="end" style="top:380px;animation:k27 30.0s linear infinite"><img src="../img/a374.webp"><div class="wm">PEPTRIUM</div><div class="ln2"></div><div class="tg">Fertig gelöst. Frisch befüllt.</div><div class="cta">peptrium.com</div><div class="ft">Nur für Forschungs- und Laborzwecke.</div></div>
+<div class="pn" style="top:440px;animation:k20 30.0s linear infinite"><b>Retatrutide</b><span><u>20 mg</u><u>30 mg</u><u>40 mg</u></span></div>
+<div class="pn" style="top:610px;animation:k21 30.0s linear infinite"><b>GHK-Cu</b><span><u>50 mg</u><u>100 mg</u></span></div>
+<div class="pn" style="top:780px;animation:k22 30.0s linear infinite"><b>MOTS-c</b><span><u>20 mg</u><u>40 mg</u></span></div>
+<div class="sub" style="top:1010px;animation:k23 30.0s linear infinite">Gleicher Pen – du wählst Peptid und Menge.</div>
+<div class="ey" style="top:150px;animation:k24 30.0s linear infinite">DAZU</div>
+<div class="h" style="top:190px;animation:k25 30.0s linear infinite">Pen Nadeln<br><span class="g">passend dazu.</span></div>
+<div class="nd" style="top:500px;animation:k26 30.0s linear infinite"><img src="pen/pen2-offen.webp" class="np"><img src="pen/nadeln.png" class="nn"></div>
+<div class="sub" style="top:1010px;animation:k27 30.0s linear infinite">15 Stück pro Packung · 32G × 4 mm</div>
+<div class="end" style="top:380px;animation:k28 30.0s linear infinite"><img src="../img/a374.webp"><div class="wm">PEPTRIUM</div><div class="ln2"></div><div class="tg">Fertig gelöst. Frisch befüllt.</div><div class="cta">peptrium.com</div><div class="ft">Nur für Forschungs- und Laborzwecke.</div></div>
 <i class="vig"></i></div></body></html>

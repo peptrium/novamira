@@ -15,37 +15,32 @@ H=[]
 def el(cls,html,a,b,style='',**kw):
     H.append('<div class="%s" style="%s;%s">%s</div>'%(cls,style,show(a,b,**kw),html))
 
-# ---------- Kamera auf den Haupt-Pen (Bild 718x319, Ursprung oben links) ----------
-def cam(px,py,s,cx=360,cy=700):
-    return 'transform:translate(%.1fpx,%.1fpx) scale(%.3f)'%(cx-px*s,cy-py*s,s)
-C0=cam(359,160,.86,360,760)          # ganzer Pen
-C0b=cam(359,160,.9,360,745)
-C2=cam(175,235,2.3,330,760)          # Patrone
-C2b=cam(185,230,2.45,330,760)
-C3=cam(585,90,2.4,390,720)           # Sichtfenster + Knopf
-C3b=cam(600,85,2.55,390,720)
-C4=cam(359,160,.78,360,500)          # klein oben
-kf('cam',[(0,cam(359,160,.7,360,1500)),(0.2,cam(359,160,.7,360,1500)),(1.4,C0),(3.4,C0b),
-          (4.4,C2),(8.6,C2b),(9.6,C3),(13.6,C3b),(14.6,C4),(18.2,C4),(18.8,C4),(T,C4)])
+# ---------- Pen (Bild 1630x244 -> Box 800x120), Ebenen: offen + Kappe ----------
+W,Hh=800,120
+def rot(r,ty=0):return 'transform:translateY(%dpx) rotate(%sdeg)'%(ty,r)
+def cz(ox,oy,s):return 'transform-origin:%s%% %s%%;transform:scale(%.3f)'%(ox,oy,s)
+kf('rot',[(0,rot(-38,900)),(0.2,rot(-38,900)),(1.5,rot(-38)),(3.8,rot(-34)),(4.4,rot(-24)),(5.2,rot(-10)),(9.2,rot(-8)),(10.0,rot(-6)),(14.0,rot(-5)),(14.9,rot(-28,-150)),(18.4,rot(-28,-150)),(T,rot(-28,-150))])
+kf('cz',[(0,cz(50,50,1.12)),(3.8,cz(50,50,1.08)),(4.6,cz(40,50,1.2)),(5.4,cz(24,52,2.7)),(9.2,cz(27,52,2.85)),(10.1,cz(80,52,2.6)),(14.0,cz(82,52,2.75)),(14.9,cz(50,50,.72)),(T,cz(50,50,.72))])
+kf('cap',[(0,'transform:none;opacity:1'),(3.7,'transform:none;opacity:1'),(4.5,'transform:translateX(-42%) translateY(-6%) rotate(-4deg);opacity:1'),(5.1,'transform:translateX(-70%) translateY(-10%) rotate(-8deg);opacity:0'),(T,'transform:translateX(-70%);opacity:0')])
 kf('penfade',[(0,'opacity:0'),(0.2,'opacity:0'),(0.9,'opacity:1'),(18.2,'opacity:1'),(18.7,'opacity:0'),(T,'opacity:0')])
-kf('sweep',[(0,'transform:translateX(-120%)'),(1.2,'transform:translateX(-120%)'),(2.6,'transform:translateX(120%)'),(T,'transform:translateX(120%)')])
-H.append('<div class="pw" style="animation:penfade %ss linear infinite"><div class="cam" style="animation:cam %ss cubic-bezier(.45,0,.25,1) infinite"><img src="pen/p535.png"><i class="swp" style="animation:sweep %ss linear infinite"></i></div></div>'%(T,T,T))
+kf('sweep',[(0,'transform:translateX(-120%)'),(1.4,'transform:translateX(-120%)'),(3.0,'transform:translateX(120%)'),(T,'transform:translateX(120%)')])
+H.append('<div class="pw" style="animation:penfade %ss linear infinite"><div class="rot" style="animation:rot %ss cubic-bezier(.45,0,.25,1) infinite"><div class="cz" style="animation:cz %ss cubic-bezier(.45,0,.25,1) infinite"><img src="pen/pen2-offen.webp"><img class="cap" src="pen/pen2-kappe.webp" style="animation:cap %ss cubic-bezier(.5,0,.3,1) infinite"><i class="swp" style="animation:sweep %ss linear infinite"></i></div></div></div>'%(T,T,T,T,T))
 
 # Szene 1 – Ein Pen
-el('ey','NEU · PEPTRIUM PEN',0.3,3.6,'top:150px')
-el('h','Ein Pen.<br><span class="g">Schon fertig gelöst.</span>',0.4,3.6,'top:190px')
+el('ey','DER PEPTRIUM PEN',0.3,3.8,'top:150px')
+el('h','Ein Pen.<br><span class="g">Schon fertig gelöst.</span>',0.4,3.8,'top:190px')
 # Szene 2 – Patrone
-el('ey','01 · DIE PATRONE',3.8,9.2,'top:150px')
-el('h','Kein Anmischen.<br><span class="g">Kein Aufziehen.</span>',3.9,9.2,'top:190px')
-el('call r','<span><b>Glaspatrone</b>Peptid bereits gelöst</span><i class="ln" style="width:60px"></i><i class="dot"></i>',5.0,9.0,'top:%dpx;left:56px!important;right:auto!important'%660,dy=10)
-el('sub','Die Lösung steckt schon in der Glaspatrone –<br>einsatzbereit, sobald der Pen bei dir ist.',6.0,9.2,'top:1010px',dy=14)
-# Szene 3 – Sichtfenster
-el('ey','02 · DAS SICHTFENSTER',9.8,14.2,'top:150px')
-el('h','Klick für Klick.<br><span class="g">Im Blick.</span>',9.9,14.2,'top:190px')
-el('call r','<span><b>Dosiszähler</b>direkt im Sichtfenster</span><i class="ln" style="width:20px"></i><i class="dot"></i>',10.8,14.0,'top:%dpx;left:56px!important;right:auto!important'%655,dy=10)
-for i,t0 in enumerate([11.4,12.2,13.0]):
-    H.append('<i class="rip" style="left:%dpx;top:%dpx;%s"></i>'%(660,585,kf('rip%d'%i,[(0,'opacity:0;transform:scale(.3)'),(t0,'opacity:0;transform:scale(.3)'),(t0+.05,'opacity:.9;transform:scale(.3)'),(t0+.7,'opacity:0;transform:scale(1.6)'),(T,'opacity:0;transform:scale(1.6)')])))
-el('sub','Ablesen statt rechnen: Das Fenster zeigt,<br>was eingestellt ist.',11.6,14.2,'top:1010px',dy=14)
+el('ey','01 · UNTER DER KAPPE',4.0,9.4,'top:150px')
+el('h','Kein Anmischen.<br><span class="g">Kein Aufziehen.</span>',4.1,9.4,'top:190px')
+el('lab','<b>Glaspatrone</b>im klaren Halter',5.6,9.2,'top:470px',dy=10)
+el('sub','Das Peptid ist in der Glaspatrone<br>schon gelöst – du siehst sie im klaren Halter.',6.0,9.4,'top:1010px',dy=14)
+# Szene 3 – Fenster + Drehknopf
+el('ey','02 · FENSTER &amp; DREHKNOPF',10.0,14.4,'top:150px')
+el('h','Einstellen.<br><span class="g">Ablesen. Fertig.</span>',10.1,14.4,'top:190px')
+el('lab','<b>Sichtfenster</b>bis 60 Einheiten',10.9,14.2,'top:470px',dy=10)
+for i,t0 in enumerate([11.6,12.4,13.2]):
+    H.append('<i class="rip" style="left:%dpx;top:%dpx;%s"></i>'%(668,612,kf('rip%d'%i,[(0,'opacity:0;transform:scale(.3)'),(t0,'opacity:0;transform:scale(.3)'),(t0+.05,'opacity:.9;transform:scale(.3)'),(t0+.7,'opacity:0;transform:scale(1.6)'),(T,'opacity:0;transform:scale(1.6)')])))
+el('sub','Am Drehknopf einstellen – Skala und Fenster<br>zeigen genau, was eingestellt ist.',11.8,14.4,'top:1010px',dy=14)
 # Szene 4 – frisch befüllt
 el('ey','03 · FRISCH BEFÜLLT',14.8,18.7,'top:150px')
 el('h','Erst nach deiner<br><span class="g">Bestellung befüllt.</span>',14.9,18.7,'top:190px')
@@ -59,15 +54,14 @@ el('sub','Darum ist der Pen nie lange vorproduziert.',16.0,18.7,'top:1010px',dy=
 # Szene 5 – drei Pens, mehrere Größen
 el('ey','04 · DREI PEPTIDE',18.9,23.8,'top:150px')
 el('h','Drei Peptide.<br><span class="g">Mehrere Größen.</span>',19.0,23.8,'top:190px')
-pens=[('p549','Retatrutide',['20','30','40']),('p598','GHK-Cu',['50','100']),('p545','MOTS-c',['20','40'])]
-for i,(img,nm,mg) in enumerate(pens):
-    t0=19.4+i*.45
-    chips=''.join('<u>%s mg</u>'%m for m in mg)
-    el('pn','<img src="pen/%s.png"><div><b>%s</b><span>%s</span></div>'%(img,nm,chips),t0,23.7,'top:%dpx'%(420+i*250),dy=40)
+pens=[('Retatrutide',['20','30','40']),('GHK-Cu',['50','100']),('MOTS-c',['20','40'])]
+for i,(nm,mg) in enumerate(pens):
+    el('pn','<b>%s</b><span>%s</span>'%(nm,''.join('<u>%s mg</u>'%m for m in mg)),19.4+i*.45,23.7,'top:%dpx'%(440+i*170),dy=40)
+el('sub','Gleicher Pen – du wählst Peptid und Menge.',20.6,23.8,'top:1010px',dy=14)
 # Szene 6 – Pen Nadeln
 el('ey','DAZU',24.0,27.0,'top:150px')
 el('h','Pen Nadeln<br><span class="g">passend dazu.</span>',24.1,27.0,'top:190px')
-el('nd','<img src="pen/p549.png" class="np"><img src="pen/nadeln.png" class="nn">',24.2,27.0,'top:500px',dy=40)
+el('nd','<img src="pen/pen2-offen.webp" class="np"><img src="pen/nadeln.png" class="nn">',24.2,27.0,'top:500px',dy=40)
 el('sub','15 Stück pro Packung · 32G × 4 mm',24.8,27.0,'top:1010px',dy=14)
 # Szene 7 – Ende
 el('end','<img src="../img/a374.webp"><div class="wm">PEPTRIUM</div><div class="ln2"></div><div class="tg">Fertig gelöst. Frisch befüllt.</div><div class="cta">peptrium.com</div><div class="ft">Nur für Forschungs- und Laborzwecke.</div>',27.1,30.0,'top:380px',dy=30,fade=.6)
@@ -94,26 +88,27 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 .ey{font-size:20px;letter-spacing:.22em;color:#AEB4BB;font-weight:600}
 .sub{font-size:26px;line-height:1.4;color:#C9CDD2}
 .st>.pw{left:0;right:0;top:0;bottom:0;z-index:1}
-.cam{position:absolute;left:0;top:0;width:718px;height:319px;transform-origin:0 0;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}
-.cam img{width:718px;height:319px;display:block}
-.swp{position:absolute;inset:0;-webkit-mask:url(pen/p535.png) 0 0/100% 100%;mask:url(pen/p535.png) 0 0/100% 100%;overflow:hidden}
+.rot{position:absolute;left:-40px;top:580px;width:800px;height:120px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}.cz{position:absolute;inset:0}
+.cz img{position:absolute;left:0;top:0;width:800px;height:120px;display:block}.cz .cap{transform-origin:0 50%}
+.swp{position:absolute;inset:0;-webkit-mask:url(pen/pen2-offen.webp) 0 0/100% 100%;mask:url(pen/pen2-offen.webp) 0 0/100% 100%;overflow:hidden}
 .swp:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);mix-blend-mode:soft-light}
 .call{display:flex;align-items:center;gap:0;width:auto}
 .call .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #0D0F12;box-shadow:0 0 0 8px rgba(255,255,255,.35),0 0 18px rgba(0,0,0,.6);flex:none}
 .call .ln{height:3px;box-shadow:0 0 0 1px rgba(13,15,18,.7);background:linear-gradient(90deg,#fff,rgba(255,255,255,.3));flex:none}.call.r .ln{background:linear-gradient(270deg,#fff,rgba(255,255,255,.3))}
 .call span{background:rgba(13,15,18,.78);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 18px;font-size:22px;color:#C9CDD2;backdrop-filter:blur(8px)}
 .call span b{display:block;color:#fff;font-size:26px;margin-bottom:2px}
+.lab{width:auto;right:auto!important;background:rgba(13,15,18,.8);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 20px;font-size:22px;color:#C9CDD2;backdrop-filter:blur(8px)}.lab b{display:block;color:#fff;font-size:28px;margin-bottom:2px}
 .rip{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid #fff;z-index:4}
 .stp{display:flex;flex-direction:column;align-items:center;gap:14px;width:170px;right:auto!important}
 .stp:nth-of-type(n){}
 .stp b{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
 .stp svg{width:44px;height:44px}.stp span{font-size:24px;font-weight:600}
 .stl{top:807px;left:145px!important;right:145px!important;height:3px;background:rgba(255,255,255,.15);z-index:2!important}.stl i{display:block;height:100%;background:#fff}
-.pn{display:flex;align-items:center;gap:20px}.pn img{width:360px;flex:none;filter:drop-shadow(0 24px 24px rgba(0,0,0,.7))}
-.pn b{display:block;font-size:32px;margin-bottom:10px}.pn span{display:flex;flex-wrap:wrap;gap:8px}
-.pn u{text-decoration:none;font-size:20px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 14px;color:#E6E9EC}
-.nd{height:420px}.nd .np{position:absolute;left:-30px;top:0;width:540px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
-.nd .nn{position:absolute;right:-10px;top:220px;width:300px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
+.pn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px 28px}
+.pn b{display:block;font-size:36px;margin-bottom:14px}.pn span{display:flex;flex-wrap:wrap;gap:8px}
+.pn u{text-decoration:none;font-size:22px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 14px;color:#E6E9EC}
+.nd{height:420px}.nd .np{position:absolute;left:-60px;top:60px;width:720px;transform:rotate(-14deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
+.nd .nn{position:absolute;right:-10px;top:200px;width:280px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}
 .end{text-align:center}.end img{width:170px;display:block;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .end .wm{font-size:44px;font-weight:700;letter-spacing:.32em;margin-top:18px;padding-left:.32em}
 .end .ln2{height:2px;margin:30px 60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)}

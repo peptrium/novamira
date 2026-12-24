@@ -1369,27 +1369,34 @@ footer{position:relative}footer::after{content:'';position:absolute;left:0;right
 .pt3 .ptc{background:#0D0F12!important;border-color:#0D0F12!important;color:#fff;box-shadow:0 18px 40px rgba(13,15,18,.18)}.pt3 .bsp{color:#8E959E!important;font-size:12.5px}
 /* 6) Entwurfs-Helfer aus */ .newpill{display:none!important}
 /* v63: Pen-Story */
-.pst{background:#0D0F12;color:#fff;margin:30px 0 0;padding:44px 0 10px}.pst h2{color:#fff}.pst-hd{margin-bottom:18px}
-.psv{position:relative;border-radius:var(--r-l,22px);overflow:hidden;aspect-ratio:9/16;max-width:420px;margin:0 auto 10px;background:#07080A}.psv video{width:100%;height:100%;object-fit:cover;display:block}
-.pst-wrap{position:relative;max-width:900px;margin:0 auto}
-.pst-stage{position:sticky;top:64px;height:52vh;min-height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:1;background:radial-gradient(70% 60% at 50% 50%,#22262D,#0D0F12 70%)}
-.pst-cam{position:relative;width:min(92vw,620px);transition:transform .9s cubic-bezier(.45,0,.25,1),opacity .5s;transform-origin:50% 50%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7))}.pst-cam img{width:100%;display:block}
-.pst-stage[data-s="0"] .pst-cam{transform:scale(2.3);transform-origin:22% 74%}
-.pst-stage[data-s="1"] .pst-cam{transform:scale(2.4);transform-origin:80% 26%}
-.pst-stage[data-s="2"] .pst-cam{transform:scale(.92) rotate(-4deg)}
-.pst-stage[data-s="3"] .pst-cam{opacity:0;transform:scale(.8)}
-.pst-dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;border:3px solid #0D0F12;box-shadow:0 0 0 6px rgba(255,255,255,.3);opacity:0;transition:opacity .4s .5s}
-.pst-dot.d0{left:22%;top:70%}.pst-dot.d1{left:80%;top:27%}
-.pst-stage[data-s="0"] .d0,.pst-stage[data-s="1"] .d1{opacity:1;animation:pstp 1.6s ease-out infinite}
-@keyframes pstp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
-.pst-3{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;opacity:0;transition:opacity .6s;pointer-events:none}.pst-3 img{width:min(70vw,420px);filter:drop-shadow(0 20px 20px rgba(0,0,0,.6));transform:translateY(30px);transition:transform .7s}
-.pst-stage[data-s="3"] .pst-3{opacity:1}.pst-stage[data-s="3"] .pst-3 img{transform:none}.pst-3 img:nth-child(2){transition-delay:.1s}.pst-3 img:nth-child(3){transition-delay:.2s}
-.pst-steps{position:relative;z-index:2;margin-top:-10vh}
-.pst-s{min-height:78vh;display:flex;align-items:flex-end;padding:0 20px 40px}
-.pst-s>div{background:rgba(23,26,31,.92);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-l,22px);padding:20px 22px;backdrop-filter:blur(10px);max-width:440px}
-.pst-s small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8E959E;font-weight:600;margin-bottom:6px}.pst-s h3{margin:0 0 6px;font-size:22px;color:#fff}.pst-s p{margin:0;color:#C9CDD2;font-size:15px;line-height:1.5}
-@media(min-width:900px){.pst-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}.pst-stage{height:70vh;top:90px;border-radius:var(--r-l,22px)}.pst-steps{margin-top:0}.pst-s{align-items:center}}
-@media(prefers-reduced-motion:reduce){.pst-cam,.pst-3 img{transition:none}}
+.pst{background:#0D0F12;color:#fff;margin:30px 0 0;padding:44px 0 30px}.pst h2{color:#fff}.pst-hd{margin-bottom:6px}.pst-sub{color:#8E959E;margin:6px 0 0;font-size:15px}
+.pst-wrap{position:relative;max-width:1000px;margin:0 auto}
+.pst-stage{position:sticky;top:var(--pst-top,64px);height:calc(100svh - var(--pst-top,64px) - 250px);min-height:280px;overflow:hidden;z-index:1;background:radial-gradient(70% 60% at 50% 50%,#22262D,#0D0F12 72%)}
+.pst-rot{position:absolute;left:50%;top:50%;width:min(125vw,900px);aspect-ratio:1630/244;transform:translate(-50%,-50%) rotate(-34deg);transition:transform 1s cubic-bezier(.45,0,.25,1)}
+.pst-cam{position:absolute;inset:0;transition:transform 1s cubic-bezier(.45,0,.25,1),opacity .5s;filter:drop-shadow(0 26px 26px rgba(0,0,0,.7))}
+.pst-cam img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pst-cap{transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .6s .2s;transform-origin:0 50%}
+.pst-stage:not([data-s="-1"]) .pst-cap{transform:translateX(-45%) translateY(-8%) rotate(-6deg);opacity:0}
+.pst-stage[data-s="0"] .pst-rot,.pst-stage[data-s="1"] .pst-rot{transform:translate(-50%,-50%) rotate(-8deg)}
+.pst-stage[data-s="0"] .pst-cam{transform:scale(2.5);transform-origin:26% 52%}
+.pst-stage[data-s="1"] .pst-cam{transform:scale(2.5);transform-origin:80% 52%}
+.pst-stage[data-s="2"] .pst-rot{transform:translate(-50%,-50%) rotate(-24deg) scale(.8)}
+.pst-stage[data-s="3"] .pst-cam{opacity:0}
+.pst-dot{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;border:2px solid #0D0F12;opacity:0;transition:opacity .4s .6s}
+.pst-dot.d0{left:24%;top:50%}.pst-dot.d1{left:73.3%;top:52%}.pst-dot.d2{left:83%;top:30%}
+.pst-stage[data-s="0"] .d0,.pst-stage[data-s="1"] .d1,.pst-stage[data-s="1"] .d2{opacity:1;animation:pstp 1.6s ease-out infinite}
+@keyframes pstp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.pst-3{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:18px!important;align-items:center;gap:10px;padding:0 24px;opacity:0;transition:opacity .6s;pointer-events:none}
+.pst-3 div{width:100%;max-width:340px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-m,16px);padding:12px 16px;transform:translateY(20px);transition:transform .6s}
+.pst-3 b{font-size:16px}.pst-3 span{color:#AEB4BB;font-size:14px}.pst-3 img{width:80px;border-radius:14px;margin-top:4px}
+.pst-stage[data-s="3"] .pst-3{opacity:1}.pst-stage[data-s="3"] .pst-3 div{transform:none}.pst-3 div:nth-child(2){transition-delay:.08s}.pst-3 div:nth-child(3){transition-delay:.16s}
+.pst-steps{position:relative;z-index:2;margin-top:-30vh}
+.pst-s{min-height:80vh;display:flex;align-items:flex-end;padding:0 20px 90px}
+.pst-s>div{background:rgba(23,26,31,.93);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-l,22px);padding:18px 20px;backdrop-filter:blur(10px);max-width:440px}
+.pst-s small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8E959E;font-weight:600;margin-bottom:6px}.pst-s h3{margin:0 0 6px;font-size:21px;color:#fff}.pst-s p{margin:0;color:#C9CDD2;font-size:15px;line-height:1.5}
+.psv{position:relative;border-radius:var(--r-l,22px);overflow:hidden;aspect-ratio:9/16;max-width:380px;margin:20px auto 8px;background:#07080A}.psv video{width:100%;height:100%;object-fit:cover;display:block}.pst-vt{text-align:center;color:#8E959E;font-size:13px;margin:0}
+@media(min-width:900px){.pst-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;padding:0 20px}.pst-stage{height:calc(100vh - var(--pst-top,90px) - 40px);border-radius:var(--r-l,22px)}.pst-rot{width:780px}.pst-steps{margin-top:0}.pst-s{align-items:center}}
+@media(prefers-reduced-motion:reduce){.pst-rot,.pst-cam,.pst-cap,.pst-3 div{transition:none}}
 /* v54: Preis/mg, Lieferdatum, Suche, Kaufleiste, Zuletzt angesehen, Kombi, Krypto, Pen-Vergleich, Land */
 .cpm{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
 .size{position:relative}.size small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:1px}.size .bmg{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1F7A4D;color:#fff;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:99px}
@@ -1681,11 +1688,12 @@ function vShop(cat){
  <section class="w"><div class="cnt" id="cntP"></div><div class="grid" id="grid"></div></section>${cat==='pens'?penStory()+penCmp():''}<div style="height:50px"></div>`;
  let so='b',only=false;
  const draw=()=>{let l=list0.filter(p=>!only||!p.pre);l=[...l].sort((a,b)=>so==='pa'?minP(a)-minP(b):so==='pd'?minP(b)-minP(a):so==='n'?a.n.localeCompare(b.n):b.sales-a.sales);$('#grid').innerHTML=l.map(card).join('');$('#cntP').textContent=l.length+' Produkte'};
- $('#sort').onchange=e=>{so=e.target.value;draw()};$('#stockOnly').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);draw()};draw();
+ $('#sort').onchange=e=>{so=e.target.value;draw()};$('#stockOnly').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);draw()};draw();penStoryInit();
 }
-function penStory(){const S=[['01 · Die Patrone','Kein Anmischen. Kein Aufziehen.','In der Glaspatrone ist das Peptid schon gelöst – einsatzbereit, sobald der Pen bei dir ist.'],['02 · Das Sichtfenster','Klick für Klick im Blick.','Der Dosiszähler zeigt direkt im Fenster, was eingestellt ist. Ablesen statt rechnen.'],['03 · Frisch befüllt','Erst nach deiner Bestellung.','Jeder Pen wird erst befüllt, wenn du bestellt hast – nicht lange vorproduziert.'],['04 · Drei Peptide','Mehrere Größen.','Retatrutide 20/30/40 mg, GHK-Cu 50/100 mg, MOTS-c 20/40 mg. Pen Nadeln gibt es passend dazu.']];
-return '<section class="pst" id="pst"><div class="w"><div class="pst-hd"><div class="ey5" style="color:#8E959E">Der Peptrium Pen</div><h2>Ein Pen. <span class="mutc2">Schon fertig gelöst.</span></h2></div><div class="psv"><video id="psvid" poster="video/pen-poster-v1.jpg" muted loop playsinline preload="none" aria-label="Video, 30 Sekunden: So funktioniert der Peptrium Pen"><source src="video/pen-v1.mp4" type="video/mp4"><source src="video/pen-v1.webm" type="video/webm"></video><button class="hvp" id="psp" aria-label="Video abspielen"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button></div></div><div class="pst-wrap"><div class="pst-stage" data-s="-1"><div class="pst-cam"><img src="img/pc535.webp" alt="Peptrium Pen"><i class="pst-dot d0"></i><i class="pst-dot d1"></i></div><div class="pst-3"><img src="img/pc549.webp" alt=""><img src="img/pc598.webp" alt=""><img src="img/pc545.webp" alt=""></div></div><div class="pst-steps">'+S.map((x,i)=>'<div class="pst-s" data-s="'+i+'"><div><small>'+x[0]+'</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></div>').join('')+'</div></div></section>'}
-function penStoryInit(){const st=$('.pst-stage');if(!st)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)st.dataset.s=e.target.dataset.s}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.pst-s').forEach(x=>io.observe(x));
+function penStory(){const S=[['01 · Unter der Kappe','Kein Anmischen, kein Aufziehen.','Kappe ab – im klaren Halter siehst du die Glaspatrone. Das Peptid ist darin schon gelöst.'],['02 · Fenster &amp; Drehknopf','Einstellen. Ablesen. Fertig.','Am Drehknopf einstellen – Skala und Sichtfenster zeigen bis 60 Einheiten genau, was eingestellt ist.'],['03 · Frisch befüllt','Erst nach deiner Bestellung.','Jeder Pen wird erst befüllt, wenn du bestellt hast – nicht lange vorproduziert.'],['04 · Dein Peptid','Gleicher Pen, deine Wahl.','Retatrutide, GHK-Cu oder MOTS-c in mehreren Größen. Pen Nadeln gibt es passend dazu.']];
+const ch=[['Retatrutide','20 · 30 · 40 mg'],['GHK-Cu','50 · 100 mg'],['MOTS-c','20 · 40 mg']];
+return '<section class="pst" id="pst"><div class="w"><div class="pst-hd"><div class="ey5" style="color:#8E959E">Der Peptrium Pen</div><h2>Ein Pen. <span class="mutc2">Schon fertig gelöst.</span></h2><p class="pst-sub">Scroll weiter und sieh dir an, was drinsteckt.</p></div></div><div class="pst-wrap"><div class="pst-stage" data-s="-1"><div class="pst-rot"><div class="pst-cam"><img src="img/pen2-offen.webp" alt="Peptrium Pen"><img class="pst-cap" src="img/pen2-kappe.webp" alt=""></div></div><div class="pst-3">'+ch.map(c=>'<div><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join('')+'<img src="img/t907.webp" alt="Pen Nadeln"></div></div><div class="pst-steps">'+S.map((x,i)=>'<div class="pst-s" data-s="'+i+'"><div><small>'+x[0]+'</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></div>').join('')+'</div></div><div class="w"><div class="psv"><video id="psvid" poster="video/pen-poster-v1.jpg" muted loop playsinline preload="none" aria-label="Video, 30 Sekunden: So funktioniert der Peptrium Pen"><source src="video/pen-v1.mp4" type="video/mp4"><source src="video/pen-v1.webm" type="video/webm"></video><button class="hvp" id="psp" aria-label="Video abspielen"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button></div><p class="pst-vt">Alles in 30 Sekunden</p></div></section>'}
+function penStoryInit(){const st=$('.pst-stage');if(!st)return;const setTop=()=>{let b=0;document.querySelectorAll('body *').forEach(e=>{const c=getComputedStyle(e);if((c.position==='sticky'||c.position==='fixed')&&!e.closest('.pst')){const r=e.getBoundingClientRect();if(r.top<300&&r.bottom>0&&r.bottom<innerHeight*.45&&r.width>innerWidth*.6)b=Math.max(b,r.bottom)}});document.querySelector('.pst').style.setProperty('--pst-top',Math.round(b)+'px')};setTimeout(setTop,300);addEventListener('resize',setTop);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTop()}),{rootMargin:'0px 0px -60% 0px'}).observe(st);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)st.dataset.s=e.target.parentNode.dataset.s}),{rootMargin:'-50% 0px 0px 0px'});document.querySelectorAll('.pst-s>div').forEach(x=>io.observe(x));
 const top=$('.pst-hd');if(top)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)st.dataset.s='-1'}),{rootMargin:'0px 0px -40% 0px'}).observe(top);
 const v=$('#psvid'),b=$('#psp');if(v&&b){const go=()=>{v.play().catch(()=>{});b.style.display='none'};b.onclick=go;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go();else v.pause()}),{threshold:.5}).observe(v)}}
 function penCmp(){const mn=l=>Math.min(...l.flatMap(p=>p.v.map(v=>mgOf(v)?v.p/mgOf(v):1e9)));const pe=[byId(393)].filter(Boolean),vi=[byId(65)].filter(Boolean);
