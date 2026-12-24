@@ -1,6 +1,6 @@
 # Baut index.html; hängt ?v=<VER> an alle Bildpfade (Cloudflare cacht Bilder 10 Jahre)
 import re
-VER='68'
+VER='69'
 s=open('src.html').read().replace('/*DATA*/',open('data.json').read()).replace('/*EXTRA*/',open('extra.json').read())
 s=re.sub(r'(video/[\w\-]+\.(?:mp4|webm|jpg|mp3))(?![?\w])',r'\1?v='+VER,s)
 s=re.sub(r'(img/[\w\-]+\.(?:webp|jpg|png))(?![?\w])',r'\1?v='+VER,s)
