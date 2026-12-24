@@ -1664,73 +1664,10 @@ document.documentElement.classList.add('nwoff');
 const rvIds=ex=>{try{return JSON.parse(localStorage.getItem('spx_rv')||'[]').filter(x=>x!==ex).map(byId).filter(Boolean)}catch(e){return[]}};
 function rvRail(ex,dark){const l=rvIds(ex);if(!l.length)return '';return '<div class="rvs'+(dark?' dk':'')+'"><div class="rvh"><h2>Zuletzt angesehen</h2><button type="button" class="rvx" data-rvclr>Leeren</button></div><div class="rvr">'+l.map(p=>'<a href="#p-'+p.s+'"><img src="'+im(p)+'" alt="" loading="lazy"><b>'+esc(p.n)+'</b><span>'+(p.v.length>1?'ab ':'')+eur(minP(p))+'</span></a>').join('')+'</div></div>'}
 /* views */
-function vStart(){if(location.hash==='#start-v1')return vStartV1();if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!window.__mx)return vStartMix();
- const best=[65,393,68,1051,428,71,1055,395].map(byId).filter(Boolean);
- const pens=P.filter(p=>p.pen);const penLo=Math.min(...pens.map(minP));
- const lo=k=>{const L=k==='pens'?pens:P.filter(p=>inCat(p,k));return L.length?Math.min(...L.map(minP)):0};
- const cnt=k=>k==='pens'?pens.length:P.filter(p=>inCat(p,k)).length;
- app.innerHTML=clSw()+`
- <section class="ph-hero sh-hero"><div class="ph-in sh-in">
-  <small>Peptrium</small>
-  <h1>Reine Peptide.<span>Ehrlich geprüft.</span></h1>
-  <p class="sh-sub">Für deine Laborforschung – aus Deutschland, neutral verpackt, in 2 Werktagen bei dir.</p>
-  <div class="sh-btn"><a class="btn" href="#shop">Zum Shop</a><a class="sh-lk" href="#k-pens">Pens entdecken <i>›</i></a></div>
-  <div class="sh-vis"><div class="sh-glow"></div><img src="img/hv-reta.webp" alt="Retatrutide 10 mg von Peptrium"></div>
-  <span class="ph-cu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.6c1.4.6 2.3 2 2.6 4.4"/></svg><span><b>2.500+</b> zufriedene Kunden</span></span>
-  <div class="ph-tr"><span>${ico.lab}HPLC-/LC-MS-geprüft</span><span>${ico.truck}Versand aus DE</span><span>${ico.box}Diskret verpackt</span></div>
- </div></section>
-
- <section class="ph-sec ph-l sh-cat"><div class="w"><span class="ph-k">Sortiment</span><h2 class="ph-h">Wofür forschst du?</h2></div>
-  <div class="sh-rail">${CATS.map(c=>'<a class="sh-ct" href="#k-'+c[0]+'"><span class="sh-cti"><img src="img/'+c[2]+'.webp" alt="" loading="lazy"></span><b>'+c[1].replace(/ &.*| und .*/,'')+'</b><small>'+cnt(c[0])+(cnt(c[0])===1?' Produkt':' Produkte')+'</small>'+(lo(c[0])?'<small>ab '+eur(lo(c[0]))+'</small>':'')+'</a>').join('')}</div>
- </section>
-
- <section class="ph-sec ph-l ph-pt0 sh-best"><div class="w"><div class="sh-hd"><div><span class="ph-k">Gerade beliebt</span><h2 class="ph-h">Bestseller.</h2></div><a href="#shop">Alle ›</a></div></div>
-  <div class="sh-rail sh-pr">${best.map(p=>'<div class="sh-pi">'+card(p)+'</div>').join('')}</div>
- </section>
- ${(()=>{const r=rvRail(0);return r?'<section class="w rvw">'+r+'</section>':''})()}
-
- <section class="ph-sec ph-l ph-pt0"><div class="w"><a class="sh-tile" href="#k-pens">
-  <span class="ph-k">Peptrium Pen</span><h2>Fertig gelöst.</h2><p>Kein Anmischen, kein Aufziehen – frisch befüllt nach deiner Bestellung.</p>
-  <span class="sh-tb"><span class="btn">Mehr erfahren</span><span class="sh-lk">ab ${eur(penLo)} <i>›</i></span></span>
-  <span class="sh-ti"><img src="img/pen2-zu.webp" alt="Peptrium Pen" loading="lazy"></span>
- </a></div></section>
-
- ${bunSec()}
- <section class="hnd" id="start-hand"><div class="w">
-  <div class="htx rv"><div class="ey5">Retatrutide 10 mg</div><h2>So kommt sie<br>bei dir an.</h2><p>Du bekommst das reine Pulver in der versiegelten Glasflasche und mischst es selbst mit Bac Water an. Fertig gemischt gibt es nur unsere <a href="#k-pens" class="ilk">Pens</a>.</p>
-  <ul><li><i>${ico.snow}</i><span><b>Als Pulver</b>gekühlt lange haltbar</span></li><li><i>${ico.lock}</i><span><b>Versiegelt</b>Gummistopfen und Kappe</span></li><li><i>${ico.calc}</i><span><b>Mit Bac Water</b>selbst anmischen</span></li></ul>
-  <div class="hcta"><a class="btn" href="#p-retatrutide">Retatrutide ansehen</a><a class="hlk" href="#rechner">Wie viel Bac Water? Zum Rechner →</a></div></div>
-  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><div class="hfx"><img src="img/hand-hell3.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i></div></div></div>
- </div></section>
-
- <section class="ph-sec ph-l"><div class="w"><span class="ph-k">Auf einen Blick</span><h2 class="ph-h">Darauf ist Verlass.<br><span>Bei jeder Bestellung.</span></h2>
-  <div class="ph-stats"><div><b>2</b><span>Werktage bis zu dir, mit DHL-Sendungsnummer</span></div><div><b>${FREE} €</b><span>ab hier versandkostenfrei nach Deutschland</span></div><div><b>10 %</b><span>Rabatt im Set oder ab 3 verschiedenen Peptiden</span></div><div><b>2.500+</b><span>zufriedene Kunden</span></div></div>
- </div></section>
-
- <section class="band tv2" style="padding-top:0"><div class="w"><div class="tvg">
-  <div class="tvc rv"><video class="tvv" id="hvid" poster="video/vertrauen-poster-v2c.jpg" muted loop playsinline preload="none" aria-label="Video mit Sprecher, 26 Sekunden: Laborprüfung, Versand, Support, Bezahlung"><source src="video/vertrauen-v2.mp4" type="video/mp4"><source src="video/vertrauen-v2.webm" type="video/webm"></video><button class="hsnd" id="hsnd" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg><span>Ton an</span></button><button class="hvp" id="hvp" aria-label="Video pausieren"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
-  <div class="tvt rv"><div class="ey5" style="color:#8E959E">In 26 Sekunden</div><h2>Geprüft. Diskret. <span class="mutc2">Schnell.</span></h2>
-   <p><b>Laborgeprüft:</b> Reinheit per HPLC, Identität per LC-MS – bevor eine Charge in den Shop kommt.</p>
-   <p><b>Diskret geliefert:</b> neutral verpackt, DHL mit Sendungsnummer, in der Regel in 2 Werktagen bei dir.</p>
-   <p><b>Echte Menschen:</b> Fragen beantworten wir per Telegram und E-Mail – auf Deutsch.</p></div>
- </div></div></section>
- <section class="proof" id="proof"><div class="hd2 rv"><div class="ey2">Kundenstimmen</div><h2>Das sagen <span class="chrome">unsere Kunden</span></h2>
-  <div class="sum2"><b>4,8</b><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
-  <div class="mq" data-dir="-1"></div><div class="mq" data-dir="1" style="margin-top:0"></div>
-  <img class="bot2" id="bot2" src="img/bottle.webp" alt=""><div class="fade"></div>${photoSec()}</section>
- ${whySec()}
- ${toolSec()}
- ${nlSec()}
- <section class="ph-sec ph-l" id="start-faq"><div class="w"><span class="ph-k">Fragen</span><h2 class="ph-h">Kurz erklärt.</h2>
-  <div class="ph-faq">${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Was, wenn mein Paket verloren geht?','Dann schicken wir neu. Sobald die DHL-Nachforschung abgeschlossen ist, versenden wir deine Bestellung kostenlos noch einmal. Kommt etwas beschädigt an, reicht ein Foto.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung) oder mit Krypto. Mit Krypto sparst du 3 %.'],['Wie wird verpackt?','Neutral – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück desselben Peptids −10 %, im Set −10 % und ab 3 verschiedenen Peptiden −10 %.'],['Wofür sind die Produkte?','Ausschließlich für Laborforschungszwecke – nicht für den menschlichen oder veterinärmedizinischen Gebrauch.']].map(q=>'<details><summary>'+q[0]+'</summary><div class="c">'+q[1]+'</div></details>').join('')}</div>
-  <div class="ph-help" style="margin-top:26px"><b>Noch Fragen?</b><span>Schreib uns – dir antwortet ein Mensch aus dem Team.</span><div><a class="ph-hb" href="https://t.me/peptrium" target="_blank" rel="noopener">${TGI} Telegram</a><a class="ph-hb l" href="mailto:info@peptrium.com">E-Mail</a></div></div>
- </div></section>`;
-setTimeout(()=>{bunInit();nlInit()},0);
-}
-function vStartV1(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!window.__mx)return vStartMix();
+function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!window.__mx)return vStartMix();
  const best=['retatrutide','ghk-cu','peptrium-pen-retatrutide','cagrilintid','bpc-157','mots-c','glow','cjc-1295-ipamorelin'].map(s=>P.find(p=>p.s===s)).filter(Boolean);
  const fill=best.length<8?P.filter(p=>!best.includes(p)&&!p.acc).slice(0,8-best.length):[];
- const reta=byId(65);
+ const reta=byId(65);const penLo=Math.min(...P.filter(p=>p.pen).map(minP));
  app.innerHTML=clSw()+`
  <section class="hy">
   <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="rg r3"></div><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><div class="flr"></div><div class="btl"><img src="img/hv-reta.webp" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
@@ -1752,16 +1689,13 @@ function vStartV1(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!w
  </div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
   <div class="wwl rv"><i class="wa">→</i><div class="wwin"><div class="wtr"><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span></div></div></div>
-  <div class="bl2 rv">${CATS.map(c=>'<a href="#k-'+c[0]+'"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+CICO[c[0]]+'</svg></span><span><b>'+c[1].replace(/ &.*| und .*/,'')+'</b><small>'+(n=>n+(n===1?' Produkt':' Produkte'))(c[0]==='pens'?P.filter(p=>p.pen).length:P.filter(p=>inCat(p,c[0])).length)+'</small></span><i>→</i></a>').join('')}</div></div></section>
+  <div class="bl2 rv">${CATS.map(c=>'<a href="#k-'+c[0]+'"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+CICO[c[0]]+'</svg></span><span><b>'+c[1].replace(/ &.*| und .*/,'')+'</b><small>'+(n=>n+(n===1?' Produkt':' Produkte'))(c[0]==='pens'?P.filter(p=>p.pen).length:P.filter(p=>inCat(p,c[0])).length)+(L=>L.length?' · ab '+eur(Math.min(...L.map(minP))):'')(c[0]==='pens'?P.filter(p=>p.pen):P.filter(p=>inCat(p,c[0])))+'</small></span><i>→</i></a>').join('')}</div></div></section>
  ${bunSec()}
- <section class="band" style="padding-top:0"><div class="w"><div class="pen2 rv">
-  <div class="pt"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E">Peptrium Pen</div><h2 style="margin-top:8px"><span class="chrome">Peptrium-Pen.</span><br>Fertig gemischt.</h2><p>Kein Anmischen, kein Aufziehen. Mit Dosiszähler – frisch befüllt nach deiner Bestellung.</p></div>
-  <div class="pimg" id="penImg"><img src="img/pen-float-reta.webp" alt="Retatrutide Pen"><img src="img/pen-float-ghk.webp" alt="GHK-Cu Pen"><img src="img/pen-float-motsc.webp" alt="MOTS-c Pen"></div>
-  <div class="pb"><div class="dots2" id="penDots"><i class="on"></i><i></i><i></i></div><div class="tabs" id="penTabs"><button class="on" data-pen="0">Retatrutide</button><button data-pen="1">GHK-Cu</button><button data-pen="2">MOTS-c</button></div>
-  <div class="pinfo"><div><small id="penSz"></small><b id="penPr"></b></div><span id="penSt"></span></div>
-  <ul><li>${ico.check}Dosiszähler – exakt per Klick</li><li>${ico.check}Passende Pen Nadeln mit einem Tipp dazu</li><li>${ico.check}Frisch befüllt und diskret verschickt</li></ul>
-  <a class="btn" id="penGo" href="#p-peptrium-pen-retatrutide">Pen ansehen</a></div>
- </div></div></section>
+ <section class="band" style="padding-top:0"><div class="w"><a class="sh-tile rv" href="#k-pens">
+  <span class="ph-k">Peptrium Pen</span><h2>Fertig gelöst.</h2><p>Kein Anmischen, kein Aufziehen – frisch befüllt nach deiner Bestellung.</p>
+  <span class="sh-tb"><span class="btn">Mehr erfahren</span><span class="sh-lk">ab ${eur(penLo)} <i>›</i></span></span>
+  <span class="sh-ti"><img src="img/pen2-zu.webp" alt="Peptrium Pen" loading="lazy"></span>
+ </a></div></section>
  ${whySec()}
  <section class="band tv2 nwx" data-nw="32" style="padding-top:0"><div class="w"><div class="tvg">
   <div class="tvc rv"><video class="tvv" id="hvid" poster="video/vertrauen-poster-v2c.jpg" muted loop playsinline preload="none" aria-label="Video mit Sprecher, 26 Sekunden: Laborprüfung, Versand, Support, Bezahlung"><source src="video/vertrauen-v2.mp4" type="video/mp4"><source src="video/vertrauen-v2.webm" type="video/webm"></video><button class="hsnd" id="hsnd" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg><span>Ton an</span></button><button class="hvp" id="hvp" aria-label="Video pausieren"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
@@ -2390,7 +2324,7 @@ document.addEventListener('click',e=>{
 /* router */
 function route(){document.body.classList.remove('ph-hide-help');const h=location.hash.slice(1)||'start';document.documentElement.classList.toggle('ckm',h==='kasse');document.documentElement.classList.toggle('abm',h==='abo');$('#stk').classList.remove('on');if(curS)closeS();
  if(h.startsWith('p-'))vProduct(h.slice(2));else if(h==='shop')vShop();else if(h.startsWith('k-'))vShop(h.slice(2));else if(h==='kasse')vKasse();else if(h==='neu')vNeu();else if(h==='stil')vStil();else if(h==='konto'||h.startsWith('konto-'))vKonto(h.slice(6));else if(h==='rechner')vRechner();else if(h==='ratgeber'||h.startsWith('ratgeber-'))vRatgeber(h.slice(9));else if(h==='lexikon'||h.startsWith('lexikon-'))vLexikon(h.slice(8));else if(h==='lagerung')vLagerung();else if(h.startsWith('recht-'))vRecht(h.slice(6));else if(h==='kontakt')vKontakt();else if(h==='bestellstatus')vStatus();else if(h==='newsletter-danke')vNlDanke();else if(h==='ueber-uns')vUeber();else if(h==='abo-modell')vAboInfo();else if(h==='aktion'||h.startsWith('aktion-'))vAktion(h.slice(7));else if(h==='tiktok')vTikTok();else if(h==='altersabfrage'){LS2.s('spx_age','');history.replaceState(null,'','#start');vStart();ageGate(true);}else if(h==='popup'){history.replaceState(null,'','#start');vStart();setTimeout(()=>nlPop('normal'),300);}else if(h==='popup-aktion'){history.replaceState(null,'','#start');vStart();setTimeout(()=>nlPop('aktion'),300);}else if(h==='cookies'){history.replaceState(null,'','#start');vStart();cookieBar(true);}else if(h==='abo')vAbo();else if(h==='partner'||h==='partner-konto')vPartner(h.slice(8));else if(h==='404'||!(h==='start'||h.startsWith('start-')||['qualitaet','cart',''].includes(h)))v404();else if(h==='finder'){history.replaceState(null,'','#start');if(!$('.hy'))vStart();setTimeout(finder,50);return}
- else{if(!$('.hero')&&!$('.c-hero')&&!$('.sh-hero'))vStart();const el=h.startsWith('start-')&&document.getElementById(h);if(el){el.scrollIntoView();return}}
+ else{if(!$('.hero')&&!$('.c-hero'))vStart();const el=h.startsWith('start-')&&document.getElementById(h);if(el){el.scrollIntoView();return}}
  if(!h.startsWith('start-'))scrollTo(0,0)}
 function fx(){const hfb=$('#helpFab');if(hfb&&!hfb.dataset.on){hfb.dataset.on=1;const sh=$('#helpSh');const op=o=>{sh.classList.toggle('on',o);sh.setAttribute('aria-hidden',!o)};hfb.onclick=()=>op(true);sh.addEventListener('click',e=>{if(e.target.closest('[data-hclose]'))op(false)});setTimeout(()=>hfb.classList.add('tx'),2500);setTimeout(()=>hfb.classList.remove('tx'),9000)}
  const hv=$('#hvid');if(hv&&!hv.dataset.on){hv.dataset.on=1;let userPaused=false;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!red)new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!userPaused){hv.preload='auto';const pl=hv.play();pl&&pl.catch(()=>{})}}else hv.pause()},{threshold:.35}).observe(hv);const bt=$('#hvp'),sn=$('#hsnd');if(sn)sn.onclick=()=>{const on=hv.muted;hv.muted=!on;if(on){hv.currentTime=0;userPaused=false;hv.play();bt.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'}sn.classList.toggle('on',on);sn.querySelector('span').textContent=on?'Ton aus':'Ton an';sn.setAttribute('aria-label',on?'Ton ausschalten':'Ton einschalten');sn.querySelector('svg').innerHTML=on?'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>'};bt.onclick=()=>{if(hv.paused){userPaused=false;hv.play();bt.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';bt.setAttribute('aria-label','Video pausieren')}else{userPaused=true;hv.pause();bt.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>';bt.setAttribute('aria-label','Video abspielen')}}}
