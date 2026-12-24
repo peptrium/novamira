@@ -17,9 +17,16 @@ html,body{width:600px;background:#0B1630}
 .mg{font-size:12px;color:#AFC0DE;margin-top:2px}
 .w{font-size:12px;color:#8FA2C7;margin-top:8px}.w s{color:#C9D6EE}
 .big .mg{color:#E1CFA5}
+.p.silv{background:radial-gradient(70% 60% at 50% 0%,#4A2E6E 0%,#24163F 50%,#140C26 100%);padding-top:30px}
+.silv .c{border-color:rgba(242,208,138,.35);background:linear-gradient(180deg,rgba(242,208,138,.10),rgba(255,255,255,.02))}
+.silv .mg{color:#E1CFA5}.silv .hd span{color:#E8C77E}
+.fw{position:absolute;border-radius:50%;pointer-events:none}
+.fw i{position:absolute;width:4px;height:4px;border-radius:50%;left:50%;top:50%}
 </style></head><body><div class="p" id="p"></div><script>
 const T={small:['Ab 150 €','<em>eine</em> davon gratis','DU WÄHLST',[['reta.png','Retatrutide','10 mg','79,90'],['ghk.png','GHK-Cu','50 mg','39,90'],['mots.png','MOTS-c','10 mg','34,90'],['bpc.png','BPC-157','10 mg','39,90']]],
+silv:['Nur heute ab 150 €','<em>eine große</em> gratis','',[['r20.webp','Retatrutide','20 mg','149,90'],['g100.webp','GHK-Cu','100 mg','74,90'],['cagri.webp','Cagrilintid','10 mg','104,90'],['glow.png','GLOW','70 mg','139,90']]],
 big:['Ab 250 €','<em>eine große</em> gratis','BIS 149,90 € WERT',[['r20.webp','Retatrutide','20 mg','149,90'],['g100.webp','GHK-Cu','100 mg','74,90'],['cagri.webp','Cagrilintid','10 mg','104,90'],['glow.png','GLOW','70 mg','139,90']]]};
-const k=location.search.slice(1)||'small',t=T[k],p=document.getElementById('p');if(k==='big')p.classList.add('big');
+const k=location.search.slice(1)||'small',t=T[k],p=document.getElementById('p');if(k==='big')p.classList.add('big');if(k==='silv'){p.classList.add('silv');}
 p.innerHTML='<div class="hd"><b>'+t[0]+': '+t[1]+'</b><span>'+t[2]+'</span></div><div class="row">'+t[3].map(x=>'<div class="c"><span class="tag">GRATIS</span><div class="im"><img src="'+x[0]+'"></div><div class="n">'+x[1]+'</div><div class="mg">'+x[2]+'</div><div class="w">Wert '+x[3]+' €</div></div>').join('')+'</div>';
+if(k==='silv'){[[70,40,'#F2D08A',46],[520,30,'#C9B6FF',40],[300,18,'#FFFFFF',30]].forEach(([x,y,c,r])=>{const f=document.createElement('div');f.className='fw';f.style.left=x+'px';f.style.top=y+'px';for(let i=0;i<14;i++){const d=document.createElement('i'),a=i/14*6.283;d.style.background=c;d.style.opacity=.5+.5*(i%2);d.style.transform='translate('+(Math.cos(a)*r-2)+'px,'+(Math.sin(a)*r-2)+'px)';f.appendChild(d)}p.prepend(f)});p.querySelector('.hd').style.position='relative';p.querySelector('.hd').style.marginTop='34px'}
 </script></body></html>
