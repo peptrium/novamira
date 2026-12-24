@@ -39,6 +39,15 @@ Eine dieser Varianten:
 - **B:** EIN Vial als Freisteller in sehr hoher Auflösung (Bestseller Retatrutide). So ist es aktuell im Entwurf.
 - **C:** Kurzes Video (5–8 s), ein Vial dreht sich langsam auf dunklem Grund. Das wirkt am hochwertigsten.
 
+## 2b. Hand mit Flasche (Startseite, Idee von Orovia – 24.12.2026)
+- 1 Flasche mit Peptrium-Etikett (am besten Retatrutide 10 mg), Etikett sauber und gerade
+- weißer Nitrilhandschuh, frisch und faltenarm; Hand von unten rechts, Daumen und Zeigefinger halten die Flasche unten, Etikett frei
+- Hintergrund: einfarbig (weiße Wand, Karton oder Tuch), nichts anderes im Bild
+- Licht: Tageslicht vom Fenster von der Seite, kein Blitz, keine Deckenlampe
+- Handy: hochkant, 1×-Linse (nicht Zoom), auf Flaschenhöhe, Flasche scharf, 10–15 Fotos mit leicht anderen Winkeln
+- Mir das Original schicken (als Datei, nicht als komprimiertes Chatbild)
+- Ich stelle frei, setze Peptrium-Hintergrund, retuschiere Glanz/Etikett; Effekt: leichtes Schweben + Lichtschimmer
+
 ## 3. Vertrauen – echte Fotos (macht den größten Unterschied)
 
 - **Paket:** fertig gepackter Karton von außen (neutral) und geöffnet (Inhalt, Polsterung, Kühlakku falls vorhanden).
