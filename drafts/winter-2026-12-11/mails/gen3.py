@@ -25,7 +25,7 @@ def m_nj3_start():
     rows += pick('nl-nj3-pick-big.jpg', 'nj-pick-big.png', L, 'Ab 250 €: Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis')
     rows += R(G.EY('SO EINFACH GEHT’S', th, 'center'), '26px 24px 10px', th)
     rows += R(steps(th), '0 16px 8px', th)
-    rows += R(info(th, '🎆 <b style="color:#fff">Silvester (31.12.):</b> Nur an diesem Tag gibt’s die große Auswahl schon ab 150 €.'), '22px 24px 6px', th)
+    rows += R(info(th, '🎆 <b style="color:#fff">Silvester:</b> Am 31.12. haben wir noch ein kleines Special für dich – schau an dem Tag in dein Postfach.'), '22px 24px 6px', th)
     rows += R(info(th, PEN), '12px 24px 6px', th)
     rows += R(btn('Flasche aussuchen →', L, th), '20px 22px 8px', th)
     rows += R(P('Gilt bis 3.1., solange der Vorrat reicht. Bei Vorkasse zählt der Bestelltag. Versand in 2 Werktagen, diskret verpackt.', th, 12.5, c=th['mu']), '8px 24px 28px', th)
