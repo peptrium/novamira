@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+html,body{width:600px;background:#0B1630}
+.p{position:relative;width:600px;padding:26px 18px 24px;font-family:Inter,sans-serif;color:#fff;background:radial-gradient(90% 80% at 50% 0%,#1E2E57 0%,#0E1A38 55%,#0B1630 100%);overflow:hidden}
+.p.big{background:radial-gradient(90% 80% at 50% 0%,#3A2E14 0%,#1E1A24 50%,#0B1630 100%)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 8px 6px}
+.hd b{font-size:26px;font-weight:800;letter-spacing:-.02em}.hd b em{font-style:normal;color:#F2D08A}
+.hd span{font-size:12px;font-weight:700;letter-spacing:.2em;color:#9FB3D9}
+.big .hd span{color:#E8C77E}
+.row{display:flex;gap:10px;margin-top:10px}
+.c{flex:1;position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);padding:14px 6px 12px;text-align:center}
+.big .c{border-color:rgba(242,208,138,.28)}
+.c .im{height:170px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.c .im:after{content:'';position:absolute;bottom:-4px;left:22%;right:22%;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.c img{height:160px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;background:linear-gradient(100deg,#FFF1C9,#F2D08A 45%,#D9A85A);color:#1A1406;font-size:10px;font-weight:800;letter-spacing:.14em;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.n{font-size:14px;font-weight:700;margin-top:12px;line-height:1.15}
+.mg{font-size:12px;color:#AFC0DE;margin-top:2px}
+.w{font-size:12px;color:#8FA2C7;margin-top:8px}.w s{color:#C9D6EE}
+.big .mg{color:#E1CFA5}
+</style></head><body><div class="p" id="p"></div><script>
+const T={small:['Ab 150 €','<em>eine</em> davon gratis','DU WÄHLST',[['reta.png','Retatrutide','10 mg','79,90'],['ghk.png','GHK-Cu','50 mg','39,90'],['mots.png','MOTS-c','10 mg','34,90'],['bpc.png','BPC-157','10 mg','39,90']]],
+big:['Ab 250 €','<em>eine große</em> gratis','BIS 149,90 € WERT',[['r20.webp','Retatrutide','20 mg','149,90'],['g100.webp','GHK-Cu','100 mg','74,90'],['cagri.webp','Cagrilintid','10 mg','104,90'],['glow.png','GLOW','70 mg','139,90']]]};
+const k=location.search.slice(1)||'small',t=T[k],p=document.getElementById('p');if(k==='big')p.classList.add('big');
+p.innerHTML='<div class="hd"><b>'+t[0]+': '+t[1]+'</b><span>'+t[2]+'</span></div><div class="row">'+t[3].map(x=>'<div class="c"><span class="tag">GRATIS</span><div class="im"><img src="'+x[0]+'"></div><div class="n">'+x[1]+'</div><div class="mg">'+x[2]+'</div><div class="w">Wert '+x[3]+' €</div></div>').join('')+'</div>';
+</script></body></html>
