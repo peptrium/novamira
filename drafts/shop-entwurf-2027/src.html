@@ -1287,8 +1287,8 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 footer .w>.cols:first-child{margin-top:0}
 
 /* Hand-Szene (v47) */
-.hnd{background:#F6F5F1;color:#0D0F12;padding:44px 0 50px;overflow:hidden}
-.hnd .w{display:grid;gap:18px;align-items:center}
+.hnd{background:#F6F5F1;color:#0D0F12;padding:44px 0 0;overflow:hidden;position:relative}
+.hnd .w{display:block}
 .hnd .ey5{color:#6A6860}
 .hnd h2{font-size:clamp(28px,7.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px}
 .hnd h2 em{font-style:normal;background:linear-gradient(100deg,#6b7077 0%,#0D0F12 40%,#8a9099 60%,#0D0F12 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hndt 6s ease-in-out infinite}
@@ -1299,10 +1299,11 @@ footer .w>.cols:first-child{margin-top:0}
 .hnd li i{width:22px;height:22px;border-radius:50%;background:#0D0F12;color:#fff;display:grid;place-items:center;flex:none}
 .hnd li i svg{width:12px;height:12px}
 .hnd .btn{max-width:300px}
-.hsc{position:relative;width:min(100%,460px);margin:0 auto;aspect-ratio:1122/1402}
+.hsc{position:relative;width:100vw;max-width:560px;margin:22px 0 0 calc(50% - 50vw);aspect-ratio:1122/1402}
+@media(min-width:560px){.hsc{margin-left:auto;margin-right:calc(50% - 50vw)}}
 .hsc .hglow{position:absolute;left:12%;right:12%;top:6%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:hglw 5s ease-in-out infinite}
 @keyframes hglw{50%{opacity:.55;transform:scale(1.06)}}
-.hsc .hfl{position:absolute;inset:0;animation:hflo 6s ease-in-out infinite;will-change:transform}
+.hsc .hfl{position:absolute;inset:0}
 @keyframes hflo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-.6deg)}}
 .hsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hsc .hgl{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(img/hand-vmask.png) center/100% 100% no-repeat;mask:url(img/hand-vmask.png) center/100% 100% no-repeat}
@@ -1315,7 +1316,7 @@ footer .w>.cols:first-child{margin-top:0}
 @keyframes hspk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}8%{opacity:1;transform:scale(1) rotate(45deg)}18%{opacity:0;transform:scale(.4) rotate(90deg)}}
 .hsc .hsh{position:absolute;left:22%;right:22%;bottom:-2%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,55,45,.22),transparent);animation:hshd 6s ease-in-out infinite}
 @keyframes hshd{50%{transform:scaleX(.86);opacity:.7}}
-@media(min-width:900px){.hnd{padding:80px 0}.hnd .w{grid-template-columns:1fr 1fr;gap:56px}.hnd .htx{order:-1}}
+@media(min-width:900px){.hnd{padding:0;min-height:min(760px,62vw)}.hnd .htx{width:46%;padding:96px 0}.hsc{position:absolute;right:0;bottom:0;top:0;height:100%;width:auto;max-width:none;margin:0}}
 @media(prefers-reduced-motion:reduce){.hsc *,.hnd h2 em{animation:none!important}}
 </style>
 </head>
@@ -1484,10 +1485,10 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  </section>
 
  <section class="hnd" id="start-hand"><div class="w">
-  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><img src="img/hand-hell2.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i><i class="hsp a"></i><i class="hsp b"></i></div><div class="hsh"></div></div>
   <div class="htx rv"><div class="ey5">Sorgfältig abgefüllt</div><h2>Jede Flasche. <em>Mit Sorgfalt.</em></h2><p>Lyophilisiert, versiegelt und neutral verpackt – so kommt jede Flasche bei dir an. In 2 Werktagen aus Deutschland.</p>
   <ul><li><i>${ico.check}</i>HPLC &amp; LC-MS geprüft</li><li><i>${ico.check}</i>Versiegelt und neutral verpackt</li><li><i>${ico.check}</i>In 2 Werktagen bei dir</li></ul>
   <a class="btn" href="#p-retatrutide">Retatrutide ansehen</a></div>
+  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><img src="img/hand-hell3.webp" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i><i class="hsp a"></i><i class="hsp b"></i></div></div>
  </div></section>
  <section class="band bsx"><div class="w"><div class="sh rv"><div><div class="ey5">Gerade beliebt</div><h2 style="margin-top:6px">Bestseller</h2></div><a href="#shop">Alle Produkte</a></div><div class="grid">${[65,393,68,1051].map(id=>card(byId(id))).join('')}</div></div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
