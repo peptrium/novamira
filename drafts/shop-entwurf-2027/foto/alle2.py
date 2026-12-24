@@ -39,7 +39,7 @@ for key,n,mg in L:
     if n=='Bac Water':bac(full)
     src=Image.open(full).convert('RGB')
     cut=src.copy();cut.putalpha(M);cut=cut.crop(BB)
-    if key.startswith('p'):
+    if True:
         for bg,sh,pre in [((246,245,241),110,'t'),((17,19,21),160,'d')]:
             im=Image.new('RGB',(900,900),bg);c=cut.copy();c.thumbnail((900,640),Image.LANCZOS)
             x=(900-c.size[0])//2;y=(900-c.size[1])//2+10

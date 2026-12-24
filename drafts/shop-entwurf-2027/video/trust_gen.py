@@ -44,7 +44,7 @@ for i,(t,s) in enumerate([('Vorkasse','Bankdaten zum Kopieren'),('Krypto','BTC, 
     el('pay','<b>%s</b><span>%s</span>'%(t,s),[18.9,19.8,20.5][i],21.3,'top:%dpx'%(390+i*140),dy=18)
 el('sub','✓ Gratisversand ab 150 €',20.8,21.3,'top:840px',dy=14)
 # Szene 6
-el('end','<img src="../img/a374.webp"><div class="wm">PEPTRIUM</div><div class="ln2"></div><div class="tg"><span class="w1">Geprüft.</span> <span class="w2">Diskret.</span> <span class="w3">Schnell.</span></div><div class="cta">Zum Sortiment →</div><div class="ft">Nur für Forschungs- und Laborzwecke.</div>',21.4,26.5,'top:380px',dy=30,fade=.6)
+el('end','<img src="../img/a374.webp"><div class="wm">PEPTRIUM</div><div class="ln2"></div><div class="tg"><span class="w1">Geprüft.</span> <span class="w2">Diskret.</span> <span class="w3">Schnell.</span></div><div class="cta">peptrium.com</div><div class="ft">Nur für Forschungs- und Laborzwecke.</div>',21.4,26.5,'top:380px',dy=30,fade=.6)
 for k,t0 in (('w1',21.5),('w2',22.45),('w3',23.2)):
     kf(k,[(0,'opacity:.15'),(t0,'opacity:.15'),(t0+.25,'opacity:1'),(T-.4,'opacity:1'),(T,'opacity:.15')])
 K.append('.end .tg span{display:inline-block}'+''.join('.end .%s{animation:%s %ss linear infinite}'%(k,k,T) for k in ('w1','w2','w3')))
