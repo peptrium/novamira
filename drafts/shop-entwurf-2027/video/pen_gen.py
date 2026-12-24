@@ -2,8 +2,14 @@
 # im Ordner video/ ausführen: python3 pen_gen.py ; Render: node render_pen.js [preview]
 T=30.0
 K=[]
+TN=28.6
+OLD=[0,3.6,9.4,14.4,18.8,23.9,27.1,30.0];NEW=[0,2.2,8.35,13.0,16.45,21.5,24.35,28.6]
+def warp(t):
+    for i in range(len(OLD)-1):
+        if t<=OLD[i+1]:return NEW[i]+(t-OLD[i])/(OLD[i+1]-OLD[i])*(NEW[i+1]-NEW[i])
+    return NEW[-1]
 def kf(name,steps):
-    K.append('@keyframes %s{%s}'%(name,''.join('%.3f%%{%s}'%(max(0,min(100,t/T*100)),v) for t,v in steps)))
+    K.append('@keyframes %s{%s}'%(name,''.join('%.3f%%{%s}'%(max(0,min(100,warp(t)/TN*100)),v) for t,v in steps)))
     return 'animation:%s %ss linear infinite'%(name,T)
 n=[0]
 def show(a,b,dy=24,sc=1,fade=.45):
@@ -120,5 +126,6 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#07080A;
 <div class="bars">@@B@@</div>
 @@H@@
 <i class="vig"></i></div></body></html>'''.replace('@@K@@','\n'.join(K)).replace('@@B@@',bars).replace('@@H@@','\n'.join(H)).replace('@@T@@',str(T))
+html=html.replace(str(T)+'s',str(TN)+'s')
 open('pen.html','w').write(html)
 print(len(html))

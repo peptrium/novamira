@@ -3,7 +3,7 @@ const PREV=process.argv[2]==='preview',DIR='/tmp/claude-0/s/664244663591/scratch
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:720,height:1280}});
 await p.goto('http://127.0.0.1:8765/video/pen.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 fs.rmSync(DIR,{recursive:true,force:true});fs.mkdirSync(DIR,{recursive:true});
-const times=PREV?[2.5,6.5,8.5,12.5,17.5,21.5,25.8,29]:Array.from({length:900},(_,i)=>i/30);let i=0;
+const times=PREV?[1.5,5,7.5,11.5,15,19,23,27]:Array.from({length:858},(_,i)=>i/30);let i=0;
 for(const t of times){await p.evaluate(t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000}),t);await p.screenshot({path:`${DIR}/${String(i++).padStart(4,'0')}.jpg`,type:'jpeg',quality:92})}
 await b.close();
 if(!PREV){const o='/home/user/novamira/drafts/shop-entwurf-2027/video';
