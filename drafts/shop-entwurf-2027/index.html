@@ -391,7 +391,7 @@ html.dk .stars i{color:#F5C451}
 /* v2 premium */
 .chrome{background:linear-gradient(180deg,#fff 0%,#E4E7EB 38%,#9AA1AA 62%,#F2F4F6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero2{position:relative;background:#050608;color:#fff;overflow:hidden;min-height:max(640px,calc(100svh - 150px));max-height:920px;display:flex;flex-direction:column}
-.hero2 .bg{position:absolute;inset:0;background:url(img/hero.webp?v=52) center bottom/cover no-repeat;top:22%;transform:scale(1.08);animation:hz 9s ease-out forwards}
+.hero2 .bg{position:absolute;inset:0;background:url(img/hero.webp?v=53) center bottom/cover no-repeat;top:22%;transform:scale(1.08);animation:hz 9s ease-out forwards}
 @keyframes hz{to{transform:scale(1)}}
 .hero2:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#050608 0%,#050608 24%,transparent 40%,transparent 58%,rgba(5,6,8,.9) 88%,#050608)}
 .hero2 .in{position:relative;z-index:2;padding:30px 20px 0;text-align:center}
@@ -499,7 +499,7 @@ header.sc{box-shadow:0 6px 24px rgba(13,15,18,.07)}
 @keyframes rot{to{transform:rotate(360deg)}}
 .btl{position:absolute;left:72px;top:30px;width:86px;animation:fl3 6s ease-in-out infinite;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7))}
 .btl img{width:100%;display:block}
-.btl .sweep{position:absolute;inset:0;-webkit-mask:url(img/hv-reta.webp?v=52) center/100% 100% no-repeat;mask:url(img/hv-reta.webp?v=52) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:300% 100%;animation:sw 4.5s ease-in-out infinite}
+.btl .sweep{position:absolute;inset:0;-webkit-mask:url(img/hv-reta.webp?v=53) center/100% 100% no-repeat;mask:url(img/hv-reta.webp?v=53) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:300% 100%;animation:sw 4.5s ease-in-out infinite}
 @keyframes sw{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
 @keyframes fl3{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(-3deg)}}
 .hy .in{position:relative;z-index:2}
@@ -1286,6 +1286,82 @@ html.cl .mx .sh h2,html.cl .feat2 h2{letter-spacing:-.03em}
 /* v46 Footer ohne Logo oben */
 footer .w>.cols:first-child{margin-top:0}
 
+
+/* v53: Hero-Produkt, Menü, Sets, Warum, Fotos, Punkte, Werkzeuge */
+.hb3 .ldot{width:9px;height:9px;border-radius:50%;background:#5BD08F;box-shadow:0 0 0 4px rgba(91,208,143,.18);margin:0 4px 0 7px;flex:none;animation:ldp 2.4s ease-in-out infinite}
+@keyframes ldp{50%{box-shadow:0 0 0 7px rgba(91,208,143,.05)}}
+.hpc{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:380px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:9px 14px 9px 9px;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hpc img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#fff;flex:none}
+.hpc span{display:flex;flex-direction:column;min-width:0;flex:1}
+.hpc small{font-size:11.5px;color:#E7C46A;letter-spacing:.02em}
+.hpc b{font:600 16px/1.2 Sora,sans-serif}
+.hpc em{font-style:normal;font-size:13px;color:#A3A9B1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpc>i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;color:#0D0F12;display:grid;place-items:center;flex:none}
+.hy .ctas{margin-top:12px}
+.hy .ctas .btn.pill3{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none;height:50px}
+.mm .msr{display:flex;align-items:center;gap:10px;width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 14px;color:var(--mut);font:inherit;font-size:15px;margin-top:4px;cursor:pointer}
+.mm .mpop{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 0;padding:0 2px 2px;align-items:center}
+.mm .mpop::-webkit-scrollbar{display:none}
+.mm .mpop span{font-size:12.5px;color:var(--mut);flex:none}
+.mm .mpop a{flex:none;width:auto!important;display:inline-flex!important;border:1px solid var(--line)!important;border-radius:99px;padding:6px 12px;min-height:0;font-size:13.5px;font-weight:600;background:#fff}
+.mm .macc{margin-top:14px;border:1px solid var(--line)!important;border-radius:16px;padding:10px 12px!important;gap:12px}
+.mm .macc .mai{width:38px;height:38px;border-radius:12px;background:var(--dark);color:#fff;display:grid;place-items:center;flex:none}
+.mm .macc i{margin-left:auto;font-style:normal;font-size:22px;color:var(--mut)}
+.mm .mtl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mm .mtl a{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line)!important;border-radius:16px;padding:10px 6px!important;min-height:0;gap:2px;background:#fff}
+.mm .mtl img{width:52px;height:52px;object-fit:contain;margin-bottom:4px}
+.mm .mtl b{font-size:14px}.mm .mtl small{font-size:11.5px;line-height:1.25}
+.mm .mdd{border-bottom:1px solid var(--line)}
+.mm .mdd summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:18px 0 12px}
+.mm .mdd summary::-webkit-details-marker{display:none}
+.mm .mdd summary:after{content:'+';font-size:20px;letter-spacing:0;color:var(--ink);font-weight:400}
+.mm .mdd[open] summary:after{content:'–'}
+.mm .mdd a:last-child{border-bottom:0}
+.mm .mcn{margin-left:auto;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:99px;padding:2px 9px}
+.mm .mrow{gap:12px}
+.mm .mri{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
+.mm .mri svg{width:18px;height:18px}.mm .mri.tg{background:#229ED9;color:#fff}.mm .mri.tg svg{width:17px;height:17px}
+.bxs b s{font-size:.62em;font-weight:500;color:var(--mut);margin-right:8px}
+.bxp{font-style:normal;font-size:11.5px;font-weight:700;background:var(--okbg);color:var(--ok);border-radius:99px;padding:2px 7px;margin-left:4px}
+.bxsv{margin:2px 0 0;font-size:13px;color:var(--ok);font-weight:600}
+.wyx .wyt{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.wyx .wyh,.wyx .wyr{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;gap:6px;padding:11px 14px}
+.wyx .wyh{background:var(--soft);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.wyx .wyh b{text-align:center;font-weight:700;color:var(--ink)}.wyx .wyh b+b{color:var(--mut)}
+.wyx .wyr{border-top:1px solid var(--line)}
+.wyx .wyr span{display:flex;flex-direction:column;font-size:14.5px;line-height:1.3}.wyx .wyr small{color:var(--mut);font-size:12.5px}
+.wyx .wyr i{font-style:normal;text-align:center;justify-self:center}
+.wyx .ok{width:28px;height:28px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center}.wyx .ok svg{width:14px;height:14px}
+.wyx .no{font-size:12px;color:var(--mut)}
+.wyx .wyp{display:flex;gap:14px;margin-top:14px;background:var(--dark);color:#fff;border-radius:22px;padding:18px}
+.wyx .wpi{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}.wyx .wpi svg{width:20px;height:20px}
+.wyx .wyp b{font-size:15.5px}.wyx .wyp p{color:#B8BDC4;font-size:13.5px;margin:6px 0 8px;line-height:1.5}.wyx .wyp a{color:#fff;font-weight:600;font-size:13.5px}
+@media(min-width:900px){.wyx .w{display:grid;grid-template-columns:1.4fr 1fr;gap:0 24px;align-items:end}.wyx .sh{grid-column:1/-1}.wyx .wyp{margin-top:0;flex-direction:column}}
+.rph{position:relative;z-index:3;margin-top:10px}
+.rphr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.rphr figure{flex:none;width:150px;margin:0;border-radius:16px;overflow:hidden;background:#15181D}
+.rphr img{width:150px;height:150px;object-fit:cover;display:block}.rphr figcaption{padding:8px 10px;font-size:12px;color:#9AA0A8}.rphr b{display:block;color:#fff}
+.rpc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;color:#fff;max-width:560px;margin:0 auto}
+.rpc .rpi{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}.rpc .rpi svg{width:20px;height:20px}
+.rpc>div{flex:1;min-width:170px;display:flex;flex-direction:column;font-size:13.5px;color:#B8BDC4}.rpc b{color:#fff;font-size:15px}.rpc em{font-style:normal;color:#E7C46A;font-weight:600}
+.rpc .cbtn{width:auto;flex:1 0 100%;margin:0;justify-content:center}
+@media(min-width:600px){.rpc .cbtn{flex:none}}
+.pt3{background:linear-gradient(160deg,#16191E,#0B0D10);color:#fff;border-radius:28px;padding:26px 20px;display:grid;gap:22px;overflow:hidden}
+.pt3 h2{font-size:clamp(28px,7.4vw,42px);line-height:1.06;margin:6px 0 10px}.pt3 p{color:#AEB4BB;font-size:14.5px;margin:0}
+.pst{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.pst li{display:flex;gap:12px;align-items:center}.pst i{font-style:normal;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.pst span{display:flex;flex-direction:column;font-size:13px;color:#9AA0A8}.pst b{color:#fff;font-size:14.5px}
+.ptb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}.ptb .btn{background:#fff;color:#0D0F12;width:auto;padding:0 26px}.ptb .hlk{color:#fff;text-decoration-color:rgba(255,255,255,.35)}
+.ptc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;align-self:start}
+.ptc small{color:#8E959E;font-size:12.5px}.ptc>b{display:block;font:700 34px/1.1 Sora,sans-serif;margin-top:4px}.ptc>b em{font:500 15px Inter,sans-serif;color:#7DD3A5}
+.ptbar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:12px 0}.ptbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9AA0A8,#fff)}
+.ptc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;color:#B8BDC4}.ptc li{display:flex;justify-content:space-between}.ptc li em{font-style:normal;color:#7DD3A5;font-weight:600}
+@media(min-width:900px){.pt3{grid-template-columns:1.2fr 1fr;padding:44px;align-items:center}}
+.tlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tlg a{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.tlg i{width:36px;height:36px;border-radius:11px;background:var(--dark);color:#fff;display:grid;place-items:center;margin-bottom:8px}.tlg i svg{width:17px;height:17px}
+.tlg b{font-size:14.5px}.tlg small{font-size:12.5px;color:var(--mut);line-height:1.3}
+@media(min-width:900px){.tlg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* Hand-Szene (v52) */
 .hnd{background:#F6F5F1;color:#0D0F12;padding:40px 0 0;overflow:hidden;position:relative}
 .hnd .w{display:block}
@@ -1333,7 +1409,7 @@ footer .w>.cols:first-child{margin-top:0}
  <div class="w">
   <div class="hd">
    <div class="l"><button class="ib" id="bMenu" aria-label="Menü"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menü</button></div>
-   <a href="#start" class="logo"><img src="img/a374.webp?v=52" alt="">Peptrium</a>
+   <a href="#start" class="logo"><img src="img/a374.webp?v=53" alt="">Peptrium</a>
    <div class="r">
     <a class="ib" href="#konto" aria-label="Konto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Konto</a>
     <button class="ib" id="bCart" aria-label="Warenkorb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Warenkorb<span class="badge" id="cnt" hidden>0</span></button>
@@ -1376,8 +1452,8 @@ footer .w>.cols:first-child{margin-top:0}
 <div class="toast" id="toast"></div>
 <nav class="tabbar nwx" data-nw="11" aria-label="Schnellzugriff"><a href="#start" data-tb="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Start</a><a href="#shop" data-tb="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Shop</a><button data-tb="search" id="tbS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Suche</button><button data-tb="wish" id="tbWb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Merkliste<span class="tbb" id="tbW" hidden></span></button><button data-tb="cart" id="tbC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Warenkorb<span class="tbb" id="tbN" hidden></span></button></nav>
 <a class="newpill" href="#neu">✦ Was ist neu?</a>
-<button class="helpfab nwx" data-nw="33" id="helpFab" aria-label="Hilfe und Kontakt"><span class="hf-av"><img src="img/a374.webp?v=52" alt=""></span><span class="hf-tx">Fragen?</span><i class="hf-dot"></i></button>
-<div class="helpsh" id="helpSh" aria-hidden="true"><div class="hs-bg" data-hclose></div><div class="hs-card"><div class="hs-hd"><span class="hf-av"><img src="img/a374.webp?v=52" alt=""></span><div><b>Peptrium Support</b><small><i class="hf-dot st"></i>Echte Menschen · auf Deutsch</small></div><button class="hs-x" data-hclose aria-label="Schließen">✕</button></div>
+<button class="helpfab nwx" data-nw="33" id="helpFab" aria-label="Hilfe und Kontakt"><span class="hf-av"><img src="img/a374.webp?v=53" alt=""></span><span class="hf-tx">Fragen?</span><i class="hf-dot"></i></button>
+<div class="helpsh" id="helpSh" aria-hidden="true"><div class="hs-bg" data-hclose></div><div class="hs-card"><div class="hs-hd"><span class="hf-av"><img src="img/a374.webp?v=53" alt=""></span><div><b>Peptrium Support</b><small><i class="hf-dot st"></i>Echte Menschen · auf Deutsch</small></div><button class="hs-x" data-hclose aria-label="Schließen">✕</button></div>
 <p class="hs-p">Frag uns zu Größe, Anmischen, Lagerung oder deiner Bestellung. Meist geht’s per Telegram am schnellsten.</p>
 <a class="cbtn tg" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.5 1.3z"/></svg></span>Auf Telegram schreiben<small>@peptrium</small></a>
 <a class="cbtn ml" href="mailto:info@peptrium.com"><span class="ci"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>E-Mail schreiben<small>info@peptrium.com</small></a>
@@ -1391,7 +1467,7 @@ const P=[{"id": 65, "n": "Retatrutide", "full": "Retatrutide", "s": "retatrutide
 const $=s=>document.querySelector(s), app=$('#app');
 const eur=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const im=p=>'img/t'+p.img.slice(1)+'.webp?v=52';
+const im=p=>'img/t'+p.img.slice(1)+'.webp?v=53';
 const byId=id=>P.find(p=>p.id===id);
 const minP=p=>Math.min(...p.v.map(v=>v.p));
 const TGI='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.5 1.3z"/></svg>',MLI='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>';
@@ -1429,7 +1505,9 @@ const save=()=>{try{localStorage.setItem('spx_cart',JSON.stringify(cart))}catch(
 const findV=vid=>{for(const p of P){const v=p.v.find(x=>x.id===vid);if(v)return[p,v]}return[]};
 function fly(src,from){try{const r=from.getBoundingClientRect(),c=$('#bCart').getBoundingClientRect(),f=document.createElement('img');f.src=src;f.className='fly';f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top+r.height/2-30)+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='translate('+(c.left+c.width/2-r.left-r.width/2)+'px,'+(c.top+c.height/2-r.top-r.height/2)+'px) scale(.25)';f.style.opacity='.4'});setTimeout(()=>{f.remove();const b=$('#cnt');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')},720)}catch(e){}}
 function addCart(vid,q=1,open=true){const it=cart.find(c=>c.v===vid);it?it.q+=q:cart.push({v:vid,q});save();drawCart();if(open===true)openS('cart');else if(open!=='q')toast('Hinzugefügt ✓')}
-function totals(){let sub=0,reg=0,n=0;cart.forEach(c=>{const[p,v]=findV(c.v);if(!p)return;const u=unit(p,v,c.q);sub+=u*c.q;reg+=(v.r||v.p)*c.q;n+=c.q});return{sub,reg,n}}
+function setDisc(){/* je vollständiges Set im Warenkorb: SET_PCT % auf dessen Teile */let d=0;const qty={};cart.forEach(c=>qty[c.v]=(qty[c.v]||0)+c.q);
+ SETS.forEach(s=>{const head=findV(s[2][0])[0];const hv=head.v.map(v=>v.id).filter(id=>qty[id]);for(const id of hv){const ids=[id,...s[2].slice(1)];let n=Math.min(...ids.map(i=>qty[i]||0));if(!n)continue;ids.forEach(i=>qty[i]-=n);d+=n*ids.reduce((a,i)=>a+findV(i)[1].p,0)*SET_PCT/100}});return Math.round(d*100)/100}
+function totals(){let sub=0,reg=0,n=0;cart.forEach(c=>{const[p,v]=findV(c.v);if(!p)return;const u=unit(p,v,c.q);sub+=u*c.q;reg+=(v.r||v.p)*c.q;n+=c.q});const sd=setDisc();sub-=sd;return{sub,reg,n,sd}}
 function drawCart(){
  const t=totals();$('#cnt').hidden=!t.n;$('#cnt').textContent=t.n;{const b=$('#tbN');if(b){b.hidden=!t.n;b.textContent=t.n}}$('#cTitle').textContent='Warenkorb'+(t.n?' ('+t.n+')':'');
  if(!cart.length){$('#cBd').innerHTML='<div class="empty"><p>Dein Warenkorb ist leer.</p><a class="btn" href="#shop" data-close>Produkte ansehen</a></div>';$('#cFt').innerHTML='';return}
@@ -1438,18 +1516,19 @@ function drawCart(){
  let h='<div class="ship">'+(need>0?'Noch <b>'+eur(need)+'</b> bis zum Gratisversand':'✓ <b>Gratisversand</b>'+(nextG?' · noch '+eur(nextG[0]-t.sub)+' bis '+nextG[1]+' gratis':' · alle Geschenke freigeschaltet'))+
   '<div class="bar"><i style="width:'+Math.min(100,t.sub/500*100)+'%"></i></div><div class="gifts">'+[[150,'Versand'],...GIFTS.map(g=>[g[0],g[1].split(' ')[0]])].map(g=>'<span class="'+(t.sub>=g[0]?'ok':'')+'">'+g[0]+' € '+g[1]+'</span>').join('')+'</div></div>';
  h+=cart.map(c=>{const[p,v]=findV(c.v);const u=unit(p,v,c.q);return '<div class="ci"><img src="'+im(p)+'" alt=""><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+(u<v.p?' · Mengenrabatt':'')+'</span><div class="qty"><button data-q="'+c.v+'" data-d="-1" aria-label="weniger">−</button><span>'+c.q+'</span><button data-q="'+c.v+'" data-d="1" aria-label="mehr">+</button></div></div><div class="e">'+(u<v.p?'<s>'+eur(v.p*c.q)+'</s>':'')+eur(u*c.q)+'</div></div>'}).join('');
- h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/t416.webp?v=52':g[1].startsWith('Reta')?'img/t415.webp?v=52':'img/t566.webp?v=52')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
+ h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/t416.webp?v=53':g[1].startsWith('Reta')?'img/t415.webp?v=53':'img/t566.webp?v=53')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
  const hasVial=cart.some(c=>{const[p]=findV(c.v);return!p.pen&&!p.acc}), hasBac=cart.some(c=>findV(c.v)[0].id===74);
- if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/t418.webp?v=52" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
+ if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/t418.webp?v=53" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
  $('#cBd').innerHTML=h;
- $('#cFt').innerHTML=(t.reg>t.sub?'<div class="r sv"><span>Du sparst</span><span>−'+eur(t.reg-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL)</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><div class="ptsl nwx" data-nw="21">✦ Mit dieser Bestellung sammelst du <b>'+Math.round(t.sub*3).toLocaleString('de-DE')+' Punkte</b> (= '+eur(t.sub*.03)+')</div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto · Guthaben · Lieferung in 2 Werktagen</div>';
+ $('#cFt').innerHTML=(t.sd?'<div class="r sv"><span>Set-Rabatt</span><span>−'+eur(t.sd)+'</span></div>':'')+(t.reg-t.sd>t.sub+.001?'<div class="r sv"><span>Mengenrabatt</span><span>−'+eur(t.reg-t.sd-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL)</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><div class="ptsl nwx" data-nw="21">✦ Mit dieser Bestellung sammelst du <b>'+Math.round(t.sub*3).toLocaleString('de-DE')+' Punkte</b> (= '+eur(t.sub*.03)+')</div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto · Guthaben · Lieferung in 2 Werktagen</div>';
 }
 
 /* cards */
 const card=p=>{const v=p.v[0],more=p.v.length>1,pre=p.pre;return '<div class="card rv" data-pid="'+p.id+'"><button class="wish nwx" data-nw="23" data-wish="'+p.id+'" aria-label="Merken">'+heart(isW(p.id))+'</button><a href="#p-'+p.s+'" class="im"><img src="'+im(p)+'" alt="'+esc(p.n)+'" loading="lazy">'+(pre?'<span class="pill pre">Vorbestellung</span>':p.sales>40?'<span class="pill">Bestseller</span>':p.id>1050?'<span class="pill">Neu</span>':'')+'</a><div class="b">'+starsH(p.id)+'<a href="#p-'+p.s+'" class="n">'+esc(p.n)+'</a>'+(more?'<div class="vs">'+p.v.map((x,i)=>'<button class="'+(i?'':'on')+'" data-cv="'+x.id+'" data-cp="'+x.p+'">'+esc(x.l)+'</button>').join('')+'</div>':'<span class="sz">'+esc(v.l)+'</span>')+(p.q?'<span class="q">ab 3 Stück −10 %</span>':pre?'<span class="q" style="color:var(--mut)">−15 % bei Vorbestellung</span>':'')+'<div class="pp"><b class="cpr">'+eur(v.p)+(v.r>v.p?' <s>'+eur(v.r)+'</s>':'')+'</b></div><button class="cbuy" data-add="'+v.id+'">'+ico.plus+(pre?'Vorbestellen':'In den Warenkorb')+'</button></div></div>'};
 
+const SET_PCT=10;
 const SETS=[['Retatrutide Starter-Set','b-reta',[555,74,80,9100],'Bestseller'],['Pen-Set Retatrutide','b-pen',[547,908],'Neu'],['GHK-Cu Komplett-Set','b-ghk',[1011,74,80,9100],''],['BPC-157 Komplett-Set','b-bpc',[428,74,80,9100],'']];
-const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp?v=52" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum)+'</b>'+(sum>=FREE?'<span>✓ inkl. Gratisversand</span>':'<span>Alles für den Start</span>')+'</div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp?v=53" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum)+'</b>'+(sum>=FREE?'<span>✓ inkl. Gratisversand</span>':'<span>Alles für den Start</span>')+'</div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
 function finder(){let st=0,a={};const Q=[['Welcher Forschungsbereich?','bereich',[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Cagrilintid'],['regeneration','Regeneration','z. B. BPC-157, TB-500'],['aesthetik','Haut & Ästhetik','z. B. GHK-Cu, GLOW'],['fokus','Fokus','z. B. Semax, Selank'],['energie','Energie','z. B. MOTS-c']]],['Welche Lieferform?','form',[['vial','Vial','Pulver, selbst anmischen'],['pen','Pen','fertig gemischt, mit Dosiszähler'],['egal','Egal','zeig mir beides']]],['Wie erfahren bist du?','erf',[['neu','Einsteiger','ich brauche alles dazu'],['pro','Erfahren','nur das Peptid']]]];
  const draw=()=>{const b=$('#fBd');if(st<Q.length){const q=Q[st];b.innerHTML='<div class="fprog">'+Q.map((x,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div><p class="lab">Frage '+(st+1)+' von '+Q.length+'</p><h3 style="font-size:22px;margin-bottom:14px">'+q[0]+'</h3><div class="fopts">'+q[2].map(o=>'<button data-fo="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>'+(st?'<button class="fback" data-fb2>← Zurück</button>':'');return}
   let l=P.filter(p=>inCat(p,a.bereich)&&!p.acc);if(a.form==='pen')l=P.filter(p=>p.pen&&(a.bereich==='stoffwechsel'?p.id===393:a.bereich==='aesthetik'?p.id===395:a.bereich==='energie'?p.id===396:true));else if(a.form==='vial')l=l.filter(p=>!p.pen);if(!l.length)l=P.filter(p=>p.pen);l=l.slice(0,3);
@@ -1481,13 +1560,13 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  const reta=byId(65);
  app.innerHTML=clSw()+`
  <section class="hy">
-  <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="rg r3"></div><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><div class="flr"></div><div class="btl"><img src="img/hv-reta.webp?v=52" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
+  <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="rg r3"></div><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><div class="flr"></div><div class="btl"><img src="img/hv-reta.webp?v=53" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
   <div class="in">
-   <span class="hb2 up">${ico.lab}<span><b>Laborqualität</b>HPLC &amp; LC-MS geprüft</span></span>
-   <h1 class="up d1">Laborgeprüfte Peptide <span class="shine">für deine Forschung.</span></h1>
-   <p class="sub up d2">Sorgfältig analysiert, neutral verpackt und in 2 Werktagen aus Deutschland bei dir.</p>
-   <div class="ctas up d3"><a class="btn pill3" href="#shop">Zu den Produkten <i aria-hidden="true">→</i></a></div>
-   <div class="hk up d5"><div><b>≥ <span data-cu="99">99</span> %</b><span>Reinheit</span></div><div><b><span data-cu="2">2</span> Tage</b><span>Lieferzeit</span></div><div><b><i class="star">★</i> <span data-cu="4.8" data-dd="1">4,8</span></b><span>Bewertung</span></div></div>
+   <span class="hb2 up hb3"><i class="ldot"></i><span><b>Versand aus Deutschland</b>in 2 Werktagen bei dir</span></span>
+   <h1 class="up d1">Reine Peptide. <span class="shine">Ehrlich geprüft.</span></h1>
+   <p class="sub up d2">Für deine Laborforschung – neutral verpackt, mit DHL-Sendungsnummer.</p>
+   <a class="hpc up d3" href="#p-retatrutide"><img src="img/t415.webp?v=53" alt=""><span><small>★ Bestseller · ${RAT&&RAT[65]?String(RAT[65][0]).replace('.',','):'4,8'}</small><b>Retatrutide</b><em>${reta.v.map(v=>v.l).join(' · ')} · ab ${eur(Math.min(...reta.v.map(v=>v.p)))}</em></span><i aria-hidden="true">→</i></a>
+   <div class="ctas up d4"><a class="btn pill3" href="#shop">Alle Produkte <i aria-hidden="true">→</i></a></div>
   </div>
  </section>
 
@@ -1496,7 +1575,7 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
   <div class="htx rv"><div class="ey5">Retatrutide 10 mg</div><h2>So kommt sie<br>bei dir an.</h2><p>Du bekommst das reine Pulver in der versiegelten Glasflasche und mischst es selbst mit Bac Water an. Fertig gemischt gibt es nur unsere <a href="#k-pens" class="hlk2">Pens</a>.</p>
   <ul><li><i>${ico.snow}</i><span><b>Als Pulver</b>gekühlt lange haltbar</span></li><li><i>${ico.lock}</i><span><b>Versiegelt</b>Gummistopfen und Kappe</span></li><li><i>${ico.calc}</i><span><b>Mit Bac Water</b>selbst anmischen</span></li></ul>
   <div class="hcta"><a class="btn" href="#p-retatrutide">Retatrutide ansehen</a><a class="hlk" href="#rechner">Wie viel Bac Water? Zum Rechner →</a></div></div>
-  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><div class="hfx"><img src="img/hand-hell3.webp?v=52" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i></div></div></div>
+  <div class="hsc rv"><div class="hglow"></div><div class="hfl"><div class="hfx"><img src="img/hand-hell3.webp?v=53" alt="Hand im Laborhandschuh hält eine Flasche Retatrutide 10 mg von Peptrium" loading="lazy"><i class="hgl"></i></div></div></div>
  </div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
   <div class="wwl rv"><i class="wa">→</i><div class="wwin"><div class="wtr"><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span></div></div></div>
@@ -1504,15 +1583,13 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  ${bunSec()}
  <section class="band" style="padding-top:0"><div class="w"><div class="pen2 rv">
   <div class="pt"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8E959E">Nur bei Peptrium</div><h2 style="margin-top:8px"><span class="chrome">Peptrium-Pen.</span><br>Fertig gemischt.</h2><p>Kein Anmischen, kein Aufziehen. Mit Dosiszähler – frisch befüllt nach deiner Bestellung.</p></div>
-  <div class="pimg" id="penImg"><img src="img/pen-float-reta.webp?v=52" alt="Retatrutide Pen"><img src="img/pen-float-ghk.webp?v=52" alt="GHK-Cu Pen"><img src="img/pen-float-motsc.webp?v=52" alt="MOTS-c Pen"></div>
+  <div class="pimg" id="penImg"><img src="img/pen-float-reta.webp?v=53" alt="Retatrutide Pen"><img src="img/pen-float-ghk.webp?v=53" alt="GHK-Cu Pen"><img src="img/pen-float-motsc.webp?v=53" alt="MOTS-c Pen"></div>
   <div class="pb"><div class="dots2" id="penDots"><i class="on"></i><i></i><i></i></div><div class="tabs" id="penTabs"><button class="on" data-pen="0">Retatrutide</button><button data-pen="1">GHK-Cu</button><button data-pen="2">MOTS-c</button></div>
   <div class="pinfo"><div><small id="penSz"></small><b id="penPr"></b></div><span id="penSt"></span></div>
   <ul><li>${ico.check}Dosiszähler – exakt per Klick</li><li>${ico.check}Passende Pen Nadeln mit einem Tipp dazu</li><li>${ico.check}Gekühlt und diskret verschickt</li></ul>
   <a class="btn" id="penGo" href="#p-peptrium-pen-retatrutide">Pen ansehen</a></div>
  </div></div></section>
- <section class="band" id="qualitaet" style="background:var(--soft)"><div class="w"><div class="sh rv"><div><div class="mut" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Qualität</div><h2 style="margin-top:6px">So prüfen wir</h2></div></div>
-  <div class="stack2">${[['01','HPLC-Analyse','Misst die Reinheit – wie viel des Pulvers wirklich das Peptid ist. Unser Anspruch: mindestens 99 %.'],['02','LC-MS-Analyse','Bestätigt die Identität über die Molekülmasse. So ist sicher, dass drin ist, was draufsteht.'],['03','Kühl &amp; dunkel gelagert','Lyophilisiert, lichtgeschützt und bis zum Versand korrekt gelagert.']].map((q,i)=>'<div class="sc2" style="top:'+(128+i*14)+'px"><i>'+q[0]+'</i><b>'+q[1]+'</b><span>'+q[2]+'</span></div>').join('')}</div>
- </div></section>
+ ${whySec()}
  <section class="band tv2 nwx" data-nw="32" style="padding-top:0"><div class="w"><div class="tvg">
   <div class="tvc rv"><video class="tvv" id="hvid" poster="video/vertrauen-poster-v2c.jpg" muted loop playsinline preload="none" aria-label="Video mit Sprecher, 26 Sekunden: Laborprüfung, Versand, Support, Bezahlung"><source src="video/vertrauen-v2.mp4" type="video/mp4"><source src="video/vertrauen-v2.webm" type="video/webm"></video><button class="hsnd" id="hsnd" aria-label="Ton einschalten"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg><span>Ton an</span></button><button class="hvp" id="hvp" aria-label="Video pausieren"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
   <div class="tvt rv"><div class="ey5" style="color:#8E959E">In 26 Sekunden</div><h2>Geprüft. Diskret. <span class="mutc2">Schnell.</span></h2>
@@ -1524,11 +1601,13 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  <section class="proof" id="proof"><div class="hd2 rv"><div class="ey2">Kundenstimmen</div><h2>Das sagen <span class="chrome">unsere Kunden</span></h2>
   <div class="sum2"><b>4,8</b><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
   <div class="mq" data-dir="-1"></div><div class="mq" data-dir="1" style="margin-top:0"></div>
-  <img class="bot2" id="bot2" src="img/bottle.webp?v=52" alt=""><div class="fade"></div></section>
+  <img class="bot2" id="bot2" src="img/bottle.webp?v=53" alt=""><div class="fade"></div>${photoSec()}</section>
+ ${ptsSec()}
+ ${toolSec()}
  ${nlSec()}
  <section class="band" id="start-faq" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Häufige Fragen</h2></div>
-  <div class="askc rv nwx" data-nw="34"><span class="hf-av big"><img src="img/a374.webp?v=52" alt=""></span><b>Frag uns direkt</b><p>Die meisten Fragen sind im Chat schneller geklärt als hier im Text. Schreib uns – dir antwortet ein Mensch aus dem Team, kein Bot.</p><a class="cbtn tg" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="ci">${TGI}</span>Auf Telegram schreiben</a><a class="cbtn ml" href="mailto:info@peptrium.com"><span class="ci">${MLI}</span>E-Mail schreiben</a></div>
-  ${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung), Krypto oder mit deinem Peptrium-Guthaben.'],['Wie wird verpackt?','Neutral und unauffällig – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück −10 %, ab 5 Stück −15 %, ab 10 Stück −20 % pro Produkt. Dazu Geschenke ab 200 € Bestellwert.'],['Wofür sind die Produkte?','Ausschließlich für die Laborforschung, nicht für den menschlichen oder tierärztlichen Gebrauch.']].map(f=>'<details><summary>'+f[0]+'</summary><div class="c">'+f[1]+'</div></details>').join('')}
+  <div class="askc rv nwx" data-nw="34"><span class="hf-av big"><img src="img/a374.webp?v=53" alt=""></span><b>Frag uns direkt</b><p>Die meisten Fragen sind im Chat schneller geklärt als hier im Text. Schreib uns – dir antwortet ein Mensch aus dem Team, kein Bot.</p><a class="cbtn tg" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="ci">${TGI}</span>Auf Telegram schreiben</a><a class="cbtn ml" href="mailto:info@peptrium.com"><span class="ci">${MLI}</span>E-Mail schreiben</a></div>
+  ${[['Wie schnell wird geliefert?','Nach Zahlungseingang in der Regel innerhalb von 2 Werktagen, mit DHL und Sendungsnummer.'],['Was, wenn mein Paket verloren geht?','Dann schicken wir neu. Sobald die DHL-Nachforschung abgeschlossen ist, versenden wir deine Bestellung kostenlos noch einmal. Kommt etwas beschädigt an, schick uns ein Foto – wir ersetzen es.'],['Wie kann ich bezahlen?','Per Vorkasse (Überweisung), Krypto oder mit deinem Peptrium-Guthaben.'],['Wie wird verpackt?','Neutral und unauffällig – außen steht nichts über den Inhalt.'],['Gibt es Mengenrabatt?','Ja: ab 3 Stück −10 %, ab 5 Stück −15 %, ab 10 Stück −20 % pro Produkt. Unsere Komplett-Sets sind 10 % günstiger als einzeln. Dazu Geschenke ab 200 € Bestellwert.'],['Wofür sind die Produkte?','Ausschließlich für die Laborforschung, nicht für den menschlichen oder tierärztlichen Gebrauch.']].map(f=>'<details><summary>'+f[0]+'</summary><div class="c">'+f[1]+'</div></details>').join('')}
  </div></section>`;
 setTimeout(()=>{bunInit();nlInit()},0);
 }
@@ -1597,7 +1676,7 @@ function vKasse(){
  const keep=()=>{['em','fn','ln','st','zu','pz','ort'].forEach(id=>{const e=$('#'+id);if(e)K.d[id]=e.value});const n=$('#nl');if(n)K.d.nl=n.checked;const a=$('#agb');if(a)K.d.agb=a.checked;const p=document.querySelector('input[name=pay]:checked');if(p)K.d.pay=p.value};
  const sugg=()=>{const inC=id=>cart.some(c=>c.v===id);const c=[[74],[80],[1011],[71]].map(a=>a[0]).find(id=>!inC(id));if(!c)return null;const[p,v]=findV(c);return{p,v}};
  const sumHTML=k=>{return cart.map(c=>{const[p,v]=findV(c.v);return '<div class="ci"><span class="cim"><img src="'+im(p)+'" alt=""><em>'+c.q+'</em></span><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+'</span></div><div class="e">'+eur(unit(p,v,c.q)*c.q)+'</div></div>'}).join('')+
-  '<div class="cf2">'+(k.reg>k.sub?'<div class="r sv"><span>Mengenrabatt</span><span>−'+eur(k.reg-k.sub)+'</span></div>':'')+(k.d?'<div class="r sv"><span>Code '+esc(K.code)+'</span><span>−'+eur(k.d)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(k.sub)+'</span></div><div class="r"><span>Versand · DHL</span><span>'+(k.ship?eur(k.ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(k.tot)+'</span></div><div class="ptsl nwx" data-nw="21">✦ Du sammelst '+Math.round((k.tot-k.ship)*3).toLocaleString('de-DE')+' Punkte</div></div>'};
+  '<div class="cf2">'+(k.sd?'<div class="r sv"><span>Set-Rabatt</span><span>−'+eur(k.sd)+'</span></div>':'')+(k.reg-k.sd>k.sub+.001?'<div class="r sv"><span>Mengenrabatt</span><span>−'+eur(k.reg-k.sd-k.sub)+'</span></div>':'')+(k.d?'<div class="r sv"><span>Code '+esc(K.code)+'</span><span>−'+eur(k.d)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(k.sub)+'</span></div><div class="r"><span>Versand · DHL</span><span>'+(k.ship?eur(k.ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(k.tot)+'</span></div><div class="ptsl nwx" data-nw="21">✦ Du sammelst '+Math.round((k.tot-k.ship)*3).toLocaleString('de-DE')+' Punkte</div></div>'};
  const render=()=>{const k=calc(),s=K.step,d=K.d,sg=sugg();
  app.innerHTML=`<section class="w ckw"><div class="ckst"><a href="#cart" data-cartopen><i>${ico.check}</i>Warenkorb</a><span class="on"><i>2</i>Kasse</span><span><i>3</i>Fertig</span></div>
  <div class="cklay"><div class="ckmain">
@@ -1625,7 +1704,7 @@ function vKasse(){
    <label class="cons"><input type="checkbox" id="agb" ${d.agb?'checked':''}><span>Ich bin mindestens 18 Jahre alt und mit den <a href="#start">AGB</a> und <a href="#start">Widerrufsbestimmungen</a> einverstanden.</span></label><div class="fe" id="e_agb"></div>
    <button class="btn bigb" type="submit">${ico.lock} Zahlungspflichtig bestellen</button><div class="pm">Entwurf – es wird keine echte Bestellung ausgelöst.</div></div></div>
  </form>
- <a class="ckh" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="hf-av"><img src="img/a374.webp?v=52" alt=""></span><span><b>Fragen zur Bestellung?</b>Schreib uns auf Telegram – ein Mensch antwortet.</span></a>
+ <a class="ckh" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="hf-av"><img src="img/a374.webp?v=53" alt=""></span><span><b>Fragen zur Bestellung?</b>Schreib uns auf Telegram – ein Mensch antwortet.</span></a>
  </div><aside class="ckside"><h3>Deine Bestellung</h3>${sumHTML(k)}</aside></div></section>`;
  bind()};
  const V={em:v=>!v?'Bitte gib deine E-Mail-Adresse an.':!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)?'Die E-Mail sieht unvollständig aus – z. B. name@mail.de':'',fn:v=>v?'':'Bitte gib deinen Vornamen an.',ln:v=>v?'':'Bitte gib deinen Nachnamen an.',st:v=>!v?'Bitte gib Straße und Hausnummer an.':!/\d/.test(v+' '+($('#zu')?$('#zu').value:''))?'Die Hausnummer fehlt – z. B. Musterstraße 12':'',pz:v=>!v?'Bitte gib deine PLZ an.':(K.d.la==='DE'&&!/^\d{5}$/.test(v))?'Eine deutsche PLZ hat 5 Ziffern.':(K.d.la==='AT'&&!/^\d{4}$/.test(v))?'Eine österreichische PLZ hat 4 Ziffern.':'',ort:v=>v?'':'Bitte gib deinen Ort an.'};
@@ -1828,7 +1907,7 @@ function v404(){app.innerHTML=`<section class="rgh e404"><div class="w"><div cla
  <section class="w rgw"><div class="lxl">${[['#shop','Alle Produkte','Das ganze Sortiment'],['#k-pens','Peptrium-Pens','Fertig gemischt'],['#ratgeber','Ratgeber','Wissen kurz erklärt'],['#kontakt','Kontakt','Telegram oder E-Mail']].map(x=>'<a href="'+x[0]+'"><span><b>'+x[1]+'</b>'+x[2]+'</span><i>→</i></a>').join('')}</div><a class="btn" href="#start">Zur Startseite</a></section>`;
  $('#e4Q').onkeydown=e=>{if(e.key==='Enter'){openS('search');$('#q').value=e.target.value;doSearch()}}}
 const LS2={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-function ageGate(force){if(!force&&LS2.g('spx_age'))return cookieBar();const g=document.createElement('div');g.className='agx';g.innerHTML=`<div class="agl"><img src="img/a374.webp?v=52" alt=""><b>PEPTRIUM</b></div><div class="agc"><small>Nur für Laborforschung</small><h2>Bevor es losgeht</h2><p>Unsere Produkte sind ausschließlich für Forschungs- und Laborzwecke bestimmt.</p>
+function ageGate(force){if(!force&&LS2.g('spx_age'))return cookieBar();const g=document.createElement('div');g.className='agx';g.innerHTML=`<div class="agl"><img src="img/a374.webp?v=53" alt=""><b>PEPTRIUM</b></div><div class="agc"><small>Nur für Laborforschung</small><h2>Bevor es losgeht</h2><p>Unsere Produkte sind ausschließlich für Forschungs- und Laborzwecke bestimmt.</p>
  <label class="agk"><input type="checkbox" data-ag><span><b>Ich bin mindestens 18 Jahre alt</b></span><i></i></label><label class="agk"><input type="checkbox" data-ag><span><b>Nur für Forschungszwecke</b>Nicht für den menschlichen oder tierischen Gebrauch.</span><i></i></label>
  <button class="btn wht" id="agB" disabled>Weiter zum Shop</button><div class="agf"><a href="#recht-agb">AGB</a> · <a href="#recht-forschungsnutzung">Forschungsnutzung</a></div></div>`;document.body.appendChild(g);document.documentElement.classList.add('aglock');
  const ck=()=>{$('#agB').disabled=![...g.querySelectorAll('[data-ag]')].every(x=>x.checked)};g.querySelectorAll('[data-ag]').forEach(x=>x.onchange=ck);
@@ -1871,7 +1950,7 @@ function vAktion(k){k=AKT[k]?k:'neujahr';const a=AKT[k];const p=byId(65)||P[0];
  app.innerHTML=`<section class="w lrw" style="max-width:760px"><div class="bc"><a href="#start">Start</a> › Aktions-Baukasten</div><h1>Aktions-Baukasten</h1><p class="mut" style="margin:0">Eine Aktion = Name, Zeitraum, Regel, Farbe. Daraus entstehen automatisch alle Teile im Shop – und gehen zur Endzeit von selbst wieder aus.</p>
  <div class="lrn">${Object.keys(AKT).map(x=>'<a href="#aktion-'+x+'" class="'+(x===k?'on':'')+'">'+AKT[x].n+'</a>').join('')}</div>
  <p class="lab" style="margin:6px 0 0">1 · Leiste oben</p><div class="akbar" style="background:${a.bg};color:${a.c1}">${a.bar}</div>
- <p class="lab" style="margin:6px 0 0">2 · Startseite oben</p><div class="akh" style="background:${a.bg}"><small style="color:${a.c1}">${a.hey}</small><h2>${a.h.replace('<em>','<em style="color:'+a.c1+'">')}</h2><p>${a.sub}</p><div class="akcd"><span><b>2</b>Tage</span><span><b>14</b>Std</span><span><b>08</b>Min</span></div><span class="btn wht">Jetzt sichern</span><img src="img/hv-reta.webp?v=52" alt=""></div>
+ <p class="lab" style="margin:6px 0 0">2 · Startseite oben</p><div class="akh" style="background:${a.bg}"><small style="color:${a.c1}">${a.hey}</small><h2>${a.h.replace('<em>','<em style="color:'+a.c1+'">')}</h2><p>${a.sub}</p><div class="akcd"><span><b>2</b>Tage</span><span><b>14</b>Std</span><span><b>08</b>Min</span></div><span class="btn wht">Jetzt sichern</span><img src="img/hv-reta.webp?v=53" alt=""></div>
  <p class="lab" style="margin:6px 0 0">3 · Produktkarte</p><div class="akcard"><div class="akim"><img src="${im(p)}" alt=""><span style="background:${a.c1};color:#0D0F12">${a.badge}</span></div><div><b>${esc(p.n)}</b><span>ab ${eur(minP(p))}</span></div></div>
  <p class="lab" style="margin:6px 0 0">4 · Kaufbox</p><div class="akbb" style="border-color:${a.c1}">${ico.gift}<span>${a.bb}</span></div>
  <p class="lab" style="margin:6px 0 0">5 · Warenkorb</p><div class="akbb dk" style="background:${a.bg}"><span style="color:${a.c1}">${a.cart}</span></div>
@@ -1897,9 +1976,9 @@ document.documentElement.classList.toggle('cl',isCl());
 function vStartClean(){
  const best=['retatrutide','ghk-cu','peptrium-pen-retatrutide','cagrilintid'].map(s=>P.find(p=>p.s===s)).filter(Boolean);
  const tiles=[['stoffwechsel','Stoffwechsel','Retatrutide, Cagrilintid','#EDEBE5'],['regeneration','Regeneration','BPC-157, TB-500, GLOW','#E7ECE8'],['aesthetik','Ästhetik','GHK-Cu, MT-2','#EFE8E4'],['pens','Peptrium-Pens','Fertig gemischt','#E4E7EB']];
- const img=k=>({stoffwechsel:'img/c415.webp?v=52',regeneration:'img/c439.webp?v=52',aesthetik:'img/c416.webp?v=52',pens:'img/c535.webp?v=52'})[k];
+ const img=k=>({stoffwechsel:'img/c415.webp?v=53',regeneration:'img/c439.webp?v=53',aesthetik:'img/c416.webp?v=53',pens:'img/c535.webp?v=53'})[k];
  app.innerHTML=clSw()+`
- <section class="c-hero"><div class="w"><p class="c-ey">Forschungspeptide aus Deutschland</p><h1>Geprüft.<br>Diskret.<br><span>In 2 Tagen da.</span></h1><div class="c-stage"><span class="c-disc"></span><img class="c-hv" src="img/c415.webp?v=52" alt="Retatrutide Vial"><span class="c-tag t1">${ico.lab} HPLC ≥ 99 %</span><span class="c-tag t2">${ico.truck} 2 Werktage</span></div><div class="c-cta"><a class="btn" href="#shop">Zum Shop</a><a class="btn line" href="#finder">Welches Peptid passt?</a></div><p class="c-sub">Peptide mit HPLC- und LC-MS-Prüfung, neutral verpackt und per DHL verschickt.</p></div></section>
+ <section class="c-hero"><div class="w"><p class="c-ey">Forschungspeptide aus Deutschland</p><h1>Geprüft.<br>Diskret.<br><span>In 2 Tagen da.</span></h1><div class="c-stage"><span class="c-disc"></span><img class="c-hv" src="img/c415.webp?v=53" alt="Retatrutide Vial"><span class="c-tag t1">${ico.lab} HPLC ≥ 99 %</span><span class="c-tag t2">${ico.truck} 2 Werktage</span></div><div class="c-cta"><a class="btn" href="#shop">Zum Shop</a><a class="btn line" href="#finder">Welches Peptid passt?</a></div><p class="c-sub">Peptide mit HPLC- und LC-MS-Prüfung, neutral verpackt und per DHL verschickt.</p></div></section>
  <div class="c-strip"><div class="c-strip-in">${[0,1].map(()=>['HPLC-Reinheit ≥ 99 %','LC-MS-Identität','Versand in 2 Werktagen','Neutral verpackt','Antwort in 24 h','Gratisversand ab 150 €'].map(x=>'<span>'+x+'</span>').join('<i>·</i>')).join('<i>·</i>')}</div></div>
  <section class="w c-sec rv"><div class="c-h"><h2>Wofür forschst du?</h2><a href="#shop">Alle</a></div>
   <div class="c-tiles">${tiles.map(t=>'<a href="#k-'+t[0]+'" style="background:'+t[3]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span><img src="'+img(t[0])+'" alt=""></a>').join('')}</div></section>
@@ -1910,7 +1989,7 @@ function vStartClean(){
  <section class="w c-sec rv" id="qualitaet"><div class="c-h"><h2>So prüfen wir</h2></div>
   <div class="c-steps">${[['01','Synthese','Das Peptid wird als Pulver hergestellt und gefriergetrocknet.'],['02','HPLC','Misst die Reinheit – wie viel vom Inhalt wirklich das Peptid ist.'],['03','LC-MS','Bestätigt die Identität über die Molekülmasse – drin ist, was draufsteht.'],['04','Versand','Neutral verpackt, mit DHL und Sendungsnummer in 2 Werktagen.']].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join('')}</div>
   <a class="c-lk" href="#ratgeber-hplc-lc-ms-reinheit">HPLC und LC-MS einfach erklärt →</a></section>
- <section class="w c-sec rv"><a class="c-pen" href="#k-pens"><div><p class="c-ey lt">Neu</p><h2>Peptrium-Pen</h2><p>Fertig gemischt. Kein Anmischen, kein Bac Water, keine Spritzen.</p><span class="btn wht">Pens ansehen</span></div><img src="img/pen-float-reta.webp?v=52" alt=""></a></section>
+ <section class="w c-sec rv"><a class="c-pen" href="#k-pens"><div><p class="c-ey lt">Neu</p><h2>Peptrium-Pen</h2><p>Fertig gemischt. Kein Anmischen, kein Bac Water, keine Spritzen.</p><span class="btn wht">Pens ansehen</span></div><img src="img/pen-float-reta.webp?v=53" alt=""></a></section>
  <section class="w c-sec rv"><div class="c-h"><h2>Darauf kannst du dich verlassen</h2></div>
   <div class="c-list">${[['Ehrliche Angaben','Keine Dosierungs- oder Heilversprechen – nur Fakten zu Inhalt, Prüfung und Lagerung.'],['Versand aus Deutschland','DHL, 2 Werktage, Sendungsnummer per Mail, neutral verpackt.'],['Ersatz bei Problemen','Fehlt etwas oder ist etwas beschädigt, ersetzen wir es. (Regel folgt)'],['Menschen statt Bots','Telegram oder E-Mail – dir antwortet jemand aus dem Team.'],['Bezahlen ohne Risiko','Vorkasse oder Krypto. Kein Abo-Zwang, keine versteckten Kosten.']].map(x=>'<div>'+ico.check+'<span><b>'+x[0]+'</b>'+x[1]+'</span></div>').join('')}</div></section>
  <section class="proof c-proof" id="proof"><div class="hd2 rv"><h2>4,8 von 5</h2><div class="sum2"><div><div class="st">★★★★★</div><small>Durchschnitt unserer Kundenbewertungen</small></div></div></div>
@@ -1928,16 +2007,34 @@ function prodClean(p){if(!isCl()||$('.c-bbx'))return;const cta=$('#addB');if(!ct
  const anchor=$('#bix')||cta.parentElement;anchor.after(box);
  const sw=document.createElement('div');sw.innerHTML=clSw();app.prepend(sw.firstChild);
  if(!p.acc){const q=document.createElement('section');q.className='w c-sec c-pq';q.innerHTML='<div class="c-h"><h2>So prüfen wir '+esc(p.n.replace(/ Pen$/,''))+'</h2></div><div class="c-steps sm">'+[['HPLC','Reinheit ≥ 99 %'],['LC-MS','Identität bestätigt'],['Bericht','folgt je Charge']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>';const rv=$('#revs');(rv||app.lastElementChild).before(q)}}
-function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">Mit einem Tipp.</span></h2></div></div><div class="bx rv" id="bx"></div></div></section>`}
+
+function whySec(){const W=[['HPLC &amp; LC-MS geprüft','Reinheit und Identität jeder Charge','teils'],['Versand aus Deutschland','in der Regel in 2 Werktagen bei dir','teils'],['Fertig gemischte Pens','mit Dosiszähler, frisch befüllt','selten'],['Mengenrabatt &amp; Geschenke','ab 3 Stück −10 %, Geschenke ab 200 €','teils'],['Menschen statt Bots','Antwort per Telegram und E-Mail','selten'],['Ersatz bei Verlust','Paket weg? Wir schicken neu.','selten']];
+ return `<section class="band wyx" id="warum"><div class="w"><div class="sh rv"><div><div class="ey5">Warum Peptrium</div><h2 style="margin-top:6px">Der Unterschied. <span class="mutc2">Auf einen Blick.</span></h2></div></div>
+ <div class="wyt rv"><div class="wyh"><span>Was du bekommst</span><b>Peptrium</b><b>Viele Shops</b></div>${W.map(r=>'<div class="wyr"><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span><i class="ok">'+ico.check+'</i><i class="no">'+r[2]+'</i></div>').join('')}</div>
+ <div class="wyp rv"><span class="wpi">${ico.box}</span><div><b>Unser Versprechen: Paket weg? Wir schicken neu.</b><p>Geht deine Sendung bei DHL verloren, versenden wir kostenlos noch einmal, sobald die Nachforschung abgeschlossen ist. Kommt etwas beschädigt an, reicht ein Foto.</p><a href="#recht-versand-lieferzeit">So läuft das ab →</a></div></div>
+ </div></section>`}
+const RPH=[]; /* echte Kundenfotos: [bild, name, produkt] – sobald vorhanden */
+function photoSec(){return `<div class="w"><div class="rph rv">${RPH.length?'<div class="rphr">'+RPH.map(r=>'<figure><img src="'+r[0]+'" alt="Kundenfoto" loading="lazy"><figcaption><b>'+esc(r[1])+'</b>'+esc(r[2])+'</figcaption></figure>').join('')+'</div>':''}
+ <div class="rpc"><span class="rpi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Zeig uns dein Paket.</b><span>Foto per Telegram schicken – dafür gibt’s <em>100 Punkte</em>.</span></div><a class="cbtn tg" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="ci">${TGI}</span>Foto senden</a></div></div></div>`}
+function ptsSec(){return `<section class="band" id="start-punkte"><div class="w"><div class="pt3 rv">
+ <div class="ptx"><div class="ey5" style="color:#8E959E">Kundenkonto</div><h2>Bestellen.<br>Punkte sammeln. <span class="mutc2">Sparen.</span></h2><p>Mit deinem kostenlosen Konto bekommst du für jede Bestellung Punkte zurück – und löst sie im Warenkorb mit einem Tipp ein.</p>
+ <ol class="pst"><li><i>1</i><span><b>Bestellen wie gewohnt</b>für jeden Euro 3 Punkte</span></li><li><i>2</i><span><b>Extras sammeln</b>+100 für ein Foto oder eine Bewertung</span></li><li><i>3</i><span><b>Einlösen</b>1.000 Punkte = 10 € Rabatt</span></li></ol>
+ <div class="ptb"><a class="btn" href="#konto">Konto erstellen</a><a class="hlk" href="#konto-punkte">So funktioniert’s →</a></div><p class="bsp" style="color:#6E747C;margin-top:12px">Beispielwerte – die genauen Punkte legen wir vor dem Start fest.</p></div>
+ <div class="ptc"><small>Dein Punktestand</small><b>1.240 <em>= 12,40 €</em></b><div class="ptbar"><i style="width:62%"></i></div><ul><li><span>Bestellung 124 €</span><em>+372</em></li><li><span>Foto vom Paket</span><em>+100</em></li><li><span>Freund geworben</span><em>+500</em></li></ul></div>
+ </div></div></section>`}
+function toolSec(){const T=[['#rechner',ico.calc,'Peptid-Rechner','Wie viel Bac Water?'],['#finder',ico.lab,'Peptid-Finder','Passend zu deiner Forschung'],['#lagerung',ico.snow,'Lagerungs-Guide','Kühl, dunkel, haltbar'],['#lexikon',ico.box,'Peptid-Lexikon','Alle Peptide erklärt'],['#ratgeber',ico.check,'Ratgeber','Wissen kompakt'],['#bestellstatus',ico.truck,'Bestellstatus','Wo ist mein Paket?']];
+ return `<section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><div><div class="ey5">Kostenlos</div><h2 style="margin-top:6px">Werkzeuge &amp; Wissen</h2></div></div>
+ <div class="tlg rv">${T.map(t=>'<a href="'+t[0]+'"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')}</div></div></section>`}
+function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">10 % günstiger.</span></h2></div></div><div class="bx rv" id="bx"></div></div></section>`}
 function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
  const nm=x=>x.replace('Retatrutide Starter-Set','Starter-Set').replace('Pen-Set Retatrutide','Pen-Set').replace(' Komplett-Set','-Set');
  const desc=['Peptid, Bac Water, Spritzen und Alkoholtupfer – alles, was du zum Anmischen brauchst.','Fertig gemischt mit Dosiszähler – plus passende Pen Nadeln.','GHK-Cu mit Bac Water, Spritzen und Alkoholtupfern in einer Bestellung.','BPC-157 mit Bac Water, Spritzen und Alkoholtupfern in einer Bestellung.'];
  const draw=()=>{const s=SETS[k];const ids=s[2].slice();const mp=findV(ids[0])[0];ids[0]=sel[k]||ids[0];const items=ids.map(id=>findV(id));const sum=items.reduce((a,x)=>a+x[1].p,0);
   el.innerHTML='<div class="bxt" role="tablist">'+SETS.map((x,i)=>'<button role="tab" data-bk="'+i+'" class="'+(i===k?'on':'')+'">'+esc(nm(x[0]))+'</button>').join('')+'</div>'
-  +'<div class="bxc"><div class="bxi"><img src="img/'+s[1]+'.webp?v=52" alt="'+esc(s[0])+'">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bxb"><h3>'+esc(s[0])+'</h3><p class="bxd">'+desc[k]+'</p>'
+  +'<div class="bxc"><div class="bxi"><img src="img/'+s[1]+'.webp?v=53" alt="'+esc(s[0])+'">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bxb"><h3>'+esc(s[0])+'</h3><p class="bxd">'+desc[k]+'</p>'
   +(mp.v.length>1?'<div class="bxv"><span>Größe</span>'+mp.v.map(v=>'<button data-bv="'+v.id+'" class="'+(v.id===ids[0]?'on':'')+'">'+esc(v.l)+'</button>').join('')+'</div>':'')
   +'<ul class="bxl">'+items.map(([p,v])=>'<li><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><small>'+esc(v.l)+'</small></span><em>'+eur(v.p)+'</em></li>').join('')+'</ul>'
-  +'<div class="bxs"><span>Zusammen</span><b>'+eur(sum)+'</b></div><p class="bxf">'+(sum>=FREE?ico.check+' Gratisversand inklusive':ico.truck+' Noch '+eur(FREE-sum)+' bis Gratisversand')+'</p>'
+  +'<div class="bxs"><span>Im Set <em class="bxp">−'+SET_PCT+' %</em></span><b><s>'+eur(sum)+'</s>'+eur(sum*(1-SET_PCT/100))+'</b></div><p class="bxsv">Du sparst '+eur(sum*SET_PCT/100)+' gegenüber dem Einzelkauf</p><p class="bxf">'+(sum*(1-SET_PCT/100)>=FREE?ico.check+' Gratisversand inklusive':ico.truck+' Noch '+eur(FREE-sum*(1-SET_PCT/100))+' bis Gratisversand')+'</p>'
   +'<button class="btn" data-set="'+ids.join(',')+'">'+ico.plus+' Set in den Warenkorb</button></div></div>'};
  el.onclick=e=>{const a=e.target.closest('[data-bk]');if(a){k=+a.dataset.bk;draw();return}const b=e.target.closest('[data-bv]');if(b){sel[k]=+b.dataset.bv;draw()}};draw()}
 function nlSec(){return `<section class="nls" id="insider"><div class="w"><div class="nlw rv"><div class="nlt"><div class="tk"><div class="tkm"><small>Willkommens-Code</small><b>10 %</b><span>auf deine erste Bestellung</span></div><div class="tkc"><span>HALLO-</span><b>•••••</b></div><i class="tsh"></i></div></div>
@@ -1960,7 +2057,7 @@ function vStil(){const sw=[['--ink','#0D0F12','Schrift / Dunkel'],['--mut','#6B7
  </section>`}
 function vKonto(sub){
  sub=sub||'';let LG=false;try{LG=localStorage.getItem('spx_login')==='1'}catch(e){}
- if(!LG){app.innerHTML=`<section class="w lgw"><div class="lgc nwx" data-nw="42"><span class="hf-av big"><img src="img/a374.webp?v=52" alt=""></span><h1>Mein Peptrium</h1><p>Bestellungen verfolgen, mit einem Tipp nachbestellen, Abo und Guthaben verwalten.</p>
+ if(!LG){app.innerHTML=`<section class="w lgw"><div class="lgc nwx" data-nw="42"><span class="hf-av big"><img src="img/a374.webp?v=53" alt=""></span><h1>Mein Peptrium</h1><p>Bestellungen verfolgen, mit einem Tipp nachbestellen, Abo und Guthaben verwalten.</p>
   <div class="seg" id="lgS" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="on" data-m="link">Login-Link</button><button type="button" data-m="pw">Passwort</button><button type="button" data-m="reg">Neu hier</button></div>
   <label class="fl">E-Mail-Adresse<input id="lgE" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.de"></label>
   <label class="fl" id="lgN" hidden>Vorname<input autocomplete="given-name"></label><label class="fl" id="lgP" hidden>Passwort<span class="pwi"><input type="password" id="lgPw" autocomplete="current-password"><button type="button" class="pwe" id="lgEye" aria-label="Passwort zeigen">Zeigen</button></span><small class="pwh" id="lgPh" hidden>Mind. 8 Zeichen, z. B. Wörter + Zahl</small></label><label class="ck2" id="lgNl" hidden style="text-align:left"><input type="checkbox"><span>10 % Willkommens-Code per Newsletter (optional)</span></label><button type="button" class="lk" id="lgF" hidden style="justify-self:center">Passwort vergessen?</button>
@@ -1978,7 +2075,7 @@ function vKonto(sub){
  const trk=o=>'<div class="trk sm">'+['Bestellt','Bezahlt','Versendet','Zugestellt'].map((x,i)=>'<div class="'+(i<=o.st?'on':'')+'"><i></i>'+x+'</div>').join('')+'</div>';
  const ocard=(o,full)=>'<div class="oc2"><div class="och"><div><b>#'+o.nr+'</b><span>'+o.d+' · '+o.tot+'</span></div><em class="spl '+SC[o.st]+'">'+ST[o.st]+'</em></div>'+oi(o)+(full||o.st<3?trk(o):'')+
   (o.st===0?'<button class="btn" data-bank="'+o.nr+'">Bankdaten anzeigen</button>':'')+(o.dhl&&o.st===2?'<a class="btn line" href="#konto-bestellungen" data-dhl>'+ico.truck+' Sendung verfolgen · DHL</a>':'')+(o.st>0?'<button class="btn line" data-reorder="'+o.it.map(x=>x[0]).join(',')+'">↻ Nochmal bestellen</button>':'')+'</div>';
- const head=`<div class="kh"><div class="khr"><span class="hf-av"><img src="img/a374.webp?v=52" alt=""></span><div><small>Mein Peptrium</small><b>Hallo, Alex</b></div><button class="kout" id="kOut">Abmelden</button></div>
+ const head=`<div class="kh"><div class="khr"><span class="hf-av"><img src="img/a374.webp?v=53" alt=""></span><div><small>Mein Peptrium</small><b>Hallo, Alex</b></div><button class="kout" id="kOut">Abmelden</button></div>
   <div class="khk"><a href="#konto-punkte"><span>Punkte</span><b>1.240</b><small>= 12,40 €</small></a><a href="#konto-guthaben"><span>Guthaben</span><b>45,00 €</b><small>Aufladen →</small></a><a href="#konto-abo"><span>Abo</span><b>8.1.</b><small>nächste Lieferung</small></a></div></div>
   <nav class="ktabs">${TABS.map(t=>'<a href="#konto'+(t[0]?'-'+t[0]:'')+'" class="'+(t[0]===sub?'on':'')+'">'+t[1]+'</a>').join('')}</nav>`;
  let body='';
@@ -1986,7 +2083,7 @@ function vKonto(sub){
   <h2 class="kh2">Letzte Bestellung</h2>${ocard(O[1],true)}
   <h2 class="kh2">Schnell nachbestellen</h2><div class="kre">${[556,1011,74].map(id=>{const[p,v]=findV(id);return '<div><img src="'+im(p)+'" alt=""><b>'+esc(p.n)+'</b><span>'+esc(v.l)+' · '+eur(v.p)+'</span><button data-add1="'+id+'" aria-label="In den Warenkorb">'+ico.plus+'</button></div>'}).join('')}</div>
   <div class="kg2"><a href="#konto-freunde"><b>FREUND-ALEX12</b><span>Dein Code für Freunde · 2 geworben</span></a><a href="#konto" data-open-wish><b>${W.length} gemerkt</b><span>Merkliste</span></a></div>
-  <div class="app nwx" data-nw="25"><img src="img/a374.webp?v=52" alt=""><div><b>Peptrium als App</b><span>In Safari auf <b>Teilen</b> → <b>Zum Home-Bildschirm</b>. Dann ist dein Shop einen Tipp entfernt.</span></div></div>`}
+  <div class="app nwx" data-nw="25"><img src="img/a374.webp?v=53" alt=""><div><b>Peptrium als App</b><span>In Safari auf <b>Teilen</b> → <b>Zum Home-Bildschirm</b>. Dann ist dein Shop einen Tipp entfernt.</span></div></div>`}
  else if(sub==='bestellungen'){body='<div class="kflt">'+['Alle','Offen','Versendet','Zugestellt'].map((x,i)=>'<button class="chip'+(i?'':' on')+'" data-f="'+i+'">'+x+'</button>').join('')+'</div><div id="kOl">'+O.map(o=>'<div data-st="'+o.st+'">'+ocard(o,true)+'</div>').join('')+'</div><p class="hint">Fragen zu einer Bestellung? Schreib uns mit der Bestellnummer auf <a href="https://t.me/peptrium" target="_blank" rel="noopener">Telegram</a>.</p>'}
  else if(sub==='abo'){body=`<div class="abc nwx" data-nw="44"><div class="abh"><span class="spl paid">Aktiv</span><b>Nächste Lieferung am Fr, 8.1.</b><span>wird am 6.1. von deinem Guthaben bezahlt</span></div>
   ${oi({it:[[556,1],[74,1]]})}<div class="abp"><span>Preis pro Lieferung</span><b>135,58 € <s>159,80 €</s></b><small>−15 % ab der 2. Lieferung</small></div>
@@ -2019,12 +2116,16 @@ function vKonto(sub){
  const ow=app.querySelector('[data-open-wish]');if(ow)ow.onclick=e=>{e.preventDefault();drawWish();openS('wish')};
 }
 /* menu */
-$('#menuBd').innerHTML='<div class="feat"><a href="#p-retatrutide" data-close><img src="img/t415.webp?v=52" alt=""><span>Retatrutide<br><small>Bestseller</small></span></a><a href="#p-peptrium-pen-retatrutide" data-close><img src="img/t535.webp?v=52" alt=""><span>Retatrutide Pen<br><small>auch als Pen erhältlich</small></span></a></div>'+
- '<div class="grp">Shop</div><a href="#shop" data-close><span class="mi"><img src="img/t416.webp?v=52" alt=""></span>Alle Peptide</a><a href="#k-pens" data-close><span class="mi"><img src="img/t535.webp?v=52" alt=""></span>Peptrium-Pen<span class="nb">Neu</span></a><a href="#k-zubehoer" data-close><span class="mi"><img src="img/t418.webp?v=52" alt=""></span>Zubehör</a>'+
- '<div class="grp">Forschungsbereiche</div>'+[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Tesamorelin','t415'],['regeneration','Regeneration & Heilung','z. B. BPC-157, TB-500, KPV','t439'],['fokus','Fokus','z. B. Semax, Selank, CJC-1295','t440'],['energie','Energie','z. B. MOTS-c','t417'],['aesthetik','Ästhetik','z. B. GHK-Cu','t416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[3]+'.webp?v=52" alt=""></span><span>'+c[1]+'<small>'+c[2]+'</small></span></a>').join('')+'<a href="#shop" data-close><span class="mi" style="background:var(--soft);display:flex;align-items:center;justify-content:center">'+ico.box+'</span><span>Alle Produkte<small>Das komplette Sortiment</small></span></a>'+
- '<div class="grp">Werkzeuge & Wissen</div><a href="#finder" data-close>Peptid-Finder<span class="nb g">Neu</span></a><a href="#rechner" data-close>Peptid-Rechner</a><a href="#lagerung" data-close>Lagerungs-Guide</a><a href="#lexikon" data-close>Peptid-Lexikon</a><a href="#ratgeber" data-close>Ratgeber</a>'+
- '<div class="grp">Peptrium</div><a href="#ueber-uns" data-close>Über uns</a><a href="#abo-modell" data-close>Abo-Modell</a><a href="#partner" data-close>Partner-Programm</a><a href="#bestellstatus" data-close>Bestellstatus</a><a href="#kontakt" data-close>Kontakt</a>'+
- '<div class="help"><b>Fragen?</b>Wir antworten per Telegram (t.me/peptrium) oder E-Mail (info@peptrium.com) – meist innerhalb weniger Stunden.</div>';
+const MC=k=>k==='pens'?P.filter(p=>p.pen).length:k==='pep'?P.filter(p=>!p.pen&&!p.acc).length:P.filter(p=>inCat(p,k)).length;
+$('#menuBd').innerHTML='<button class="msr" data-tb="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Peptid oder Produkt suchen</button>'+
+ '<div class="mpop"><span>Beliebt:</span>'+[['retatrutide','Retatrutide'],['peptrium-pen-retatrutide','Reta-Pen'],['ghk-cu','GHK-Cu'],['bpc-157','BPC-157'],['bac-water','Bac Water']].map(x=>'<a href="#p-'+x[0]+'" data-close>'+x[1]+'</a>').join('')+'</div>'+
+ '<a class="macc" href="#konto" data-close><span class="mai"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>Mein Konto<small>Bestellungen, Punkte &amp; Guthaben</small></span><i>›</i></a>'+
+ '<div class="mtl">'+[['#shop','t416','Peptide',MC('pep')+' Flaschen'],['#k-pens','t535','Pens',MC('pens')+' fertig gemischt'],['#k-zubehoer','t418','Zubehör',MC('zubehoer')+' Artikel']].map(t=>'<a href="'+t[0]+'" data-close><img src="img/'+t[1]+'.webp?v=53" alt=""><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')+'</div>'+
+ '<details class="mdd"><summary>Forschungsbereiche</summary>'+[['stoffwechsel','Stoffwechsel','t415'],['regeneration','Regeneration & Heilung','t439'],['fokus','Fokus','t440'],['energie','Energie','t417'],['aesthetik','Ästhetik','t416']].map(c=>'<a href="#k-'+c[0]+'" data-close><span class="mi"><img src="img/'+c[2]+'.webp?v=53" alt=""></span><span>'+c[1]+'</span><span class="mcn">'+MC(c[0])+'</span></a>').join('')+'</details>'+
+ '<details class="mdd"><summary>Werkzeuge &amp; Wissen</summary><a href="#rechner" data-close>Peptid-Rechner</a><a href="#finder" data-close>Peptid-Finder<span class="nb g">Neu</span></a><a href="#lagerung" data-close>Lagerungs-Guide</a><a href="#lexikon" data-close>Peptid-Lexikon</a><a href="#ratgeber" data-close>Ratgeber</a></details>'+
+ '<a class="mrow" href="#bestellstatus" data-close><span class="mri">'+ico.truck+'</span>Bestellstatus &amp; Sendung</a>'+
+ '<a class="mrow" href="https://t.me/peptrium" target="_blank" rel="noopener"><span class="mri tg">'+TGI+'</span><span>Hilfe &amp; Kontakt<small>Antwort per Telegram, meist in wenigen Stunden</small></span></a>'+
+ '<div class="grp">Peptrium</div><a href="#ueber-uns" data-close>Über uns</a><a href="#abo-modell" data-close>Abo-Modell</a><a href="#partner" data-close>Partner-Programm</a><a href="#kontakt" data-close>Kontakt</a>';
 /* search */
 const popular=['Retatrutide','GHK-Cu','Pen','BPC-157','Bac Water'];
 const doSearch=()=>{const t=$('#q').value.trim().toLowerCase();const fz=t?fuzzy(t):{l:P.slice(0,5),fixed:''},l=fz.l;
