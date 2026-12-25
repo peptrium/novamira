@@ -47,6 +47,7 @@ the live server* through a custom ability — see below.
  v78 (25.12., Danke-Seite durchgegangen, Vorkasse + Krypto): „Verwendungszweck“ lief in die Bestellnummer → `.br.vz span{width:auto}`. Sonst ohne Fehler/Overflow.
  v79 (25.12.): Foto-Aufruf auf der Danke-Seite heißt „Wenn dein Paket da ist: Foto per Telegram schicken – 100 Punkte“ (`photoCall(1)`); im Konto bleibt „Zeig uns dein Paket.“
  v80 (25.12., user): Wort-Walze `.wwl` (Stoffwechsel/Regeneration/Ästhetik … läuft durch) wieder über der Liste „Wofür forschst du?“ – war in v74 entfernt.
+ v81 (25.12., user: „Wofür forschst du“ nimmt zu viel Platz): Liste `.bl2` → kompakte Kacheln `.bl2c` (mobil 2 Spalten, Symbol 36 px, nur „ab X €“, „Pens“ statt „Peptrium-Pens“, ungerade letzte Kachel volle Breite; Desktop 4 Spalten mit Produktanzahl); Wort-Walze bleibt. Liste mobil ~600 → 256 px.
  Shop-Vergleich 8 Wettbewerber in diesem Chat (Pepwerk/Aestx/Certa/Peptidebestellung/Deep Beauty/Medvi; Orovia+Peptiking blocken Browser – Googlebot-UA per curl geht). v41–v43: Set-Bilder aus dem Bundle-Foto des Users (`foto/bundle.py`: blaue Deckel → schwarz, Name/mg getauscht; Vorlage `foto/bundle-vorlage.jpg`), Alkoholtupfer 20 Stück 4,90 € als Entwurfs-Produkt 9100 in Starter-/GHK-/BPC-Set. **Im Live-Shop noch NICHT angelegt (user: später)** – dann Produkt + Foto + `sp_lager_recipes` (20 TUPF) + `sp_ek_items` + Packliste.
 
 ## How to connect / operate on the live site

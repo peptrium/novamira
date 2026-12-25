@@ -1497,6 +1497,16 @@ body.ph-hide-help .helpfab{opacity:0;pointer-events:none}
 @media(min-width:900px){.hnd{padding:0;min-height:min(760px,62vw)}.hnd .htx{width:46%;padding:96px 0}.hsc{position:absolute;right:0;bottom:0;top:0;height:100%;width:auto;max-width:none;margin:0}}
 @media(prefers-reduced-motion:reduce){.hsc *{animation:none!important}}
 .abc .abh{display:grid;gap:4px;justify-items:start;padding:0 0 12px;font-weight:400}.abc .abh b{font-size:18px}
+.bl2.bl2c{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:0}
+.bl2.bl2c a{flex-direction:row;gap:10px;padding:10px;border:1px solid var(--line);border-radius:var(--r-m,14px);background:#fff;min-width:0}
+.bl2.bl2c a>.cic{flex:0 0 36px!important;width:36px!important;height:36px;max-width:36px;border-radius:10px}
+.bl2.bl2c a>.cic svg{width:18px;height:18px}
+.bl2.bl2c b{font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl2.bl2c small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl2.bl2c span{min-width:0}
+.bl2.bl2c i{display:none}.bl2.bl2c small em{font-style:normal}@media(max-width:899px){.bl2.bl2c small em{display:none}}
+.bl2.bl2c a:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:900px){.bl2.bl2c{grid-template-columns:repeat(4,1fr);gap:12px}.bl2.bl2c a{padding:14px}.bl2.bl2c b{font-size:17px}.bl2.bl2c a:last-child:nth-child(odd){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -1692,7 +1702,7 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  </div></section>
  <section class="band"><div class="w"><div class="sh rv"><div><div class="ey5">Forschungsbereiche</div><h2 style="margin-top:6px">Wofür forschst du?</h2></div><a href="#shop">Alle</a></div>
   <div class="wwl rv"><i class="wa">→</i><div class="wwin"><div class="wtr"><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span><span>Stoffwechsel</span><span>Regeneration</span><span>Ästhetik</span><span>Fokus</span><span>Energie</span><span>Pens</span><span>Zubehör</span></div></div></div>
-  <div class="bl2 rv">${CATS.map(c=>'<a href="#k-'+c[0]+'"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+CICO[c[0]]+'</svg></span><span><b>'+c[1].replace(/ &.*| und .*/,'')+'</b><small>'+(n=>n+(n===1?' Produkt':' Produkte'))(c[0]==='pens'?P.filter(p=>p.pen).length:P.filter(p=>inCat(p,c[0])).length)+(L=>L.length?' · ab '+eur(Math.min(...L.map(minP))):'')(c[0]==='pens'?P.filter(p=>p.pen):P.filter(p=>inCat(p,c[0])))+'</small></span><i>→</i></a>').join('')}</div></div></section>
+  <div class="bl2 bl2c rv">${CATS.map(c=>'<a href="#k-'+c[0]+'"><span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+CICO[c[0]]+'</svg></span><span><b>'+c[1].replace(/ &.*| und .*/,'').replace('Peptrium-Pens','Pens')+'</b><small><em>'+(n=>n+(n===1?' Produkt':' Produkte'))(c[0]==='pens'?P.filter(p=>p.pen).length:P.filter(p=>inCat(p,c[0])).length)+'</em>'+(L=>L.length?'<em> · </em>ab '+eur(Math.min(...L.map(minP))):'')(c[0]==='pens'?P.filter(p=>p.pen):P.filter(p=>inCat(p,c[0])))+'</small></span><i>→</i></a>').join('')}</div></div></section>
  ${bunSec()}
  <section class="band" style="padding-top:0"><div class="w"><a class="sh-tile rv" href="#k-pens">
   <span class="ph-k">Peptrium Pen</span><h2>Fertig gelöst.</h2><p>Kein Anmischen, kein Aufziehen – frisch befüllt nach deiner Bestellung.</p>
