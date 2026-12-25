@@ -1560,6 +1560,18 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 /* v90 Startseite unten */
 #start-tools a>i{background:var(--soft)!important;color:var(--ink)!important}
 .askc .cbtn .ci{background:var(--soft)!important;color:var(--ink)!important}
+/* v91 Set-Inhalt als Symbol-Liste */
+.sih{margin:2px 0 -4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.sil{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sil li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25;min-width:0}
+.sil i{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--ink)}
+.sil svg{width:16px;height:16px}
+.sil b{font-weight:700}
+.bund .sil{grid-template-columns:1fr;gap:5px}.bund .sil i{width:24px;height:24px;border-radius:7px}.bund .sil svg{width:13px;height:13px}.bund .sil li{font-size:12.5px}
+.bxd{display:none}
+@media(max-width:699px){.bxi{aspect-ratio:2/1}}
+@media(max-width:699px){.sil{grid-template-columns:1fr;gap:6px}.sil i{width:26px;height:26px;border-radius:8px}.sil svg{width:14px;height:14px}.sil li{font-size:13.5px}}
+@media(min-width:700px){.bxi{aspect-ratio:auto;min-height:100%}.bxi img{position:absolute;inset:0}}
 </style>
 </head>
 <body>
@@ -1702,7 +1714,7 @@ const card=p=>{const v=p.v[0],more=p.v.length>1,pre=p.pre;return '<div class="ca
 
 const SET_PCT=10;
 const SETS=[['Retatrutide Starter-Set','b-reta',[555,74,80,9100],'Bestseller'],['Pen-Set Retatrutide','b-pen',[547,908],'Neu'],['GHK-Cu Komplett-Set','b-ghk',[1011,74,80,9100],''],['BPC-157 Komplett-Set','b-bpc',[428,74,80,9100],'']];
-const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum*(1-SET_PCT/100))+'</b><s>'+eur(sum)+'</s><span>−'+SET_PCT+' % im Set</span></div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3>'+setList(s[2])+'<div class="pr"><b>'+eur(sum*(1-SET_PCT/100))+'</b><s>'+eur(sum)+'</s><span>−'+SET_PCT+' % im Set</span></div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
 function finder(){let st=0,a={};const Q=[['Welcher Forschungsbereich?','bereich',[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Cagrilintid'],['regeneration','Regeneration','z. B. BPC-157, TB-500'],['aesthetik','Haut & Ästhetik','z. B. GHK-Cu, GLOW'],['fokus','Fokus','z. B. Semax, Selank'],['energie','Energie','z. B. MOTS-c']]],['Welche Lieferform?','form',[['vial','Vial','Pulver, selbst anmischen'],['pen','Pen','fertig gemischt, mit Dosiszähler'],['egal','Egal','zeig mir beides']]],['Wie erfahren bist du?','erf',[['neu','Einsteiger','ich brauche alles dazu'],['pro','Erfahren','nur das Peptid']]]];
  const draw=()=>{const b=$('#fBd');if(st<Q.length){const q=Q[st];b.innerHTML='<div class="fprog">'+Q.map((x,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div><p class="lab">Frage '+(st+1)+' von '+Q.length+'</p><h3 style="font-size:22px;margin-bottom:14px">'+q[0]+'</h3><div class="fopts">'+q[2].map(o=>'<button data-fo="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>'+(st?'<button class="fback" data-fb2>← Zurück</button>':'');return}
   let l=P.filter(p=>inCat(p,a.bereich)&&!p.acc);if(a.form==='pen')l=P.filter(p=>p.pen&&(a.bereich==='stoffwechsel'?p.id===393:a.bereich==='aesthetik'?p.id===395:a.bereich==='energie'?p.id===396:true));else if(a.form==='vial')l=l.filter(p=>!p.pen);if(!l.length)l=P.filter(p=>p.pen);l=l.slice(0,3);
@@ -2248,6 +2260,8 @@ function ptsSec(){return `<section class="band" id="start-punkte"><div class="w"
 function toolSec(){const T=[['#rechner',ico.calc,'Peptid-Rechner','Wie viel Bac Water?'],['#finder',ico.lab,'Peptid-Finder','In 3 Fragen'],['#lagerung',ico.snow,'Lagerungs-Guide','Kühl, dunkel, haltbar'],['#lexikon','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/></svg>','Peptid-Lexikon','Alle Peptide erklärt'],['#ratgeber','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>','Ratgeber','Anmischen, Grundlagen'],['#bestellstatus',ico.truck,'Bestellstatus','Wo ist mein Paket?']];
  return `<section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><div><div class="ey5">Kostenlos</div><h2 style="margin-top:6px">Werkzeuge &amp; Wissen</h2></div></div>
  <div class="tlg rv">${T.map(t=>'<a href="'+t[0]+'"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')}</div></div></section>`}
+const SIC={vial:'<path d="M9 3h6M10 3v3M14 3v3M8 6h8v2H8zM9 8h6v12a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M9 13h6"/>',pen:'<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',syr:'<path d="M18 3l3 3M16.5 4.5l3 3M19 6L8 17l-3-3L16 3M5 14l-2 2M8 17l-2 2M3 21l2-2M9 10l2 2M12 7l2 2"/>',pad:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/>',ndl:'<path d="M12 2v6M9 8h6v4H9zM10 12h4l-1 9h-2z"/>'};
+const setList=ids=>'<ul class="sil">'+ids.map(id=>{const[p,v]=findV(id);const pc={80:10,9100:20,908:15}[p.id]||{80:10,9100:20,908:15}[id]||1;const ic=p.pen?'pen':p.id===74?'drop':p.id===80?'syr':p.id===908?'ndl':p.acc?'pad':'vial';const nm=p.id===74?'Bac Water '+v.l:p.acc?p.n:p.n+' '+v.l;return '<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+SIC[ic]+'</svg></i><span><b>'+pc+'×</b> '+esc(nm)+'</span></li>'}).join('')+'</ul>';
 function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">10 % günstiger.</span></h2></div></div><div class="bx rv" id="bx"></div><a class="kmc rv" href="#shop"><span class="kmi">+</span><span><b>Lieber eigene Kombi?</b>Ab 3 verschiedenen Peptiden sparst du automatisch 10 %.</span><i>→</i></a></div></section>`}
 function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
  const nm=x=>x.replace('Retatrutide Starter-Set','Starter-Set').replace('Pen-Set Retatrutide','Pen-Set').replace(' Komplett-Set','-Set');
@@ -2256,7 +2270,7 @@ function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
   el.innerHTML='<div class="bxt" role="tablist">'+SETS.map((x,i)=>'<button role="tab" data-bk="'+i+'" class="'+(i===k?'on':'')+'">'+esc(nm(x[0]))+'</button>').join('')+'</div>'
   +'<div class="bxc"><div class="bxi"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bxb"><h3>'+esc(s[0])+'</h3><p class="bxd">'+desc[k]+'</p>'
   +(mp.v.length>1?'<div class="bxv"><span>Größe</span>'+mp.v.map(v=>'<button data-bv="'+v.id+'" class="'+(v.id===ids[0]?'on':'')+'">'+esc(v.l)+'</button>').join('')+'</div>':'')
-  +'<ul class="bxl">'+items.map(([p,v])=>'<li><img src="'+im(p)+'" alt=""><span><b>'+esc(p.n)+'</b><small>'+esc(v.l)+'</small></span><em>'+eur(v.p)+'</em></li>').join('')+'</ul>'
+  +'<p class="sih">Im Set enthalten</p>'+setList(ids)
   +'<div class="bxs"><span>Im Set <em class="bxp">−'+SET_PCT+' %</em></span><b><s>'+eur(sum)+'</s>'+eur(sum*(1-SET_PCT/100))+'</b></div><p class="bxsv">Du sparst '+eur(sum*SET_PCT/100)+' gegenüber dem Einzelkauf</p><p class="bxf">'+(sum*(1-SET_PCT/100)>=FREE?ico.check+' Gratisversand inklusive':ico.truck+' Noch '+eur(FREE-sum*(1-SET_PCT/100))+' bis Gratisversand')+'</p>'
   +'<button class="btn" data-set="'+ids.join(',')+'">'+ico.plus+' Set in den Warenkorb</button></div></div>'};
  el.onclick=e=>{const a=e.target.closest('[data-bk]');if(a){k=+a.dataset.bk;draw();return}const b=e.target.closest('[data-bv]');if(b){sel[k]=+b.dataset.bv;draw()}};draw()}
