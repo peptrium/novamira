@@ -1572,6 +1572,10 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 @media(max-width:699px){.bxi{aspect-ratio:2/1}}
 @media(max-width:699px){.sil{grid-template-columns:1fr;gap:6px}.sil i{width:26px;height:26px;border-radius:8px}.sil svg{width:14px;height:14px}.sil li{font-size:13.5px}}
 @media(min-width:700px){.bxi{aspect-ratio:auto;min-height:100%}.bxi img{position:absolute;inset:0}}
+/* v92 Set-Inhalt: Häkchen, untereinander */
+.sil,.bund .sil{grid-template-columns:1fr!important;gap:6px!important}
+.sil li{gap:8px;font-size:14px}.bund .sil li{font-size:13px;gap:6px}
+.sil li>svg{width:16px;height:16px;flex:none;color:var(--ok)}.bund .sil li>svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -2261,7 +2265,7 @@ function toolSec(){const T=[['#rechner',ico.calc,'Peptid-Rechner','Wie viel Bac 
  return `<section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><div><div class="ey5">Kostenlos</div><h2 style="margin-top:6px">Werkzeuge &amp; Wissen</h2></div></div>
  <div class="tlg rv">${T.map(t=>'<a href="'+t[0]+'"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')}</div></div></section>`}
 const SIC={vial:'<path d="M9 3h6M10 3v3M14 3v3M8 6h8v2H8zM9 8h6v12a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M9 13h6"/>',pen:'<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',syr:'<path d="M18 3l3 3M16.5 4.5l3 3M19 6L8 17l-3-3L16 3M5 14l-2 2M8 17l-2 2M3 21l2-2M9 10l2 2M12 7l2 2"/>',pad:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/>',ndl:'<path d="M12 2v6M9 8h6v4H9zM10 12h4l-1 9h-2z"/>'};
-const setList=ids=>'<ul class="sil">'+ids.map(id=>{const[p,v]=findV(id);const pc={80:10,9100:20,908:15}[p.id]||{80:10,9100:20,908:15}[id]||1;const ic=p.pen?'pen':p.id===74?'drop':p.id===80?'syr':p.id===908?'ndl':p.acc?'pad':'vial';const nm=p.id===74?'Bac Water '+v.l:p.acc?p.n:p.n+' '+v.l;return '<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+SIC[ic]+'</svg></i><span><b>'+pc+'×</b> '+esc(nm)+'</span></li>'}).join('')+'</ul>';
+const setList=ids=>'<ul class="sil">'+ids.map(id=>{const[p,v]=findV(id);const pc={80:10,9100:20,908:15}[p.id]||{80:10,9100:20,908:15}[id]||1;const ic=p.pen?'pen':p.id===74?'drop':p.id===80?'syr':p.id===908?'ndl':p.acc?'pad':'vial';const nm=p.id===74?'Bac Water '+v.l:p.acc?p.n:p.n+' '+v.l;return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>'+pc+'×</b> '+esc(nm)+'</span></li>'}).join('')+'</ul>';
 function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">10 % günstiger.</span></h2></div></div><div class="bx rv" id="bx"></div><a class="kmc rv" href="#shop"><span class="kmi">+</span><span><b>Lieber eigene Kombi?</b>Ab 3 verschiedenen Peptiden sparst du automatisch 10 %.</span><i>→</i></a></div></section>`}
 function bunInit(){const el=$('#bx');if(!el)return;let k=0;const sel={};
  const nm=x=>x.replace('Retatrutide Starter-Set','Starter-Set').replace('Pen-Set Retatrutide','Pen-Set').replace(' Komplett-Set','-Set');
