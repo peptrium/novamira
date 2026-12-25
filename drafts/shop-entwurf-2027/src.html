@@ -1529,6 +1529,11 @@ body.ph-hide-help .helpfab{opacity:0;pointer-events:none}
 .lgc h1,.lrw h1{font-size:clamp(30px,8vw,40px)}
 .sh-tb .btn{border-radius:14px}
 .paym .pssl{display:inline-flex;align-items:center;gap:4px}
+.mm .mbc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mm .mbc a{border:1px solid var(--line)!important;border-radius:14px;padding:8px 10px!important;min-height:0;gap:9px;font-size:14px}
+.mm .mbc a:last-child:nth-child(odd){grid-column:1/-1}.mm .mbc .mri{width:30px;height:30px;border-radius:9px}.mm .mbc .mri svg{width:16px;height:16px}
+.mm .mbc b{font-weight:600;display:block;line-height:1.2}.mm .mbc small{font-size:11.5px}
+.mm .mrow{min-height:52px;padding:7px 2px}
 </style>
 </head>
 <body>
@@ -2315,12 +2320,12 @@ const msv=k=>'<span class="mri"><svg viewBox="0 0 24 24" width="18" height="18" 
 const MR=(h,k,t,sub,x)=>'<a class="mrow" href="'+h+'"'+(h[0]==='#'?' data-close':' target="_blank" rel="noopener"')+'>'+msv(k)+'<span>'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+(x||'<i class="mch">›</i>')+'</a>';
 const MPR=k=>(L=>L.length?'ab '+eur(Math.min(...L.map(minP))):'')(P.filter(p=>inCat(p,k)));
 $('#menuBd').innerHTML='<div class="grp g1">Produkte</div>'+
- '<div class="mtl">'+[['#shop','t416','Peptide',MC('pep')+' Flaschen'],['#k-pens','t535','Pens','fertig gelöst'],['#k-zubehoer','t418','Zubehör','zum Anmischen']].map(t=>'<a href="'+t[0]+'" data-close><img src="img/'+t[1]+'.webp" alt=""><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')+'</div>'+
- '<div class="grp">Nach Forschungsbereich</div>'+[['stoffwechsel','Stoffwechsel'],['regeneration','Regeneration'],['aesthetik','Ästhetik'],['fokus','Fokus'],['energie','Energie']].map(c=>MR('#k-'+c[0],c[0],c[1],MC(c[0])+(MC(c[0])===1?' Produkt':' Produkte')+' · '+MPR(c[0]))).join('')+
- '<div class="grp">Werkzeuge &amp; Wissen</div>'+MR('#rechner','calc','Peptid-Rechner','Wie viel Bac Water, wie viele Einheiten?')+MR('#finder','lab','Peptid-Finder','Das passende Peptid in 3 Fragen')+MR('#lagerung','snow','Lagerungs-Guide','Wie lange hält was – und wo?')+MR('#lexikon','book','Peptid-Lexikon','Alle Peptide kurz erklärt')+MR('#ratgeber','doc','Ratgeber','Anmischen, Vergleiche, Grundlagen')+
+ '<div class="mtl">'+[['#shop','t416','Peptide',MC('pep')+' Flaschen'],['#k-pens','t535','Pens','fertig gelöst'],['#k-zubehoer','t418','Zubehör','Bac Water']].map(t=>'<a href="'+t[0]+'" data-close><img src="img/'+t[1]+'.webp" alt=""><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')+'</div>'+
+ '<div class="grp">Nach Forschungsbereich</div><div class="mbc">'+[['stoffwechsel','Stoffwechsel'],['regeneration','Regeneration'],['aesthetik','Ästhetik'],['fokus','Fokus'],['energie','Energie']].map(c=>'<a href="#k-'+c[0]+'" data-close>'+msv(c[0])+'<span><b>'+c[1]+'</b><small>'+(c[0]==='pens'?'ab '+eur(Math.min(...P.filter(p=>p.pen).map(minP))):MPR(c[0]))+'</small></span></a>').join('')+'</div>'+
+ '<div class="grp">Werkzeuge &amp; Wissen</div>'+MR('#rechner','calc','Peptid-Rechner','Wie viel Bac Water, wie viele Einheiten?')+MR('#lagerung','snow','Lagerungs-Guide','Wie lange hält was – und wo?')+MR('#lexikon','book','Peptid-Lexikon','Alle Peptide kurz erklärt')+MR('#ratgeber','doc','Ratgeber','Anmischen, Vergleiche, Grundlagen')+
  '<div class="grp">Konto &amp; Bestellung</div>'+MR('#konto','user','Mein Konto','Bestellungen, Punkte &amp; Guthaben')+MR('#bestellstatus','truck','Bestellstatus','Wo ist mein Paket? Ohne Login')+
  '<div class="grp">Peptrium</div>'+MR('#ueber-uns','info','Über uns','Wer wir sind und wie wir prüfen')+MR('#abo-modell','abo','Abo-Modell','Automatisch nachliefern, −15 %')+MR('#partner','part','Partner-Programm','Empfehlen und Provision verdienen')+
- '<div class="grp">Hilfe</div>'+MR('https://t.me/peptrium','chat','Telegram','Antwort meist in wenigen Stunden')+MR('#kontakt','mail','Kontakt','E-Mail &amp; alle Wege');
+ MR('#kontakt','chat','Hilfe &amp; Kontakt','Telegram oder E-Mail');
 /* search */
 const popular=['Retatrutide','GHK-Cu','Pen','BPC-157','Bac Water'];
 const TOPS=[['Peptid-Rechner','Wie viele Einheiten aufziehen?','#rechner',['rechner','einheit','berechn','umrechn','spritze','aufzieh','dosis']],['Versand & Lieferzeit','DHL, in 2 Werktagen bei dir','#recht-versand-lieferzeit',['versand','liefer','dhl','paket','dauer','wann']],['Lagerungs-Guide','Kühl, dunkel, haltbar','#lagerung',['lager','kühl','kuehl','haltbar','aufbewahr','kühlschrank']],['Bestellstatus','Wo ist mein Paket?','#bestellstatus',['status','sendung','tracking','sendungsnummer','bestellung']],['Anmischen','Ratgeber: Peptide rekonstituieren','#ratgeber',['anmisch','rekonst','mischen','auflösen']],['Abo-Modell','Automatisch nachliefern, −15 %','#abo-modell',['abo','abonnement','nachliefer']],['Bezahlung','Vorkasse, Krypto (−3 %), Guthaben','#kontakt',['zahl','bezahl','krypto','bitcoin','überweis','paypal']]];
