@@ -1586,6 +1586,13 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 .bxi.duo .dp2{width:86%;left:8%;top:52%;transform:rotate(-14deg)}
 .bxi.duo .dnd{width:22%;right:6%;bottom:6%;left:auto;top:auto}
 @media(min-width:700px){.bxi.duo img{inset:auto}.bxi.duo .dp1{top:30%}.bxi.duo .dp2{top:50%}}
+/* v96 Pen-Duo auf Produktseiten */
+.bim.bduo{position:relative;background:#F6F5F1;overflow:hidden;min-height:150px}
+.bim.bduo img{position:absolute;object-fit:contain;height:auto}
+.bim.bduo .dp1{width:92%;left:2%;top:26%;transform:rotate(-16deg)}.bim.bduo .dp2{width:92%;left:6%;top:50%;transform:rotate(-16deg)}.bim.bduo .dnd{width:30%;right:4%;bottom:6%;left:auto;top:auto}
+.bdsel{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:600;margin:2px 0 4px}
+.bdsel select{height:40px;border:1px solid var(--line);border-radius:11px;padding:0 8px;font:inherit;font-size:14px;color:var(--ink);background:#fff;font-weight:500}
+@media(max-width:699px){.bim.bduo .dp1,.bim.bduo .dp2{width:240px;left:50%;top:46%;right:auto}.bim.bduo .dp1{transform:translate(-50%,-50%) rotate(-78deg) translateY(-22px)}.bim.bduo .dp2{transform:translate(-50%,-50%) rotate(-78deg) translateY(22px)}.bim.bduo .dnd{width:44%;right:6%;bottom:5%}}
 </style>
 </head>
 <body>
@@ -1730,7 +1737,8 @@ const card=p=>{const v=p.v[0],more=p.v.length>1,pre=p.pre;return '<div class="ca
 
 const SET_PCT=10;
 const SETS=[['Retatrutide Starter-Set','b-reta',[555,74,80,9101],'Bestseller'],['Pen-Duo','b-pen',[547,547,908,908],'Neu',{duo:1}],['GHK-Cu Komplett-Set','b-ghk',[1011,74,80,9101],''],['BPC-157 Komplett-Set','b-bpc',[428,74,80,9101],'']];
-const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3>'+setList(s[2])+'<div class="pr"><b>'+eur((sum-Math.round(sum*SET_PCT)/100))+'</b><s>'+eur(sum)+'</s><span>−'+SET_PCT+' % im Set</span></div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);const duo=s[4]&&s[4].duo;const PVL=P.filter(x=>x.pen).flatMap(x=>x.v.map(v=>[v.id,x.n.replace(' Pen','').replace('Retatrutide','Reta')+' '+v.l]));return '<div class="bund" data-bund="'+(duo?s[2].join(','):'')+'"><div class="bim'+(duo?' bduo':'')+'">'+(duo?'<img class="dp1" src="img/pl-'+s[2][0]+'.webp" alt=""><img class="dp2" src="img/pl-'+s[2][1]+'.webp" alt=""><img class="dnd" src="img/duo-nadeln.webp" alt="">':'<img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">')+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3>'+(duo?'<label class="bdsel"><span>2. Pen wählen</span><select data-bduo>'+PVL.map(o=>'<option value="'+o[0]+'"'+(o[0]===s[2][1]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>':'')+setList(s[2])+'<div class="pr"><b>'+eur((sum-Math.round(sum*SET_PCT)/100))+'</b><s>'+eur(sum)+'</s><span>−'+SET_PCT+' % im Set</span></div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+document.addEventListener('change',e=>{const x=e.target.closest('[data-bduo]');if(!x)return;const c=x.closest('.bund');const ids=c.dataset.bund.split(',').map(Number);ids[1]=+x.value;const t=document.createElement('div');t.innerHTML=bundleCard(['Pen-Duo','b-pen',ids,'Neu',{duo:1}]);c.replaceWith(t.firstChild)});
 function finder(){let st=0,a={};const Q=[['Welcher Forschungsbereich?','bereich',[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Cagrilintid'],['regeneration','Regeneration','z. B. BPC-157, TB-500'],['aesthetik','Haut & Ästhetik','z. B. GHK-Cu, GLOW'],['fokus','Fokus','z. B. Semax, Selank'],['energie','Energie','z. B. MOTS-c']]],['Welche Lieferform?','form',[['vial','Vial','Pulver, selbst anmischen'],['pen','Pen','fertig gemischt, mit Dosiszähler'],['egal','Egal','zeig mir beides']]],['Wie erfahren bist du?','erf',[['neu','Einsteiger','ich brauche alles dazu'],['pro','Erfahren','nur das Peptid']]]];
  const draw=()=>{const b=$('#fBd');if(st<Q.length){const q=Q[st];b.innerHTML='<div class="fprog">'+Q.map((x,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div><p class="lab">Frage '+(st+1)+' von '+Q.length+'</p><h3 style="font-size:22px;margin-bottom:14px">'+q[0]+'</h3><div class="fopts">'+q[2].map(o=>'<button data-fo="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>'+(st?'<button class="fback" data-fb2>← Zurück</button>':'');return}
   let l=P.filter(p=>inCat(p,a.bereich)&&!p.acc);if(a.form==='pen')l=P.filter(p=>p.pen&&(a.bereich==='stoffwechsel'?p.id===393:a.bereich==='aesthetik'?p.id===395:a.bereich==='energie'?p.id===396:true));else if(a.form==='vial')l=l.filter(p=>!p.pen);if(!l.length)l=P.filter(p=>p.pen);l=l.slice(0,3);
@@ -1883,7 +1891,7 @@ function vProduct(slug){
   <div class="dln" id="dln"></div>
   <div class="bix nwx" data-nw="3" id="bix"></div>
   <div><p class="lab">Oft zusammen gekauft</p><div class="fbt">${fb.map(id=>{const x=byId(id);return '<div><img src="'+im(x)+'" alt=""><div class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.v[0].l)+' · '+eur(x.v[0].p)+'</span></div><button data-fb="'+x.v[0].id+'">+ Dazu</button></div>'}).join('')}</div></div>
-  ${(()=>{const st=SETS.find(x=>x[2].some(id=>p.v.some(v=>v.id===id))&&!(p.acc));if(p.pen)return bundleCard(['Pen-Duo','b-pen',[p.v[0].id,p.v[0].id,908,908],'Neu']);if(st)return bundleCard(st);if(!p.acc&&!p.pen)return bundleCard([p.n+' Komplett-Set','t'+p.img.slice(1),[p.v[0].id,74,80],'']);return ''})()}
+  ${(()=>{const st=SETS.find(x=>x[2].some(id=>p.v.some(v=>v.id===id))&&!(p.acc));if(p.pen)return bundleCard(['Pen-Duo','b-pen',[p.v[0].id,p.v[0].id,908,908],'Neu',{duo:1}]);if(st)return bundleCard(st);if(!p.acc&&!p.pen)return bundleCard([p.n+' Komplett-Set','t'+p.img.slice(1),[p.v[0].id,74,80],'']);return ''})()}
   <div class="tl"><p class="lab" style="margin:0 0 12px">Voraussichtliche Lieferung</p><div class="tls"><div class="on"><i>${ico.check}</i><b>Heute</b><span>Bestellt</span></div><div><i>${ico.box}</i><b>Nach Zahlung</b><span>Versendet</span></div><div><i>${ico.truck}</i><b>${delDate()}</b><span>Bei dir</span></div></div><span class="mut" style="font-size:12.5px">Bei Vorkasse ab Zahlungseingang. DHL mit Sendungsnummer.${p.pre?' Vorbestellung: Versand sobald neue Ware da ist.':''}</span></div>
   <div class="paym"><span>Vorkasse</span><span>Krypto −3 %</span><span>Guthaben</span><span class="pssl"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SSL</span></div>
   <div class="trust"><div>${ico.lab}Laborgeprüft</div><div>${ico.box}Diskret verpackt</div><div>${ico.lock}Sicher bezahlen</div></div>
@@ -2477,6 +2485,7 @@ addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fr.getBoundingClientRect(),inn=e.clientX>r.left-160&&e.clientX<r.right+160&&e.clientY>r.top-160&&e.clientY<r.bottom+160;m.tx=inn?((e.clientX-r.left)/r.width-.5)*2:0;m.ty=inn?((e.clientY-r.top)/r.height-.5)*2:0;go()},{passive:true});
 sc()}
 setInterval(init,700)})();
+
 </script>
 </body>
 </html>
