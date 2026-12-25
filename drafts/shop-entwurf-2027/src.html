@@ -1549,6 +1549,14 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 @media(max-width:899px) and (max-height:740px){.ph-img img{width:76%}.ph-in h1{font-size:34px}}
 /* v88 Shop kompakter */
 @media(max-width:699px){.phd{padding-top:12px}.phd .bc{margin-bottom:2px}.phd p.mut{display:none}#cntP{display:none}.tb .row{margin-top:8px}.grid{margin-top:12px}}
+/* v89 Warenkorb */
+#cart .gifts span b{display:block;font-weight:700}
+#cart .gifts span{line-height:1.25}
+#cFt .r{padding:2px 0;font-size:14px}#cFt .r.t{padding-top:6px}
+#cFt .ptsl2{font-size:12.5px;color:#9A5B00;text-align:right;margin:2px 0 10px}
+.clsw{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.clsw .lsw{margin:0}
+#cart .empty .mm{margin:6px 0 18px}#cart .empty .mtl{text-align:center}
 </style>
 </head>
 <body>
@@ -1672,18 +1680,18 @@ function kombiCalc(){/* ab 3 verschiedenen Peptiden (ausserhalb fester Sets): KO
 function totals(){let sub=0,reg=0,n=0;cart.forEach(c=>{const[p,v]=findV(c.v);if(!p)return;const u=unit(p,v,c.q);sub+=u*c.q;reg+=(v.r||v.p)*c.q;n+=c.q});const K2=kombiCalc(),sd=K2.sd,kd=K2.kd;sub-=sd+kd;return{sub,reg,n,sd,kd,kn:K2.n}}
 function drawCart(){
  const t=totals();$('#cnt').hidden=!t.n;$('#cnt').textContent=t.n;{const b=$('#tbN');if(b){b.hidden=!t.n;b.textContent=t.n}}$('#cTitle').textContent='Warenkorb'+(t.n?' ('+t.n+')':'');
- if(!cart.length){$('#cBd').innerHTML='<div class="empty"><p>Dein Warenkorb ist leer.</p><a class="btn" href="#shop" data-close>Produkte ansehen</a></div>';$('#cFt').innerHTML='';return}
+ if(!cart.length){$('#cBd').innerHTML='<div class="empty"><p>Dein Warenkorb ist leer.</p><div class="mm"><div class="mtl">'+[['#shop','t416','Peptide','Flaschen'],['#k-pens','t535','Pens','fertig gelöst'],['#k-zubehoer','t418','Zubehör','Bac Water']].map(t=>'<a href="'+t[0]+'" data-close><img src="img/'+t[1]+'.webp" alt=""><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')+'</div></div><a class="btn" href="#shop" data-close>Alle Produkte ansehen</a></div>';$('#cFt').innerHTML='';return}
  const ship=shipFor(t.sub), need=LAND==='AT'?0:FREE-t.sub, nextG=GIFTS.find(g=>t.sub<g[0]);
  const gifts=GIFTS.filter(g=>t.sub>=g[0]);
  let h='<div class="ship">'+(LAND==='AT'?'Versand nach Österreich: <b>14,50 €</b> pauschal'+(nextG?' · noch '+eur(nextG[0]-t.sub)+' bis '+nextG[1]+' gratis':''):need>0?'Noch <b>'+eur(need)+'</b> bis zum Gratisversand':'✓ <b>Gratisversand</b>'+(nextG?' · noch '+eur(nextG[0]-t.sub)+' bis '+nextG[1]+' gratis':' · alle Geschenke freigeschaltet'))+
-  '<div class="bar"><i style="width:'+Math.min(100,t.sub/500*100)+'%"></i></div><div class="gifts">'+[...(LAND==='AT'?[]:[[150,'Versand']]),...GIFTS.map(g=>[g[0],g[1].split(' ')[0]])].map(g=>'<span class="'+(t.sub>=g[0]?'ok':'')+'">'+g[0]+' € '+g[1]+'</span>').join('')+'</div></div>';
+  '<div class="bar"><i style="width:'+Math.min(100,t.sub/500*100)+'%"></i></div><div class="gifts">'+[...(LAND==='AT'?[]:[[150,'Versand']]),...GIFTS.map(g=>[g[0],{Injektionskit:'Kit','GHK-Cu':'GHK-Cu',Retatrutide:'Reta'}[g[1].split(' ')[0]]||g[1].split(' ')[0]])].map(g=>'<span class="'+(t.sub>=g[0]?'ok':'')+'"><b>'+g[0]+' €</b>'+g[1]+'</span>').join('')+'</div></div>';
  h+=cart.map(c=>{const[p,v]=findV(c.v);const u=unit(p,v,c.q);return '<div class="ci"><img src="'+im(p,v.id)+'" alt=""><div class="t"><b>'+esc(p.n)+'</b><span>'+esc(v.l)+(u<v.p?' · Mengenrabatt':'')+'</span><div class="qty"><button data-q="'+c.v+'" data-d="-1" aria-label="weniger">−</button><span>'+c.q+'</span><button data-q="'+c.v+'" data-d="1" aria-label="mehr">+</button></div></div><div class="e">'+(u<v.p?'<s>'+eur(v.p*c.q)+'</s>':'')+eur(u*c.q)+'</div></div>'}).join('');
  h+=gifts.map(g=>'<div class="ci gift"><img src="'+(g[1].startsWith('GHK')?'img/t416.webp':g[1].startsWith('Reta')?'img/t415.webp':'img/t566.webp')+'" alt=""><div class="t"><b>'+g[1]+'</b><span>Geschenk ab '+g[0]+' €</span></div><div class="e">Gratis</div></div>').join('');
  const hasVial=cart.some(c=>{const[p]=findV(c.v);return!p.pen&&!p.acc}), hasBac=cart.some(c=>findV(c.v)[0].id===74);
  if(hasVial&&!hasBac)h+='<div class="fbt" style="margin-top:14px"><div><img src="img/t418.webp" alt=""><div class="t"><b>Bac Water 3 ml</b><span>Zum Anmischen · 9,90 €</span></div><button data-add="74">+ Dazu</button></div></div>';
  if(t.kn===2)h+='<div class="kmb"><b>Noch 1 weiteres Peptid</b> und du bekommst <b>'+KOMBI_PCT+' % Kombi-Rabatt</b> auf deine Peptide.<a href="#shop" data-close>Peptide ansehen →</a></div>';else if(t.kd)h+='<div class="kmb ok">✓ <b>Kombi-Rabatt aktiv</b> – '+t.kn+' verschiedene Peptide, −'+eur(t.kd)+'</div>';
- $('#cBd').innerHTML=h;
- $('#cFt').innerHTML=(t.sd?'<div class="r sv"><span>Set-Rabatt</span><span>−'+eur(t.sd)+'</span></div>':'')+(t.kd?'<div class="r sv"><span>Kombi-Rabatt</span><span>−'+eur(t.kd)+'</span></div>':'')+(t.reg-t.sd-t.kd>t.sub+.001?'<div class="r sv"><span>Mengenrabatt</span><span>−'+eur(t.reg-t.sd-t.kd-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL'+(LAND==='AT'?', Österreich':'')+')</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><div class="ptsl nwx" data-nw="21">✦ Mit dieser Bestellung sammelst du <b>'+Math.round(t.sub*3).toLocaleString('de-DE')+' Punkte</b> (= '+eur(t.sub*.03)+')</div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto (−3 %) · Guthaben · bei dir ca. '+delDate()+'</div>'+landSw();
+ $('#cBd').innerHTML=h+'<div class="clsw">'+landSw()+'</div>';
+ $('#cFt').innerHTML=(t.sd?'<div class="r sv"><span>Set-Rabatt</span><span>−'+eur(t.sd)+'</span></div>':'')+(t.kd?'<div class="r sv"><span>Kombi-Rabatt</span><span>−'+eur(t.kd)+'</span></div>':'')+(t.reg-t.sd-t.kd>t.sub+.001?'<div class="r sv"><span>Mengenrabatt</span><span>−'+eur(t.reg-t.sd-t.kd-t.sub)+'</span></div>':'')+'<div class="r"><span>Zwischensumme</span><span>'+eur(t.sub)+'</span></div><div class="r"><span>Versand (DHL'+(LAND==='AT'?', Österreich':'')+')</span><span>'+(ship?eur(ship):'Gratis')+'</span></div><div class="r t"><span>Gesamt</span><span>'+eur(t.sub+ship)+'</span></div><div class="ptsl2">✦ Du sammelst <b>'+Math.round(t.sub*3).toLocaleString('de-DE')+' Punkte</b> (= '+eur(t.sub*.03)+')</div><a class="btn" href="#kasse" data-close>'+ico.lock+' Zur Kasse</a><div class="pm">Vorkasse · Krypto (−3 %) · Guthaben · bei dir ca. '+delDate()+'</div>';
 }
 
 /* cards */
