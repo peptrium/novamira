@@ -1534,6 +1534,13 @@ body.ph-hide-help .helpfab{opacity:0;pointer-events:none}
 .mm .mbc a:last-child:nth-child(odd){grid-column:1/-1}.mm .mbc .mri{width:30px;height:30px;border-radius:9px}.mm .mbc .mri svg{width:16px;height:16px}
 .mm .mbc b{font-weight:600;display:block;line-height:1.2}.mm .mbc small{font-size:11.5px}
 .mm .mrow{min-height:52px;padding:7px 2px}
+/* v85 Produktseite */
+.bund .pr s{font-size:14px;color:var(--mut)}
+@media(max-width:699px){.bund{grid-template-columns:116px 1fr;align-items:stretch}.bund .bim{aspect-ratio:auto;min-height:100%}.bund .bim .pill{left:6px;top:6px;font-size:10.5px;padding:3px 7px}.bund .bb{padding:12px;gap:6px}.bund h3{font-size:16px}.bund .inc{font-size:12.5px;line-height:1.4}.bund .pr b{font-size:19px}.bund .ey3{font-size:10.5px}.bund .btn{grid-column:1/-1;height:44px;font-size:14px}}
+#revs>.lab{font-size:16px!important;font-weight:700}
+body:has(#stk.on) .helpfab{opacity:1;pointer-events:auto;bottom:calc(150px + env(safe-area-inset-bottom))}
+@media(min-width:900px){body:has(#stk.on) .helpfab{bottom:96px}}
+body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -1676,7 +1683,7 @@ const card=p=>{const v=p.v[0],more=p.v.length>1,pre=p.pre;return '<div class="ca
 
 const SET_PCT=10;
 const SETS=[['Retatrutide Starter-Set','b-reta',[555,74,80,9100],'Bestseller'],['Pen-Set Retatrutide','b-pen',[547,908],'Neu'],['GHK-Cu Komplett-Set','b-ghk',[1011,74,80,9100],''],['BPC-157 Komplett-Set','b-bpc',[428,74,80,9100],'']];
-const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum)+'</b>'+(sum>=FREE?'<span>✓ inkl. Gratisversand</span>':'<span>Alles für den Start</span>')+'</div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
+const bundleCard=s=>{const sum=s[2].reduce((a,id)=>a+findV(id)[1].p,0);return '<div class="bund"><div class="bim"><img src="img/'+s[1]+'.webp" alt="'+esc(s[0])+'" loading="lazy">'+(s[3]?'<span class="pill">'+s[3]+'</span>':'')+'</div><div class="bb"><span class="ey3">Als Bundle kaufen</span><h3>'+esc(s[0])+'</h3><p class="inc"><b>Enthält:</b> '+s[2].map(id=>{const[p,v]=findV(id);return esc(p.n)+' '+esc(v.l)}).join(', ')+'</p><div class="pr"><b>'+eur(sum*(1-SET_PCT/100))+'</b><s>'+eur(sum)+'</s><span>−'+SET_PCT+' % im Set</span></div><button class="btn line" data-set="'+s[2].join(',')+'">'+ico.plus+' Bundle hinzufügen</button></div></div>'};
 function finder(){let st=0,a={};const Q=[['Welcher Forschungsbereich?','bereich',[['stoffwechsel','Stoffwechsel','z. B. Retatrutide, Cagrilintid'],['regeneration','Regeneration','z. B. BPC-157, TB-500'],['aesthetik','Haut & Ästhetik','z. B. GHK-Cu, GLOW'],['fokus','Fokus','z. B. Semax, Selank'],['energie','Energie','z. B. MOTS-c']]],['Welche Lieferform?','form',[['vial','Vial','Pulver, selbst anmischen'],['pen','Pen','fertig gemischt, mit Dosiszähler'],['egal','Egal','zeig mir beides']]],['Wie erfahren bist du?','erf',[['neu','Einsteiger','ich brauche alles dazu'],['pro','Erfahren','nur das Peptid']]]];
  const draw=()=>{const b=$('#fBd');if(st<Q.length){const q=Q[st];b.innerHTML='<div class="fprog">'+Q.map((x,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div><p class="lab">Frage '+(st+1)+' von '+Q.length+'</p><h3 style="font-size:22px;margin-bottom:14px">'+q[0]+'</h3><div class="fopts">'+q[2].map(o=>'<button data-fo="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join('')+'</div>'+(st?'<button class="fback" data-fb2>← Zurück</button>':'');return}
   let l=P.filter(p=>inCat(p,a.bereich)&&!p.acc);if(a.form==='pen')l=P.filter(p=>p.pen&&(a.bereich==='stoffwechsel'?p.id===393:a.bereich==='aesthetik'?p.id===395:a.bereich==='energie'?p.id===396:true));else if(a.form==='vial')l=l.filter(p=>!p.pen);if(!l.length)l=P.filter(p=>p.pen);l=l.slice(0,3);
@@ -1847,7 +1854,7 @@ function vProduct(slug){
   if($('#tiers'))$('#tiers').innerHTML=TIERS.map(t=>{const up=v.p*(1-t[1]);return '<button class="'+(q>=t[0]&&TIERS.filter(x=>q>=x[0]).pop()[0]===t[0]?'on':'')+'" data-t="'+t[0]+'"><span class="x">'+t[0]+'×</span>'+(t[1]?'<span class="d">−'+t[1]*100+' %</span>':'<span class="mut" style="font-size:13px">Einzeln</span>')+'<span class="e">je '+eur(up)+(t[1]?'<small>spart '+eur((v.p-up)*t[0])+'</small>':'')+'</span></button>'}).join('');
   $('#stkN').textContent=p.n+' · '+v.l+(q>1?' · '+q+'×':'');$('#stkP').textContent=eur(u*q);
   {const tot=u*q,ct=totals().sub,need=LAND==='AT'?0:FREE-ct-tot,sh=shipFor(ct+tot);$('#stkS').textContent=LAND==='AT'?'+ 14,50 € Versand (AT)':need>0?'noch '+eur(need)+' bis Gratisversand':'✓ Gratisversand';
-   $('#bix').innerHTML='<div><span>Gesamt mit Versand</span><b>'+eur(tot+sh)+'</b></div><small>'+(LAND==='AT'?'inkl. 14,50 € Versand nach Österreich':sh?'inkl. 4,90 € Versand · gratis ab '+eur(FREE):'Gratisversand ✓')+'</small>'+'<div class="bxr">'+ico.truck+'<span>Bei dir ca. <b>'+delDate()+'</b> bei Zahlung heute</span></div><div class="bxr">'+ico.box+'<span>Fehlt etwas oder ist beschädigt? <b>Wir ersetzen es.</b></span></div><div class="bxr">✦<span>Du sammelst <b>'+Math.round(tot*3)+' Punkte</b> = '+eur(tot*.03)+'</span></div>'}
+   $('#bix').innerHTML='<div><span>Gesamt mit Versand</span><b>'+eur(tot+sh)+'</b></div><small>'+(LAND==='AT'?'inkl. 14,50 € Versand nach Österreich':sh?'inkl. 4,90 € Versand · gratis ab '+FREE+' €':'Gratisversand ✓')+'</small>'+'<div class="bxr">'+ico.box+'<span>Fehlt etwas oder ist beschädigt? <b>Wir ersetzen es.</b></span></div><div class="bxr">✦<span>Du sammelst <b>'+Math.round(tot*3)+' Punkte</b> = '+eur(tot*.03)+'</span></div>'}
  };
  app.onclick=null;
  {const sv=$('#stkV'),stk=$('#stk');stk.classList.toggle('hasv',p.v.length>1);sv.innerHTML=p.v.length>1?p.v.map((v,i)=>'<button type="button" data-si="'+i+'" class="'+(i===vi?'on':'')+'">'+esc(v.l)+'</button>').join(''):'';sv.onclick=e=>{const b=e.target.closest('[data-si]');if(!b)return;vi=+b.dataset.si;document.querySelectorAll('.size').forEach((x,i)=>x.classList.toggle('on',i===vi));draw()}}
@@ -1860,7 +1867,7 @@ function vProduct(slug){
  const calc=()=>{const mg=+$('#cmg').value,ml=+$('#cml').value,d=+$('#cdo').value;if(!(mg>0&&ml>0&&d>0)){$('#cu').textContent='–';return}const u=d/(mg/ml)*100;$('#cu').textContent=(Math.round(u*10)/10).toString().replace('.',',');$('#cbar').style.width=Math.min(100,u)+'%'};
  if($('#cmg')){['cmg','cml','cdo'].forEach(i=>$('#'+i).oninput=calc);calc()}
  draw();
- const io=new IntersectionObserver(es=>$('#stk').classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0&&location.hash.startsWith('#p-')));io.observe($('#addB'));window._io&&window._io.disconnect();window._io=io;
+ const io=new IntersectionObserver(es=>{const past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0&&location.hash.startsWith('#p-');$('#stk').classList.toggle('on',past);document.body.classList.toggle('ph-hide-help',!past&&location.hash.startsWith('#p-'))});document.body.classList.add('ph-hide-help');io.observe($('#addB'));window._io&&window._io.disconnect();window._io=io;
 }
 function vKasse(){
  const t0=totals();if(!t0.n){app.innerHTML='<section class="w empty"><h2>Dein Warenkorb ist leer</h2><p>Leg erst ein Produkt in den Warenkorb.</p><a class="btn" href="#shop" style="max-width:320px;margin:0 auto">Produkte ansehen</a></section>';return}
