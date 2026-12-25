@@ -1604,6 +1604,10 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 .bim.bduo .dp2,.bxi.duo .dp2{top:50%;left:16%}
 .bim.bduo .dnd,.bxi.duo .dnd{width:19%;right:5%;bottom:9%;left:auto;top:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.14))}
 @media(max-width:699px){.bim.bduo .dp1,.bim.bduo .dp2{width:76%;transform:rotate(-9deg)}.bim.bduo .dp1{top:24%;left:6%}.bim.bduo .dp2{top:50%;left:16%}.bim.bduo .dnd{width:19%;right:5%;bottom:9%}}
+/* v98 Duo-Bild: feste Höhe statt aspect-ratio (ältere Safari) */
+.bxi.duo{aspect-ratio:auto!important;height:190px;min-height:190px}
+.bund.bduoc .bim.bduo{aspect-ratio:auto!important;height:180px;min-height:180px;width:100%}
+@media(min-width:700px){.bxi.duo{height:auto;min-height:100%}.bund.bduoc .bim.bduo{height:220px}}
 </style>
 </head>
 <body>
