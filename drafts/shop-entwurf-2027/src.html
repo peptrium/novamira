@@ -1557,6 +1557,9 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 .clsw{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .clsw .lsw{margin:0}
 #cart .empty .mm{margin:6px 0 18px}#cart .empty .mtl{text-align:center}
+/* v90 Startseite unten */
+#start-tools a>i{background:var(--soft)!important;color:var(--ink)!important}
+.askc .cbtn .ci{background:var(--soft)!important;color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -1583,7 +1586,7 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
    <div><h4>Shop</h4><a href="#shop">Alle Produkte</a><a href="#k-pens">Peptrium-Pens</a><a href="#k-zubehoer">Zubehör</a><a href="#start-sets">Sets</a></div>
    <div><h4>Hilfe</h4><a href="#start-faq">Häufige Fragen</a><a href="#recht-versand-lieferzeit">Versand &amp; Lieferzeit</a><a href="#bestellstatus">Bestellstatus</a><a href="#kontakt">Kontakt</a></div>
    <div><h4>Werkzeuge</h4><a href="#rechner">Peptid-Rechner</a><a href="#lagerung">Lagerungs-Guide</a><a href="#lexikon">Peptid-Lexikon</a><a href="#ratgeber">Ratgeber</a></div>
-   <div><h4>Rechtliches</h4><a href="#recht-impressum">Impressum</a><a href="#recht-datenschutz">Datenschutz</a><a href="#recht-agb">AGB</a><a href="#recht-widerruf">Widerruf</a><a href="#recht-forschungsnutzung">Forschungsnutzung</a><a href="#stil">Stil-Guide</a></div>
+   <div><h4>Rechtliches</h4><a href="#recht-impressum">Impressum</a><a href="#recht-datenschutz">Datenschutz</a><a href="#recht-agb">AGB</a><a href="#recht-widerruf">Widerruf</a><a href="#recht-forschungsnutzung">Forschungsnutzung</a></div>
   </div>
   <div class="cw2" aria-hidden="true">PEPTRIUM</div>
   <div class="lg">Alle Produkte ausschließlich für Laborforschungszwecke. Nicht für den menschlichen oder veterinärmedizinischen Gebrauch.<br>Entwurf – Preise und Produkte aus dem Shop vom 23.12.2026, Bestellungen hier sind nicht echt.</div>
@@ -2242,7 +2245,7 @@ function ptsSec(){return `<section class="band" id="start-punkte"><div class="w"
  <div class="ptb"><a class="btn" href="#konto">Konto erstellen</a><a class="hlk" href="#konto-punkte">So funktioniert’s →</a></div><p class="bsp" style="margin-top:12px">Beispielwerte.</p></div>
  <div class="ptc"><small>Dein Punktestand</small><b>1.240 <em>= 12,40 €</em></b><div class="ptbar"><i style="width:62%"></i></div><ul><li><span>Bestellung 124 €</span><em>+372</em></li><li><span>Foto vom Paket</span><em>+100</em></li><li><span>Freund geworben</span><em>+500</em></li></ul></div>
  </div></div></section>`}
-function toolSec(){const T=[['#rechner',ico.calc,'Peptid-Rechner','Wie viel Bac Water?'],['#finder',ico.lab,'Peptid-Finder','Passend zu deiner Forschung'],['#lagerung',ico.snow,'Lagerungs-Guide','Kühl, dunkel, haltbar'],['#lexikon',ico.box,'Peptid-Lexikon','Alle Peptide erklärt'],['#ratgeber',ico.check,'Ratgeber','Wissen kompakt'],['#bestellstatus',ico.truck,'Bestellstatus','Wo ist mein Paket?']];
+function toolSec(){const T=[['#rechner',ico.calc,'Peptid-Rechner','Wie viel Bac Water?'],['#finder',ico.lab,'Peptid-Finder','In 3 Fragen'],['#lagerung',ico.snow,'Lagerungs-Guide','Kühl, dunkel, haltbar'],['#lexikon','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/></svg>','Peptid-Lexikon','Alle Peptide erklärt'],['#ratgeber','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>','Ratgeber','Anmischen, Grundlagen'],['#bestellstatus',ico.truck,'Bestellstatus','Wo ist mein Paket?']];
  return `<section class="band" id="start-tools" style="padding-top:0"><div class="w"><div class="sh rv"><div><div class="ey5">Kostenlos</div><h2 style="margin-top:6px">Werkzeuge &amp; Wissen</h2></div></div>
  <div class="tlg rv">${T.map(t=>'<a href="'+t[0]+'"><i>'+t[1]+'</i><b>'+t[2]+'</b><small>'+t[3]+'</small></a>').join('')}</div></div></section>`}
 function bunSec(){return `<section class="band" id="start-sets"><div class="w"><div class="sh rv"><div><div class="ey5">Komplett-Sets</div><h2 style="margin-top:6px">Alles für den Start. <span class="mutc2">10 % günstiger.</span></h2></div></div><div class="bx rv" id="bx"></div><a class="kmc rv" href="#shop"><span class="kmi">+</span><span><b>Lieber eigene Kombi?</b>Ab 3 verschiedenen Peptiden sparst du automatisch 10 %.</span><i>→</i></a></div></section>`}
