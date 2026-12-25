@@ -1643,6 +1643,14 @@ body:has(.helpsh.on) .helpfab,body.ph-hide-help .helpfab{opacity:0!important;poi
 .pmb{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:4px}.pmb .pbg{gap:5px}.pmb .bgx{height:24px}
 .ftb{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px;padding:22px 0 6px;border-top:1px solid rgba(255,255,255,.1);margin-top:22px}
 .ftb>div{display:grid;gap:8px;justify-items:center}.ftb small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* v110 Hero-Kennzahlen */
+.hst{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.hst>*{display:grid;justify-items:center;text-align:center;gap:4px;color:#fff;position:relative}
+.hst>*+*:before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:rgba(255,255,255,.12)}
+.hst b{font:700 clamp(22px,6.4vw,30px)/1 Sora,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.hst b i{font-style:normal;font-size:.62em;color:#F5C451;margin-left:3px;vertical-align:.18em}
+.hst span{font-size:12px;color:#8E959E;line-height:1.3}
+@media(min-width:860px){.hy{padding-top:84px;padding-bottom:84px}.hst{max-width:520px;margin-top:30px;padding-top:22px}.hst>*{justify-items:start;text-align:left;padding-left:22px}.hst>*:first-child{padding-left:0}.hst>*+*:before{top:2px;bottom:2px}.hst span{font-size:13px}.hst b{font-size:34px}}
 </style>
 </head>
 <body>
@@ -1838,11 +1846,11 @@ function vStart(){if(clMode()==='1')return vStartClean();if(clMode()==='2'&&!win
  <section class="hy">
   <div class="hvis"><div class="halo"></div><div class="rg"></div><div class="rg r2"></div><div class="rg r3"></div><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><div class="flr"></div><div class="btl"><img src="img/hv-reta.webp" alt="Retatrutide 10 mg"><i class="sweep"></i></div></div>
   <div class="in">
-   <span class="hb2 up hb3"><i class="ldot"></i><span><b>Versand aus Deutschland</b>in 2 Werktagen bei dir</span></span>
    <h1 class="up d1">Reine Peptide. <span class="shine">Ehrlich geprüft.</span></h1>
    <p class="sub up d2">Für deine Laborforschung. Neutral verpackt, mit DHL-Sendungsnummer.</p>
    <a class="hpc up d3" href="#p-retatrutide"><img src="img/t415.webp" alt=""><span><small>★ Bestseller · ${RAT&&RAT[65]?String(RAT[65][0]).replace('.',','):'4,8'}</small><b>Retatrutide</b><em>${reta.v.map(v=>v.l).join(' · ')} · ab ${eur(Math.min(...reta.v.map(v=>v.p)))}</em></span><i aria-hidden="true">→</i></a>
    <div class="ctas up d4"><a class="btn pill3" href="#shop">Alle Produkte <i aria-hidden="true">→</i></a></div>
+   <div class="hst up d4"><div><b>2.500+</b><span>zufriedene Kunden</span></div><a href="#bewertungen"><b>4,8<i>★</i></b><span>Bewertung</span></a><div><b>≥ 99 %</b><span>Reinheit (HPLC)</span></div></div>
   </div>
  </section>
 
