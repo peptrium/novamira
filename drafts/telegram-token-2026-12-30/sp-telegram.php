@@ -164,11 +164,16 @@ function sp_tg_guide_html() {
         . "<b>Gut zu wissen</b>\n"
         . "• Im Thema FAQ oder privat beim Assistenten einen Peptid-Namen schreiben, z. B. <i>GHK-Cu</i>, und du bekommst den Lexikon-Eintrag.\n"
         . "• Mit der Lupe 🔍 oben findest du ältere Beiträge.\n"
-        . "• Fragen zu deiner Bestellung bitte privat an @" . SP_TG_SUPPORT . ".\n\n"
+        . "• Wo deine Bestellung ist, prüft dir der Assistent privat: Knopf unten. Andere Fragen bitte privat an @" . SP_TG_SUPPORT . ", nie in die Gruppe.\n\n"
         . "🛍 <a href=\"$site/alle-produkte/$utm\">Shop</a> · 📖 <a href=\"$site/peptid-lexikon/$utm\">Lexikon</a> · 🧮 <a href=\"$site/peptid-rechner/$utm\">Rechner</a> · 📝 <a href=\"$site/ratgeber/$utm\">Ratgeber</a>";
 }
 
 /** Link auf die angepinnte Willkommensnachricht. */
+function sp_tg_guide_kb() {
+    $bot = 'https://t.me/' . sp_tg_bot_username();
+    return [[['text' => '🤖 Assistent öffnen', 'url' => $bot . '?start=menu']], [['text' => '📦 Wo ist meine Bestellung?', 'url' => $bot . '?start=bestellung']]];
+}
+
 function sp_tg_greeting_link() {
     $posted = (array) get_option('sp_tg_posted', []);
     $topics = (array) get_option('sp_tg_topics', []);
@@ -379,7 +384,7 @@ function sp_tg_intro_post($key) {
     if (!empty($posted[$pk])) sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => (int) $posted[$pk]]);
     $p = ['chat_id' => $gid, 'text' => $txt, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true], 'disable_notification' => true];
     if ((int) $topics[$key] !== 1) $p['message_thread_id'] = (int) $topics[$key];
-    if ($key === 'start') $p['reply_markup'] = ['inline_keyboard' => [[['text' => '🤖 Assistent öffnen', 'url' => 'https://t.me/' . sp_tg_bot_username() . '?start=menu']]]];
+    if ($key === 'start') $p['reply_markup'] = ['inline_keyboard' => sp_tg_guide_kb()];
     $r = sp_tg_api('sendMessage', $p);
     if (!empty($r['ok'])) {
         $posted[$pk] = (int) $r['result']['message_id'];
@@ -1089,7 +1094,9 @@ function sp_tg_moderate($msg) {
         sp_tg_on_feedback($msg, trim(($msg['from']['first_name'] ?? '') . ' ' . ($msg['from']['last_name'] ?? '')) . (!empty($msg['from']['username']) ? ' @' . $msg['from']['username'] : ''));
         return;
     }
-    if (sp_tg_is_admin($gid, $uid)) { sp_tg_maybe_faq($msg); return; }
+    $is_adm = sp_tg_is_admin($gid, $uid);
+    if (function_exists('sp_tgo_group') && sp_tgo_group($msg, $is_adm)) return; // Bestellfragen → privat (sp-tg-bestellung.php)
+    if ($is_adm) { sp_tg_maybe_faq($msg); return; }
     if ($why = sp_tg_impostor($msg['from'])) { sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => $msg['message_id']]); sp_tg_ban_impostor($msg['from'], $why); return; }
     if (empty($msg['message_thread_id']) && empty($msg['edit_date'])) {
         $intro = (array) get_option('sp_tg_intro', []);

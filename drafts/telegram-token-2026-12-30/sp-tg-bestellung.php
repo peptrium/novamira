@@ -192,7 +192,7 @@ function sp_tgo_private($msg) {
     $t = trim((string) ($msg['text'] ?? ''));
     if (!$uid) return false;
 
-    if (preg_match('~^/(bestellung|status|bestellstatus)\b~iu', $t)) { sp_tgo_start($chat, $uid); return true; }
+    if (preg_match('~^/(bestellung|status|bestellstatus)\b~iu', $t) || preg_match('~^/start\s+bestellung~i', $t)) { sp_tgo_start($chat, $uid); return true; }
 
     $s = sp_tgo_state($uid);
     if ($s) {
@@ -364,3 +364,48 @@ function sp_tgo_hourly_run() {
 add_action('init', function () {
     if (!wp_next_scheduled('sp_tgo_hourly')) wp_schedule_event(time() + 300, 'hourly', 'sp_tgo_hourly');
 });
+
+/* ---------- Wege zum privaten Bestellstatus: Gruppe, Kanal, Wegweiser ---------- */
+
+function sp_tgo_link() { return 'https://t.me/' . sp_tg_bot_username() . '?start=bestellung'; }
+function sp_tgo_kb() { return [[['text' => '📦 Privat prüfen', 'url' => sp_tgo_link()]]]; }
+
+/** Gruppe: Bestellfragen und persönliche Daten nicht öffentlich stehen lassen. true = erledigt. */
+function sp_tgo_group($msg, $is_admin) {
+    $text = trim((string) ($msg['text'] ?? $msg['caption'] ?? ''));
+    if ($text === '') return false;
+    $order = preg_match('~(wo\s+(ist|bleibt)\s+(meine?|mein)\s+(bestellung|paket|sendung|lieferung))|(meine\s+bestellung)|(mein\s+paket)|(bestellstatus)|(sendungsnummer)|((bestellnummer|bestellung|order)\s*(nr\.?|nummer)?\s*#?\s*3\d{3})|(^#?\s*3\d{3}$)~iu', $text);
+    $mail = preg_match('~[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}~i', $text);
+    if (!$order && !$mail) return false;
+    $gid = (int) $msg['chat']['id'];
+    $uid = (int) ($msg['from']['id'] ?? 0);
+    if (!$is_admin) sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => $msg['message_id']]);
+    $who = '<a href="tg://user?id=' . $uid . '">' . esc_html($msg['from']['first_name'] ?? 'Hey') . '</a>';
+    $t = $order
+        ? "📦 $who, deine Bestellung prüfe ich dir privat, damit niemand deine Daten sieht. Tipp unten auf den Knopf, ich frage dich dann nach Bestellnummer, E-Mail und Vorname."
+        : "🔒 $who, ich habe deine Nachricht entfernt, weil eine E-Mail-Adresse darin stand. Persönliche Daten bitte nie in die Gruppe schreiben. Für Fragen zu deiner Bestellung tipp unten auf den Knopf.";
+    $p = ['chat_id' => $gid, 'text' => $t, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => sp_tgo_kb()], 'disable_notification' => true];
+    if (!empty($msg['message_thread_id'])) $p['message_thread_id'] = (int) $msg['message_thread_id'];
+    $r = sp_tg_api('sendMessage', $p);
+    if (!empty($r['ok'])) wp_schedule_single_event(time() + 180, 'sp_tg_delete_later', [$gid, (int) $r['result']['message_id']]);
+    sp_tgo_logit($order ? 'gruppe' : 'gruppe-mail', '');
+    return true;
+}
+
+/** Kanal: angepinnter Beitrag mit Knopf (erneut aufrufen ersetzt den alten). */
+function sp_tgo_channel_post() {
+    $cid = sp_tg_channel_id();
+    if (!$cid) return 'kein Kanal';
+    $old = (int) get_option('sp_tgo_channel_msg', 0);
+    if ($old) { sp_tg_api('unpinChatMessage', ['chat_id' => $cid, 'message_id' => $old]); sp_tg_api('deleteMessage', ['chat_id' => $cid, 'message_id' => $old]); }
+    $r = sp_tg_api('sendMessage', [
+        'chat_id' => $cid, 'parse_mode' => 'HTML', 'disable_notification' => true, 'link_preview_options' => ['is_disabled' => true],
+        'text' => "<b>📦 Wo ist meine Bestellung?</b>\n\nDas prüft dir unser Assistent sofort und privat: Bestellnummer, E-Mail und Vorname eingeben, fertig. Auf Wunsch meldet er sich auch von selbst, sobald dein Paket unterwegs ist.\n\n🛡 Wir fragen nie per Telegram nach Zahlungen oder Bankdaten.",
+        'reply_markup' => ['inline_keyboard' => [[['text' => '📦 Bestellung prüfen', 'url' => sp_tgo_link()]]]],
+    ]);
+    if (empty($r['ok'])) return $r['description'] ?? 'Fehler';
+    $id = (int) $r['result']['message_id'];
+    update_option('sp_tgo_channel_msg', $id, false);
+    $p = sp_tg_api('pinChatMessage', ['chat_id' => $cid, 'message_id' => $id, 'disable_notification' => true]);
+    return 'ok ' . $id . (!empty($p['ok']) ? ' angepinnt' : ' (Pin: ' . ($p['description'] ?? '?') . ')');
+}
