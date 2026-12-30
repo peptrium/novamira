@@ -70,7 +70,7 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 ## Vertrauen
 - ✓ Trustpilot-Profil anlegen (User 30.12.), Anleitung von Claude
   - Vorschlag: Bewertungseinladung automatisch einige Tage nach Lieferung (in der Mail „Nach der Lieferung“)
-  - ? Belohnung: Trustpilot erlaubt laut seinen Regeln keine Gegenleistung für Bewertungen, und eine Belohnung nur für 5 Sterne ist auch rechtlich unzulässig (irreführend, UWG). Vorschlag: Trustpilot ohne Belohnung; Punkte (z. B. 200–500) für ausführliche Bewertungen im EIGENEN Shop, egal wie viele Sterne, mit Hinweis „mit Bonus“
+  - ? Belohnung: User 30.12. möchte Rabatt nur für 5-Sterne-Bewertungen. Claude baut das nicht (gekaufte 5 Sterne täuschen die Leser, UWG; Trustpilot sperrt/markiert). Möglich: Bonus für jede ausführliche Bewertung unabhängig von den Sternen (im eigenen Shop sauber; auf Trustpilot gegen deren Regeln = Risiko des Users). Entscheidung offen.
 - offen: Echte COAs (stärkster Hebel)
 - offen: Neue Produktfotos (FOTO-BRIEFING.md)
 - offen: Kundenfotos auf der Bewertungsseite
