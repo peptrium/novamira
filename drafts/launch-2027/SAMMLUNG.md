@@ -71,7 +71,7 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 ## Vertrauen
 - ✓ Trustpilot-Profil anlegen (User 30.12.), Anleitung von Claude
   - Vorschlag: Bewertungseinladung automatisch einige Tage nach Lieferung (in der Mail „Nach der Lieferung“)
-  - ✓ Belohnung (User 30.12.): Bonus NUR für Bewertungen auf Trustpilot, ausführlich (mind. 3 Sätze, konkret; Foto optional), UNABHÄNGIG von den Sternen; Nachweis per Screenshot auf Telegram → Bonus als Punkte, 1× pro Kunde und Bestellung. Nicht an 5 Sterne gekoppelt. Risiken (User informiert): Trustpilot verbietet Gegenleistungen (Löschen/Warnhinweis möglich); rechtlich sollte im Text stehen, dass es einen Bonus gab (sonst Schleichwerbung, UWG). Im Demo-Shop gebaut (v125, `#trustpilot`, 1.500 Punkte als Vorschlag). ? Höhe bestätigen.
+  - ✓ Belohnung (User 30.12.): Bonus NUR für Bewertungen auf Trustpilot, ausführlich (mind. 3 Sätze, konkret; Foto optional), UNABHÄNGIG von den Sternen; Nachweis per Screenshot auf Telegram → Bonus als Punkte, 1× pro Kunde und Bestellung. Nicht an 5 Sterne gekoppelt. Risiken (User informiert): Trustpilot verbietet Gegenleistungen (Löschen/Warnhinweis möglich); rechtlich sollte im Text stehen, dass es einen Bonus gab (sonst Schleichwerbung, UWG). Im Demo-Shop gebaut (v125–v127, `#trustpilot`): 1.000 Punkte (= 10 €) pro Bewertung, vom User festgelegt.
 - offen: Echte COAs (stärkster Hebel)
 - offen: Neue Produktfotos (FOTO-BRIEFING.md)
 - offen: Kundenfotos auf der Bewertungsseite
