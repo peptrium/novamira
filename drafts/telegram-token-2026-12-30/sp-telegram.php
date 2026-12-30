@@ -693,10 +693,21 @@ function sp_tg_on_private($msg) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => "Für Fragen zu deiner Bestellung schreib bitte direkt an @" . SP_TG_SUPPORT . " – mit deiner Bestellnummer.\n\nDen Status kannst du auch selbst prüfen: https://peptrium.com/bestellstatus/", 'link_preview_options' => ['is_disabled' => true]]);
         return;
     }
+    $member = sp_tg_is_member((int) ($msg['from']['id'] ?? 0));
     if ($t !== '' && stripos($t, '/start') !== 0) {
         $key = sp_tg_faq_find($t);
-        if ($key) { sp_tg_faq_send($chat, $key); return; }
-        sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => sp_tg_faq_nomatch_html()]);
+        if ($member) {
+            if ($key) { sp_tg_faq_send($chat, $key); return; }
+            sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => sp_tg_faq_nomatch_html()]);
+            return;
+        }
+        sp_tg_guest_reply($chat, $key);
+        return;
+    }
+    if ($member) {
+        sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
+            'reply_markup' => ['inline_keyboard' => [[['text' => '🛍 Zum Shop', 'url' => 'https://peptrium.com/?utm_source=telegram&utm_medium=bot&utm_campaign=start']], [['text' => '🙋 Support: @' . SP_TG_SUPPORT, 'url' => 'https://t.me/' . SP_TG_SUPPORT]]]],
+            'text' => "Hi 👋 schön, dass du in der Community bist.\n\nSchreib mir einfach den <b>Namen eines Peptids</b> (z. B. <i>Reta</i> oder <i>GHK-Cu</i>), dann schicke ich dir die Infos aus unserem Lexikon. Das klappt auch im Thema ❓ FAQ der Gruppe.\n\n/regeln zeigt die Gruppenregeln, /support den Kontakt zum Team.\n\n<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>"]);
         return;
     }
     $kb = [[['text' => '🛍 Zum Shop', 'url' => 'https://peptrium.com/?utm_source=telegram&utm_medium=bot&utm_campaign=start']]];
@@ -705,6 +716,38 @@ function sp_tg_on_private($msg) {
     $kb[] = [['text' => '🙋 Support: @' . SP_TG_SUPPORT, 'url' => 'https://t.me/' . SP_TG_SUPPORT]];
     sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $kb],
         'text' => "Hi 👋 ich bin der <b>Peptrium Assistent</b>.\n\nHier findest du den Shop, unsere Community und den Kanal mit Neuheiten. Für Fragen zu deiner Bestellung schreib an @" . SP_TG_SUPPORT . ".\n\n<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>"]);
+}
+
+/** Ist der Nutzer Mitglied der Community-Gruppe? (10 min gecacht, Admins zählen mit) */
+function sp_tg_is_member($uid) {
+    if (!$uid) return false;
+    $key = 'sp_tg_mem_' . $uid;
+    $c = get_transient($key);
+    if ($c !== false) return $c === 'y';
+    $gid = sp_tg_group_id();
+    if (!$gid) return false;
+    $r = sp_tg_api('getChatMember', ['chat_id' => $gid, 'user_id' => (int) $uid]);
+    if (empty($r['ok'])) return false; // Fehler nicht cachen
+    $st = $r['result']['status'] ?? '';
+    $yes = in_array($st, ['creator', 'administrator', 'member'], true) || ($st === 'restricted' && !empty($r['result']['is_member']));
+    set_transient($key, $yes ? 'y' : 'n', 10 * MINUTE_IN_SECONDS);
+    return $yes;
+}
+
+/** Antwort für Nicht-Mitglieder: nur Allgemeines, kein Lexikon-Text. */
+function sp_tg_guest_reply($chat, $key = '') {
+    $links = (array) get_option('sp_tg_links', []);
+    $e = $key ? (sp_tg_faq_entries()[$key] ?? null) : null;
+    $kb = [];
+    if ($e && !empty($e['url']) && ($e['cat'] ?? 'peptide') === 'peptide') {
+        $kb[] = [['text' => '🛍 ' . (!empty($e['btn']) ? $e['btn'] : $e['title']) . ' im Shop', 'url' => add_query_arg(['utm_source' => 'telegram', 'utm_medium' => 'bot', 'utm_campaign' => 'gast'], $e['url'])]];
+    }
+    if (!empty($links['g_direkt'])) $kb[] = [['text' => '💬 Community beitreten', 'url' => $links['g_direkt']]];
+    if (!empty($links['c_main']))   $kb[] = [['text' => '📣 Kanal: Neuheiten & Aktionen', 'url' => $links['c_main']]];
+    $kb[] = [['text' => '🙋 Support: @' . SP_TG_SUPPORT, 'url' => 'https://t.me/' . SP_TG_SUPPORT]];
+    $head = $e ? "Zu <b>" . esc_html($e['title']) . "</b> haben wir einen ausführlichen Eintrag in unserem Lexikon." : "Dazu kann ich dir hier leider nichts schicken.";
+    sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ['inline_keyboard' => $kb],
+        'text' => $head . "\n\nDas Lexikon, die Themen zu Lagerung und Material und der Austausch sind nur in der <b>Peptrium Community</b>. Tritt bei, dann beantworte ich dir solche Fragen direkt.\n\nAllgemeines findest du im Shop und im Ratgeber: https://peptrium.com/ratgeber/\n\n<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>"]);
 }
 
 /* ---------- Moderation ---------- */
