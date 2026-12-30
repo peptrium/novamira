@@ -13,7 +13,7 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 - ✓ Bewertungsseite (60 Bewertungen), Kundenfotos später
 - ✓ Pen-Seite im Apple-Aufbau, Pen-Video
 - ✓ Alles wie im Entwurf (User 30.12.), Visa/Mastercard-Logos bleiben
-- ? Punkteprogramm (User 30.12.: erstmal nur Prozent-Punkte, keine Stufen; Smartpeptides als Vorbild angeschaut). Vorschlag:
+- ✓ Punkteprogramm (User 30.12.: „Punkte passen so“; erstmal nur Prozent-Punkte, keine Stufen; Smartpeptides als Vorbild angeschaut). Vorschlag:
   - 3 Punkte pro € bezahltem Warenwert (nach Rabatten, ohne Versand), 1 Punkt = 1 Cent, gutgeschrieben bei Versand
   - Willkommen: 500 Punkte bei der ersten Bestellung ab 50 €; Bestandskunden 500 Startpunkte beim Aktivieren + Treuebonus 1 % des bisherigen Umsatzes (max. 1.500)
   - Einlösen als Prämie in der Kasse: 5 € ab 500 P (Warenwert ab 50 €), 10 € ab 1.000 P (ab 75 €), 20 € ab 2.000 P (ab 120 €), 50 € ab 5.000 P (ab 250 €)
