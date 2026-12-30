@@ -12,8 +12,8 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 - ✓ Partner-Anfragen-Seite im Peptrium Dashboard (wp-admin)
 - ✓ Bewertungsseite (60 Bewertungen), Kundenfotos später
 - ✓ Pen-Seite im Apple-Aufbau, Pen-Video
-- ? Visa/Mastercard-Logos: Kartenzahlung einbinden oder Logos raus
-- ? Punkteprogramm live (3 Punkte/€, 1.000 = 10 €)
+- ✓ Alles wie im Entwurf (User 30.12.), Visa/Mastercard-Logos bleiben
+- ? Punkteprogramm: Vorschlag 30.12. = 3 % in Punkten nach Versand, einlösen ab 500, 12 Monate gültig, Bonus für Bewertung/Foto/Telegram/Geburtstag, Launch-Woche doppelt
 - offen: Alkoholtupfer 20er als Produkt + 10er im Set
 - offen: AGB/Datenschutz live auf Du-Form, „Vorkasse“ → „Banküberweisung“
 
