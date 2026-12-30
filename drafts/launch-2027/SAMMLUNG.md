@@ -13,7 +13,7 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 - ✓ Bewertungsseite (60 Bewertungen), Kundenfotos später
 - ✓ Pen-Seite im Apple-Aufbau, Pen-Video
 - ✓ Alles wie im Entwurf (User 30.12.), Visa/Mastercard-Logos bleiben
-- ? Punkteprogramm: Vorschlag 30.12. = 3 % in Punkten nach Versand, einlösen ab 500, 12 Monate gültig, Bonus für Bewertung/Foto/Telegram/Geburtstag, Launch-Woche doppelt
+- ? Punkteprogramm (Vorschlag 30.12., User: Telegram 200, Geburtstag 300, Stufen + VIP): Basis 3 Punkte/€ (1.000 = 10 €) nach Versand, einlösen ab 500, 12 Monate gültig; Bewertung 50, Foto 100, Telegram 200, Geburtstag 300; Stufen nach Umsatz 12 Monate: Start 0 € (3 %), Silber ab 300 € (4 %), Gold ab 750 € (5 %, früher Zugang), VIP ab 1.500 € (6 % + Bonusse); Launch-Woche doppelt
 - offen: Alkoholtupfer 20er als Produkt + 10er im Set
 - offen: AGB/Datenschutz live auf Du-Form, „Vorkasse“ → „Banküberweisung“
 
