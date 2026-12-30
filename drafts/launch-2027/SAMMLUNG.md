@@ -13,7 +13,15 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 - ✓ Bewertungsseite (60 Bewertungen), Kundenfotos später
 - ✓ Pen-Seite im Apple-Aufbau, Pen-Video
 - ✓ Alles wie im Entwurf (User 30.12.), Visa/Mastercard-Logos bleiben
-- ? Punkteprogramm (Vorschlag 30.12., User: Telegram 200, Geburtstag 300, Stufen + VIP): Basis 3 Punkte/€ (1.000 = 10 €) nach Versand, einlösen ab 500, 12 Monate gültig; Bewertung 50, Foto 100, Telegram 200, Geburtstag 300; Stufen nach GESAMTUMSATZ im Kundenkonto (User 30.12., kein Abstieg): Start 0 € (3 %), Silber ab 1.000 € (4 %), Gold ab 2.500 € (5 %, Gratisversand, früher Zugang), VIP ab 5.000 € (6 % + Bonusse); Launch-Woche doppelt
+- ? Punkteprogramm (User 30.12.: erstmal nur Prozent-Punkte, keine Stufen; Smartpeptides als Vorbild angeschaut). Vorschlag:
+  - 3 Punkte pro € bezahltem Warenwert (nach Rabatten, ohne Versand), 1 Punkt = 1 Cent, gutgeschrieben bei Versand
+  - Willkommen: 500 Punkte bei der ersten Bestellung ab 50 €; Bestandskunden 500 Startpunkte beim Aktivieren + Treuebonus 1 % des bisherigen Umsatzes (max. 1.500)
+  - Einlösen als Prämie in der Kasse: 5 € ab 500 P (Warenwert ab 50 €), 10 € ab 1.000 P (ab 75 €), 20 € ab 2.000 P (ab 120 €), 50 € ab 5.000 P (ab 250 €)
+  - Extra: Telegram 200, Geburtstag 300, Bewertung 50, Paket-Foto 100
+  - Gültig 6 Monate ab letzter Bestellung, jede Bestellung verlängert
+  - Gast bestellt normal, danach Konto mit einem Klick (nur Passwort)
+  - Startseite: kompakter Abschnitt nach den Kundenstimmen (Punktestand-Karte + 3 Schritte + Regeln aufklappbar)
+  - Stufen (Silber/Gold/VIP nach Gesamtumsatz 1.000/2.500/5.000 €) später
 - offen: Alkoholtupfer 20er als Produkt + 10er im Set
 - offen: AGB/Datenschutz live auf Du-Form, „Vorkasse“ → „Banküberweisung“
 
