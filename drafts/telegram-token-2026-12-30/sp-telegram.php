@@ -628,6 +628,8 @@ function sp_tg_on_join_request($jr) {
     $req = (array) get_option('sp_tg_joinreq', []);
     $req[$uid] = ['t' => time(), 'src' => $src];
     update_option('sp_tg_joinreq', array_slice($req, -500, null, true), false);
+    // Community nur für Kunden: erst Bestellung prüfen (sp-tg-kunden.php)
+    if (function_exists('sp_tgk_on') && sp_tgk_on() && sp_tgk_join_request($jr)) { sp_tg_log(['ev' => 'joinreq', 'src' => $src, 'dm' => 'kundencheck']); return; }
     // Erst die Regeln privat zeigen – aufgenommen wird erst nach dem Button (Privatnachricht geht nur, solange die Anfrage offen ist)
     $r = sp_tg_api('sendMessage', [
         'chat_id' => (int) ($jr['user_chat_id'] ?? $uid), 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
@@ -640,6 +642,7 @@ function sp_tg_on_join_request($jr) {
 function sp_tg_on_callback($cq) {
     $uid = (int) $cq['from']['id'];
     if (($cq['data'] ?? '') === 'join') {
+        if (function_exists('sp_tgk_may_join') && !sp_tgk_may_join($uid)) { sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => 'Bitte bestätige zuerst deine Bestellung.', 'show_alert' => true]); return; }
         $gid = sp_tg_group_id();
         $r = sp_tg_api('approveChatJoinRequest', ['chat_id' => $gid, 'user_id' => $uid]);
         $ok = !empty($r['ok']) || stripos((string) ($r['description'] ?? ''), 'USER_ALREADY_PARTICIPANT') !== false;
@@ -668,6 +671,7 @@ function sp_tg_on_callback($cq) {
         return;
     }
     $d = (string) ($cq['data'] ?? '');
+    if (strpos($d, 'k:') === 0 && function_exists('sp_tgk_callback') && ($cq['message']['chat']['type'] ?? '') === 'private') { sp_tgk_callback($cq); return; }
     if (strpos($d, 'o:') === 0 && function_exists('sp_tgo_callback') && ($cq['message']['chat']['type'] ?? '') === 'private') { sp_tgo_callback($cq); return; }
     if (strpos($d, 'm:') === 0 && ($cq['message']['chat']['type'] ?? '') === 'private') {
         sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id']]);
@@ -708,6 +712,7 @@ function sp_tg_on_private($msg) {
     $chat = (int) $msg['chat']['id'];
     $t = trim((string) ($msg['text'] ?? ''));
     $links = (array) get_option('sp_tg_links', []);
+    if (function_exists('sp_tgk_private') && sp_tgk_private($msg)) return; // Kunden-Prüfung vor dem Beitritt (sp-tg-kunden.php)
     if (function_exists('sp_tgo_private') && sp_tgo_private($msg)) return; // Bestellstatus-Dialog (sp-tg-bestellung.php)
     if (stripos($t, '/regeln') === 0) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => sp_tg_greeting_html(), 'parse_mode' => 'HTML']);
@@ -1563,7 +1568,7 @@ function sp_tg_privacy_filter($html) {
     if (!is_page(410) || strpos($html, 'Daten von Kindern') === false || strpos($html, 'sp-tg-privacy') !== false) return $html;
     $section = '<h2 class="sp-tg-privacy">Telegram-Community, Kanal und Bot</h2>'
         . '<p>Wir betreiben auf Telegram eine Gruppe („Peptrium Community“), einen Kanal („Peptrium“) und einen Bot (@PeptriumAssistentBot). Anbieter des Dienstes ist Telegram (Telegram FZ-LLC, Dubai, Vereinigte Arabische Emirate). Telegram verarbeitet deine Daten in eigener Verantwortung und auch außerhalb der EU; für die Vereinigten Arabischen Emirate gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Näheres findest du in der Datenschutzerklärung von Telegram (telegram.org/privacy). Die Nutzung ist freiwillig.</p>'
-        . '<p>Wenn du der Gruppe beitrittst oder unserem Bot schreibst, verarbeitet der Bot auf unserem Server: deine Telegram-Nutzer-ID, deinen Vor- und Benutzernamen, den Zeitpunkt des Beitritts und über welchen unserer Einladungslinks du gekommen bist, ob du die Gruppenregeln bestätigt hast, bei Regelverstößen Verwarnungen und Sperren mit Grund und einem kurzen Auszug der Nachricht (höchstens 140 Zeichen) sowie Nachrichten, die du im Thema „Feedback ans Team“ schreibst. Nachrichten, die du privat an den Bot schickst, werden nur zur Beantwortung verarbeitet und nicht gespeichert. Fragst du über den Bot den Stand deiner Bestellung ab, gleichen wir Bestellnummer, E-Mail-Adresse und Vorname mit der Bestellung ab und speichern die Angaben nicht. Nur wenn du „Updates per Telegram“ aktivierst, speichern wir deine Telegram-ID zusammen mit der Bestellung, bis sie verschickt ist, höchstens 30 Tage. Zweck ist der Betrieb und die Moderation der Gruppe, insbesondere der Schutz vor Spam, Betrug und Werbung; Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>'
+        . '<p>Wenn du der Gruppe beitrittst oder unserem Bot schreibst, verarbeitet der Bot auf unserem Server: deine Telegram-Nutzer-ID, deinen Vor- und Benutzernamen, den Zeitpunkt des Beitritts und über welchen unserer Einladungslinks du gekommen bist, ob du die Gruppenregeln bestätigt hast, bei Regelverstößen Verwarnungen und Sperren mit Grund und einem kurzen Auszug der Nachricht (höchstens 140 Zeichen) sowie Nachrichten, die du im Thema „Feedback ans Team“ schreibst. Nachrichten, die du privat an den Bot schickst, werden nur zur Beantwortung verarbeitet und nicht gespeichert. Fragst du über den Bot den Stand deiner Bestellung ab, gleichen wir Bestellnummer, E-Mail-Adresse und Vorname mit der Bestellung ab und speichern die Angaben nicht. Nur wenn du „Updates per Telegram“ aktivierst, speichern wir deine Telegram-ID zusammen mit der Bestellung, bis sie verschickt ist, höchstens 30 Tage. Die Community ist nur für Kunden: Vor dem Beitritt gleichen wir Bestellnummer und Postleitzahl mit der Bestellung ab und speichern danach nur, mit welcher Bestellung dein Telegram-Konto bestätigt wurde. Zweck ist der Betrieb und die Moderation der Gruppe, insbesondere der Schutz vor Spam, Betrug und Werbung; Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>'
         . '<p>Verlässt du die Gruppe, löschen wir deinen Bestätigungs- und Verwarnungsstatus; Sperren wegen schwerer Verstöße speichern wir weiter, damit gesperrte Konten nicht erneut beitreten. Das Moderationsprotokoll umfasst nur die letzten 100 Einträge, Feedback-Nachrichten löschen wir spätestens nach 12 Monaten. Teile in der Gruppe bitte keine Daten, die du nicht öffentlich machen möchtest – Beiträge sind für alle Mitglieder sichtbar. Für Auskunft, Löschung oder Widerspruch schreib an info@peptrium.com.</p>';
     return str_replace('<h2>Daten von Kindern</h2>', $section . '<h2>Daten von Kindern</h2>', $html);
 }
