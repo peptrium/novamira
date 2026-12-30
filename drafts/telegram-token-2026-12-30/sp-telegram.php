@@ -157,8 +157,12 @@ function sp_tg_guide_html() {
         . "📝 " . $l('material', '<b>Material &amp; Zubehör</b>') . " – zum Nachlesen\n"
         . "🧪 " . $l('wunsch', '<b>Wunschliste</b>') . " – welches Peptid fehlt dir?\n"
         . "💡 " . $l('feedback', '<b>Feedback ans Team</b>') . " – sieht nur das Team\n\n"
+        . "<b>So funktioniert's</b>\n"
+        . "• 📣 Kanal: Neuheiten und Aktionen\n"
+        . "• 💬 Gruppe: Austausch, Wissen und Fragen in Themen\n"
+        . "• 🤖 @" . sp_tg_bot_username() . ": dein Assistent mit Menü, Lexikon und Aktionen, privat\n\n"
         . "<b>Gut zu wissen</b>\n"
-        . "• Im Thema FAQ einfach einen Peptid-Namen schreiben, z. B. <i>GHK-Cu</i> – der Bot antwortet mit einer Erklärung.\n"
+        . "• Im Thema FAQ oder privat beim Assistenten einen Peptid-Namen schreiben, z. B. <i>GHK-Cu</i>, und du bekommst den Lexikon-Eintrag.\n"
         . "• Mit der Lupe 🔍 oben findest du ältere Beiträge.\n"
         . "• Fragen zu deiner Bestellung bitte privat an @" . SP_TG_SUPPORT . ".\n\n"
         . "🛍 <a href=\"$site/alle-produkte/$utm\">Shop</a> · 📖 <a href=\"$site/peptid-lexikon/$utm\">Lexikon</a> · 🧮 <a href=\"$site/peptid-rechner/$utm\">Rechner</a> · 📝 <a href=\"$site/ratgeber/$utm\">Ratgeber</a>";
@@ -375,6 +379,7 @@ function sp_tg_intro_post($key) {
     if (!empty($posted[$pk])) sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => (int) $posted[$pk]]);
     $p = ['chat_id' => $gid, 'text' => $txt, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true], 'disable_notification' => true];
     if ((int) $topics[$key] !== 1) $p['message_thread_id'] = (int) $topics[$key];
+    if ($key === 'start') $p['reply_markup'] = ['inline_keyboard' => [[['text' => '🤖 Assistent öffnen', 'url' => 'https://t.me/' . sp_tg_bot_username() . '?start=menu']]]];
     $r = sp_tg_api('sendMessage', $p);
     if (!empty($r['ok'])) {
         $posted[$pk] = (int) $r['result']['message_id'];
@@ -536,7 +541,10 @@ function sp_tg_setup() {
 
     // Bot-Befehle + Kurzbeschreibung im Bot-Profil
     sp_tg_api('setMyCommands', ['commands' => [
-        ['command' => 'start', 'description' => 'Info & Links'],
+        ['command' => 'menu', 'description' => 'Menü öffnen'],
+        ['command' => 'aktionen', 'description' => 'Was gerade läuft'],
+        ['command' => 'neu', 'description' => 'Neu im Shop'],
+        ['command' => 'anleitung', 'description' => "So funktioniert's"],
         ['command' => 'regeln', 'description' => 'Regeln der Community'],
         ['command' => 'support', 'description' => 'Hilfe zu deiner Bestellung'],
     ]]);
@@ -632,6 +640,7 @@ function sp_tg_on_callback($cq) {
         sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => $ok ? 'Willkommen! 🎉' : 'Anfrage nicht mehr gültig – bitte über den Link neu beitreten.']);
         if ($ok) {
             sp_tg_mark_joined($uid); // 24 h ohne Medien/Links
+            delete_transient('sp_tg_mem_' . $uid);
             $c = (array) get_option('sp_tg_confirmed', []);
             $c[$uid] = time();
             update_option('sp_tg_confirmed', array_slice($c, -2000, null, true), false);
@@ -640,6 +649,7 @@ function sp_tg_on_callback($cq) {
                 'chat_id' => $cq['message']['chat']['id'], 'message_id' => $cq['message']['message_id'], 'parse_mode' => 'HTML',
                 'text' => "Du bist drin 🎉 Willkommen in der Peptrium Community!\n\nIm Thema <b>Start &amp; Regeln</b>" . ($start ? " (<a href=\"" . esc_url($start) . "\">öffnen</a>)" : '') . " findest du den Wegweiser mit allen Themen. Stell dich gern kurz im Allgemeinen Chat vor 👋\n\nFragen zu deiner Bestellung? Schreib an @" . SP_TG_SUPPORT . ".",
                 'link_preview_options' => ['is_disabled' => true],
+                'reply_markup' => ['inline_keyboard' => [[['text' => '🧭 Assistent-Menü öffnen', 'callback_data' => 'm:home']]]],
             ]);
             $req = (array) get_option('sp_tg_joinreq', []);
             $src = $req[$uid]['src'] ?? 'Link';
@@ -649,6 +659,12 @@ function sp_tg_on_callback($cq) {
             if (!empty($r['ok'])) sp_tg_welcome_member($cq['from']);
             sp_tg_log(['ev' => 'join', 'src' => $src]);
         }
+        return;
+    }
+    $d = (string) ($cq['data'] ?? '');
+    if (strpos($d, 'm:') === 0 && ($cq['message']['chat']['type'] ?? '') === 'private') {
+        sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id']]);
+        sp_tg_menu_show((int) $cq['message']['chat']['id'], $uid, substr($d, 2), (string) ($cq['from']['first_name'] ?? ''), (int) $cq['message']['message_id']);
         return;
     }
     sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id']]);
@@ -689,6 +705,11 @@ function sp_tg_on_private($msg) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => sp_tg_greeting_html(), 'parse_mode' => 'HTML']);
         return;
     }
+    $first = (string) ($msg['from']['first_name'] ?? '');
+    $uidp = (int) ($msg['from']['id'] ?? 0);
+    $cmds = ['/menu' => 'home', '/menü' => 'home', '/aktionen' => 'aktionen', '/neu' => 'neu', '/anleitung' => 'anleitung', '/hilfe' => 'hilfe', '/lexikon' => 'lex'];
+    foreach ($cmds as $c => $pg) if (mb_stripos($t, $c) === 0) { sp_tg_menu_show($chat, $uidp, $pg, $first); return; }
+    if (stripos($t, '/start') === 0) { sp_tg_menu_show($chat, $uidp, 'home', $first); return; }
     if (stripos($t, '/support') === 0) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => "Für Fragen zu deiner Bestellung schreib bitte direkt an @" . SP_TG_SUPPORT . " – mit deiner Bestellnummer.\n\nDen Status kannst du auch selbst prüfen: https://peptrium.com/bestellstatus/", 'link_preview_options' => ['is_disabled' => true]]);
         return;
@@ -698,7 +719,7 @@ function sp_tg_on_private($msg) {
         $key = sp_tg_faq_find($t);
         if ($member) {
             if ($key) { sp_tg_faq_send($chat, $key); return; }
-            sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => sp_tg_faq_nomatch_html()]);
+            sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => sp_tg_faq_nomatch_html(), 'reply_markup' => ['inline_keyboard' => [[['text' => '🧭 Menü', 'callback_data' => 'm:home']]]]]);
             return;
         }
         sp_tg_guest_reply($chat, $key);
@@ -716,6 +737,215 @@ function sp_tg_on_private($msg) {
     $kb[] = [['text' => '🙋 Support: @' . SP_TG_SUPPORT, 'url' => 'https://t.me/' . SP_TG_SUPPORT]];
     sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $kb],
         'text' => "Hi 👋 ich bin der <b>Peptrium Assistent</b>.\n\nHier findest du den Shop, unsere Community und den Kanal mit Neuheiten. Für Fragen zu deiner Bestellung schreib an @" . SP_TG_SUPPORT . ".\n\n<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>"]);
+}
+
+/* ---------- Bot-Menü (Privatchat): Mitglieder = alles, Gäste = Aktionen & Neuigkeiten ---------- */
+
+function sp_tg_bot_username() {
+    $u = get_transient('sp_tg_me');
+    if (!$u) { $r = sp_tg_api('getMe'); $u = $r['result']['username'] ?? ''; if ($u) set_transient('sp_tg_me', $u, DAY_IN_SECONDS); }
+    return $u ?: 'PeptriumAssistentBot';
+}
+
+function sp_tg_u($path, $camp) {
+    return 'https://peptrium.com' . $path . '?utm_source=telegram&utm_medium=bot&utm_campaign=' . $camp;
+}
+
+/** Aktuelle Aktionen – für alle sichtbar. */
+function sp_tg_aktionen_html() {
+    $out = "<b>🎁 Aktuelle Aktionen</b>\n\n";
+    $any = false;
+    if (function_exists('sp_nj_state') && ($st = sp_nj_state())) {
+        $o = sp_nj_opt();
+        $nm = function ($t) { return implode(', ', array_map(function ($x) { return esc_html($x[2]); }, sp_nj_options($t))); };
+        $out .= "<b>🎆 Neujahr: eine Flasche gratis</b>\n";
+        if ($st === 'silvester') {
+            $out .= "Nur heute an Silvester: die große Flasche schon ab <b>" . (int) $o['t1'] . " €</b> Warenwert. Zur Wahl: " . $nm(2) . ".\n";
+        } else {
+            $out .= "Ab <b>" . (int) $o['t1'] . " €</b> Warenwert: " . $nm(1) . ".\n"
+                  . "Ab <b>" . (int) $o['t2'] . " €</b>: " . $nm(2) . ".\n";
+        }
+        $out .= "Die Flasche suchst du im Warenkorb aus. Pens gibt es " . (int) $o['pen_pct'] . " % günstiger.\n"
+              . "Läuft bis " . rtrim(wp_date('D', (int) $o['end']), '.') . ' ' . wp_date('j.n.', (int) $o['end']) . " um 23:59 Uhr.\n\n";
+        $any = true;
+    }
+    if (!$any) $out .= "Gerade läuft keine Aktion. Neue Aktionen erfährst du zuerst im Kanal.\n\n";
+    $thr = function_exists('sp_fsh_threshold') ? (int) sp_fsh_threshold() : 150;
+    $out .= "<b>Immer</b>\n"
+          . "🚚 Gratisversand in Deutschland ab " . $thr . " €\n"
+          . "📦 Ab 3 Stück desselben Peptids bis zu 20 % Mengenrabatt\n"
+          . "✉️ 10 % für deine erste Bestellung mit dem Newsletter\n\n"
+          . "<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>";
+    return str_replace(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], $out);
+}
+
+/** Neu im Shop: die zuletzt angelegten sichtbaren Produkte. */
+function sp_tg_neu_items() {
+    $out = [];
+    foreach (wc_get_products(['status' => 'publish', 'limit' => 6, 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'visible']) as $p) {
+        if (in_array($p->get_id(), [729, 745, 817], true) || !$p->is_in_stock()) continue;
+        $price = $p->is_type('variable') ? 'ab ' . wc_format_localized_price(number_format((float) $p->get_variation_price('min'), 2, '.', '')) . ' €' : wc_format_localized_price(number_format((float) $p->get_price(), 2, '.', '')) . ' €';
+        $out[] = [$p->get_name(), $price, $p->get_permalink()];
+        if (count($out) >= 3) break;
+    }
+    return $out;
+}
+
+/** Seite des Menüs: [text, keyboard] */
+function sp_tg_menu_page($page, $member, $first = '') {
+    $back = [['text' => '‹ Zurück zum Menü', 'callback_data' => 'm:home']];
+    $links = (array) get_option('sp_tg_links', []);
+    $kanal = !empty($links['c_main']) ? [['text' => '📣 Kanal abonnieren', 'url' => $links['c_main']]] : [];
+    $join  = !empty($links['g_direkt']) ? $links['g_direkt'] : '';
+    if (!$member && in_array($page, ['lex', 'kb', 'themen'], true)) $page = 'community';
+
+    switch ($page) {
+    case 'aktionen':
+        $kb = [];
+        $kb[] = [['text' => '🛍 Zum Shop', 'url' => sp_tg_u('/alle-produkte/', 'aktionen')]];
+        if ($kanal) $kb[] = $kanal;
+        $kb[] = $back;
+        return [sp_tg_aktionen_html(), $kb];
+
+    case 'neu':
+        $items = sp_tg_neu_items();
+        $t = "<b>✨ Neu im Shop</b>\n\n";
+        $kb = [];
+        foreach ($items as $i) {
+            $t .= "• <b>" . esc_html($i[0]) . "</b> · " . esc_html($i[1]) . "\n";
+            $kb[] = [['text' => $i[0], 'url' => add_query_arg(['utm_source' => 'telegram', 'utm_medium' => 'bot', 'utm_campaign' => 'neu'], $i[2])]];
+        }
+        $t .= "\nWas gerade wieder da ist oder neu kommt, steht zuerst im Kanal.";
+        if ($kanal) $kb[] = $kanal;
+        $kb[] = $back;
+        return [$t, $kb];
+
+    case 'lex':
+        $n = 0; foreach (sp_tg_faq_entries() as $e) if (($e['cat'] ?? 'peptide') === 'peptide' && trim((string) $e['text']) !== '') $n++;
+        $t = "<b>📖 Peptid-Lexikon</b>\n\n"
+           . "Zu <b>$n Peptiden</b> gibt es einen ausführlichen Eintrag: was es ist, wie es aufgebaut ist und woran geforscht wird.\n\n"
+           . "<b>So geht's</b>\n"
+           . "1. Schreib mir hier einfach den Namen, z. B. <i>Reta</i>, <i>GHK-Cu</i> oder <i>Was ist BPC?</i>\n"
+           . "2. Ich schicke dir den Eintrag mit einem Knopf zum Produkt.\n\n"
+           . "Das klappt auch im Thema ❓ FAQ der Gruppe, dann sehen es alle.";
+        $kb = [];
+        if ($u = sp_tg_topic_link('faq')) $kb[] = [['text' => '❓ Thema FAQ öffnen', 'url' => $u]];
+        $kb[] = $back;
+        return [$t, $kb];
+
+    case 'kb':
+        $t = "<b>🔬 Lagerung &amp; 📝 Material</b>\n\n"
+           . "Beides liegt komplett zum Nachlesen in der Gruppe, oben in jedem Thema ist eine Übersicht angepinnt. Ein Tipp darauf springt direkt zur Antwort.\n\n"
+           . "🔬 <b>Lagerung &amp; Haltbarkeit</b>: Pulver und gelöst, Kühlschrank, Reisen, Haltbarkeit\n"
+           . "📝 <b>Material &amp; Zubehör</b>: Bac Water, Spritzen, Pen Nadeln, Pens\n\n"
+           . "Du kannst mir auch direkt ein Stichwort schreiben, z. B. <i>Bac Water</i>.";
+        $kb = [];
+        $r = [];
+        if ($u = sp_tg_topic_link('lagerung')) $r[] = ['text' => '🔬 Lagerung', 'url' => $u];
+        if ($u = sp_tg_topic_link('material')) $r[] = ['text' => '📝 Material', 'url' => $u];
+        if ($r) $kb[] = $r;
+        $kb[] = $back;
+        return [$t, $kb];
+
+    case 'themen':
+        $kb = [];
+        if ($u = sp_tg_topic_link('start')) $kb[] = [['text' => '📌 Start & Regeln öffnen', 'url' => $u]];
+        $kb[] = $back;
+        return [sp_tg_guide_html(), $kb];
+
+    case 'community':
+        $t = "<b>💬 Die Peptrium Community</b>\n\n"
+           . "In der Gruppe findest du alles, was über Aktionen und Neuigkeiten hinausgeht:\n\n"
+           . "📖 Peptid-Lexikon mit ausführlichen Einträgen\n"
+           . "🔬 Lagerung &amp; Haltbarkeit zum Nachlesen\n"
+           . "📝 Material &amp; Zubehör erklärt\n"
+           . "📈 Erfahrungen und Austausch mit anderen\n"
+           . "🧪 Wunschliste: welche Peptide sollen dazukommen?\n\n"
+           . "<b>So kommst du rein</b>\n"
+           . "1. Tippe unten auf <b>Beitreten</b> und sende die Beitrittsanfrage.\n"
+           . "2. Ich schicke dir hier die Regeln.\n"
+           . "3. Ein Tipp auf <b>Regeln gelesen</b> und du bist drin.";
+        $kb = [];
+        if ($join) $kb[] = [['text' => '💬 Community beitreten', 'url' => $join]];
+        $kb[] = $back;
+        return [$t, $kb];
+
+    case 'anleitung':
+        if ($member) {
+            $t = "<b>❓ So funktioniert's</b>\n\n"
+               . "<b>📣 Kanal</b>: Neuheiten und Aktionen, nur lesen.\n"
+               . "<b>💬 Gruppe</b>: Austausch in Themen. Oben in jedem Thema steht angepinnt, wofür es da ist.\n"
+               . "<b>🤖 Ich, der Assistent</b>: Lexikon, Aktionen und Hilfe, privat und jederzeit.\n\n"
+               . "<b>Kurz erklärt</b>\n"
+               . "• Peptid-Name schreiben → Lexikon-Eintrag\n"
+               . "• /menu → dieses Menü\n"
+               . "• /aktionen → was gerade läuft\n"
+               . "• /regeln → die Regeln der Gruppe\n"
+               . "• /support → Hilfe zu deiner Bestellung\n\n"
+               . "In der Gruppe findest du ältere Beiträge mit der Lupe 🔍 oben. Fragen zu deiner Bestellung bitte nur privat an @" . SP_TG_SUPPORT . ", nie öffentlich.";
+        } else {
+            $t = "<b>❓ So funktioniert's</b>\n\n"
+               . "<b>📣 Kanal</b>: für alle. Neuheiten und Aktionen zuerst.\n"
+               . "<b>💬 Community</b>: die Gruppe mit Lexikon, Lagerung, Material und Austausch.\n"
+               . "<b>🤖 Ich, der Assistent</b>: Aktionen, Neuheiten und der Weg in die Community.\n\n"
+               . "<b>Kurz erklärt</b>\n"
+               . "• /menu → dieses Menü\n"
+               . "• /aktionen → was gerade läuft\n"
+               . "• /support → Hilfe zu deiner Bestellung";
+        }
+        return [$t, [$back]];
+
+    case 'hilfe':
+        $t = "<b>🙋 Hilfe</b>\n\n"
+           . "Fragen zu deiner Bestellung beantwortet dir unser Team unter @" . SP_TG_SUPPORT . ". Schick gleich deine Bestellnummer mit.\n\n"
+           . "Den Stand deiner Bestellung siehst du auch selbst im Bestellstatus.\n\n"
+           . "🛡 Wir schreiben dich nie zuerst privat an und fragen nie per Telegram nach Zahlungen.";
+        return [$t, [
+            [['text' => '🙋 @' . SP_TG_SUPPORT . ' schreiben', 'url' => 'https://t.me/' . SP_TG_SUPPORT]],
+            [['text' => '📦 Bestellstatus', 'url' => sp_tg_u('/bestellstatus/', 'hilfe')]],
+            $back,
+        ]];
+    }
+
+    // home
+    $hi = $first !== '' ? 'Hi ' . esc_html($first) . ' 👋' : 'Hi 👋';
+    if ($member) {
+        $t = "$hi\n\nIch bin der <b>Peptrium Assistent</b>. Was möchtest du tun?\n\n<i>Tipp: Schreib mir einfach einen Peptid-Namen.</i>";
+        $kb = [
+            [['text' => '🎁 Aktionen', 'callback_data' => 'm:aktionen'], ['text' => '✨ Neu im Shop', 'callback_data' => 'm:neu']],
+            [['text' => '📖 Peptid-Lexikon', 'callback_data' => 'm:lex'], ['text' => '🔬 Lagerung & Material', 'callback_data' => 'm:kb']],
+            [['text' => '🧭 Themen der Gruppe', 'callback_data' => 'm:themen'], ['text' => '❓ So funktioniert\'s', 'callback_data' => 'm:anleitung']],
+            [['text' => '🛍 Shop', 'url' => sp_tg_u('/', 'menu')], ['text' => '🙋 Hilfe', 'callback_data' => 'm:hilfe']],
+        ];
+    } else {
+        $t = "$hi\n\nIch bin der <b>Peptrium Assistent</b>. Bei mir erfährst du, welche Aktionen laufen und was neu im Shop ist.\n\nAusführliches Wissen wie das Peptid-Lexikon gibt es in unserer <b>Community</b>.";
+        $kb = [
+            [['text' => '🎁 Aktionen', 'callback_data' => 'm:aktionen'], ['text' => '✨ Neu im Shop', 'callback_data' => 'm:neu']],
+            [['text' => '💬 Community: was ist drin?', 'callback_data' => 'm:community']],
+        ];
+        $r = [];
+        if ($kanal) $r[] = ['text' => '📣 Kanal', 'url' => $links['c_main']];
+        $r[] = ['text' => '🛍 Shop', 'url' => sp_tg_u('/', 'menu')];
+        $kb[] = $r;
+        $kb[] = [['text' => '❓ So funktioniert\'s', 'callback_data' => 'm:anleitung'], ['text' => '🙋 Hilfe', 'callback_data' => 'm:hilfe']];
+    }
+    return [$t, $kb];
+}
+
+/** Menü senden oder (bei Klick) die bestehende Nachricht ersetzen. */
+function sp_tg_menu_show($chat, $uid, $page, $first = '', $edit_id = 0) {
+    list($t, $kb) = sp_tg_menu_page($page, sp_tg_is_member($uid), $first);
+    $m = ['chat_id' => $chat, 'text' => $t, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ['inline_keyboard' => $kb]];
+    if ($edit_id) {
+        $m['message_id'] = $edit_id;
+        $r = sp_tg_api('editMessageText', $m);
+        if (!empty($r['ok']) || stripos((string) ($r['description'] ?? ''), 'not modified') !== false) return;
+        unset($m['message_id']);
+    }
+    sp_tg_api('sendMessage', $m);
+    $st = (array) get_option('sp_tg_menu_stats', []);
+    $st[$page] = (int) ($st[$page] ?? 0) + 1;
+    update_option('sp_tg_menu_stats', $st, false);
 }
 
 /** Ist der Nutzer Mitglied der Community-Gruppe? (10 min gecacht, Admins zählen mit) */
@@ -744,7 +974,7 @@ function sp_tg_guest_reply($chat, $key = '') {
     }
     if (!empty($links['g_direkt'])) $kb[] = [['text' => '💬 Community beitreten', 'url' => $links['g_direkt']]];
     if (!empty($links['c_main']))   $kb[] = [['text' => '📣 Kanal: Neuheiten & Aktionen', 'url' => $links['c_main']]];
-    $kb[] = [['text' => '🙋 Support: @' . SP_TG_SUPPORT, 'url' => 'https://t.me/' . SP_TG_SUPPORT]];
+    $kb[] = [['text' => '🧭 Menü', 'callback_data' => 'm:home']];
     $head = $e ? "Zu <b>" . esc_html($e['title']) . "</b> haben wir einen ausführlichen Eintrag in unserem Lexikon." : "Dazu kann ich dir hier leider nichts schicken.";
     sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ['inline_keyboard' => $kb],
         'text' => $head . "\n\nDas Lexikon, die Themen zu Lagerung und Material und der Austausch sind nur in der <b>Peptrium Community</b>. Tritt bei, dann beantworte ich dir solche Fragen direkt.\n\nAllgemeines findest du im Shop und im Ratgeber: https://peptrium.com/ratgeber/\n\n<i>Alle Produkte ausschließlich für Laborforschungszwecke.</i>"]);
