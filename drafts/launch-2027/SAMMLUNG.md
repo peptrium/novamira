@@ -1,0 +1,62 @@
+# Launch neuer Shop: Sammelliste
+
+Stand 30.12.2026. Erst sammeln, dann priorisieren und planen.
+Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
+
+## Shop (aus dem Entwurf `drafts/shop-entwurf-2027`)
+- ✓ Neuer Shop ohne Elementor, gleiche URLs (SEO), Umschalter + Rückweg
+- ✓ Neue Kasse (einklappbare Übersicht, PLZ→Ort, Gratisversand-Vorschlag)
+- ✓ Kombi-Rabatt ab 3 Peptiden −10 %, Set-Rabatt −10 %, Krypto −3 %
+- ✓ Kundenkonto neu (Bestellungen, Abo, Guthaben, Punkte, Freunde, Daten)
+- ✓ Partnerkonto neu + „Eine Bestellung fehlt?“ ohne Mail
+- ✓ Partner-Anfragen-Seite im Peptrium Dashboard (wp-admin)
+- ✓ Bewertungsseite (60 Bewertungen), Kundenfotos später
+- ✓ Pen-Seite im Apple-Aufbau, Pen-Video
+- ? Visa/Mastercard-Logos: Kartenzahlung einbinden oder Logos raus
+- ? Punkteprogramm live (3 Punkte/€, 1.000 = 10 €)
+- offen: Alkoholtupfer 20er als Produkt + 10er im Set
+- offen: AGB/Datenschutz live auf Du-Form, „Vorkasse“ → „Banküberweisung“
+
+## Telegram
+- ✓ Neuer Bot-Token (alter ungültig), Gruppe/Kanal neu verbinden
+- offen: Konto verknüpfen → Bezahlt/Versendet + DHL-Link per Telegram
+- offen: Bestellstatus per Bot
+- offen: Partner-Bot (neue Bestellung, bezahlt, Auszahlung)
+- offen: Guides/Rechner als Deep-Links (getrackt)
+- offen: Drops/Early Access nur im Kanal, Punkte fürs Beitreten
+- offen: Nachfüll-Erinnerung per Telegram
+
+## E-Mail
+- ✓ Komplett neu im neuen Shop-Design (Shop-Mails + Newsletter)
+- ✓ FreeScout/Support-Mails überarbeiten (später)
+- offen: Flows neu: Willkommen, Warenkorb, Nach Kauf, Nachkauf, Rückgewinnung, Jahrestag
+- offen: Segmente (Pen/Vial/Partner/Stamm/nie gekauft)
+- ? Plan B für Versand (Omnisend + SMTP2GO verbieten Peptide)
+
+## Tracking
+- ✓ Besseres Tracking
+- offen: Marketing-Cockpit (Umsatz pro Kanal, Partner, Beitrag)
+- offen: Kassenfrage „Wie bist du auf uns aufmerksam geworden?“
+- offen: Tracking-Links pro Post/Story/Telegram
+- offen: Kundenwert + Wiederkauf nach 30/60/90 Tagen je Herkunft
+
+## Bestehendes optimieren
+- offen: Ladezeit (ohne Elementor)
+- offen: Partner-Bonusstufen automatisch statt per Hand
+- offen: Bestellabwicklung (Zahlung/Versand) im Dashboard statt über Claude
+- ? Partner: Auszahlungsrhythmus + Mindestbetrag
+
+## Launch selbst
+- offen: Warteliste mit Countdown, früher Zugang für Newsletter + Telegram
+- ? Launch-Angebot
+- offen: Partner-Paket + Briefing vorab
+- offen: Content-Plan Launch-Woche (TikTok, Telegram, Mails)
+- ? Launch-Datum
+
+## Vertrauen
+- offen: Echte COAs (stärkster Hebel)
+- offen: Neue Produktfotos (FOTO-BRIEFING.md)
+- offen: Kundenfotos auf der Bewertungsseite
+
+## Noch vom User
+- (hier ergänzen)
