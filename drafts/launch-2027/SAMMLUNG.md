@@ -1,6 +1,9 @@
 # Launch neuer Shop: Sammelliste
 
 Stand 30.12.2026. Erst sammeln, dann priorisieren und planen.
+
+Reihenfolge (User 30.12.): Shop fertig → Telegram → Trustpilot → E-Mail → Launch.
+Vorschlag Claude: Trustpilot-Profil schon jetzt kurz anlegen (10 Minuten), damit bis zum Launch Bewertungen da sind; E-Mail vor dem Launch fertig, weil die Launch-Ankündigung per Mail rausgeht.
 Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 
 ## Shop (aus dem Entwurf `drafts/shop-entwurf-2027`)
@@ -27,6 +30,9 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 
 ## Telegram
 - ✓ Neuer Bot-Token (alter ungültig), Gruppe/Kanal neu verbinden
+- ✓ Zwei Bereiche (User 30.12.): öffentlicher Kanal für alle (Infos, News, Drops) + geschlossene Community nur für Kunden mit Regeln
+  - Vorschlag: Beitritt zur Community per Beitrittsanfrage, Bot fragt Bestellnummer + PLZ ab, prüft im Shop und lässt nur Kunden rein
+  - Konto verknüpft → 200 Punkte fürs Beitreten
 - offen: Konto verknüpfen → Bezahlt/Versendet + DHL-Link per Telegram
 - offen: Bestellstatus per Bot
 - offen: Partner-Bot (neue Bestellung, bezahlt, Auszahlung)
@@ -62,6 +68,9 @@ Status: offen = Idee, ✓ = vom User gewünscht, ? = Entscheidung nötig.
 - ? Launch-Datum
 
 ## Vertrauen
+- ✓ Trustpilot-Profil anlegen (User 30.12.), Anleitung von Claude
+  - Vorschlag: Bewertungseinladung automatisch einige Tage nach Lieferung (in der Mail „Nach der Lieferung“)
+  - ? Belohnung: Trustpilot erlaubt laut seinen Regeln keine Gegenleistung für Bewertungen, und eine Belohnung nur für 5 Sterne ist auch rechtlich unzulässig (irreführend, UWG). Vorschlag: Trustpilot ohne Belohnung; Punkte (z. B. 200–500) für ausführliche Bewertungen im EIGENEN Shop, egal wie viele Sterne, mit Hinweis „mit Bonus“
 - offen: Echte COAs (stärkster Hebel)
 - offen: Neue Produktfotos (FOTO-BRIEFING.md)
 - offen: Kundenfotos auf der Bewertungsseite
