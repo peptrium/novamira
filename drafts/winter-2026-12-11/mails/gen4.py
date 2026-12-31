@@ -3,7 +3,9 @@ import json
 import gen as G
 import gen2 as G2
 from gen import F, E, TH, utm, R, P, btn, LOGO
-from gen3 import pick, clock, _hb, topbtn
+from gen3 import pick, clock, _hb, topbtn, steps
+from gen import info
+from gen2 import PEN
 
 HB = '#140B22'
 
@@ -27,11 +29,14 @@ def compare(th):
 def m_nj3_silv_rest():
     th = TH['dark']; c = 'neujahr-silvester-rest'; L = utm('https://peptrium.com/alle-produkte/', c)
     rows = _hb(G2.head('SILVESTER', '⏳&nbsp; DIE LETZTEN STUNDEN', 'Um Mitternacht', 'ist es vorbei.', '#F2D08A',
-                       'Nur noch heute gibt’s die große Flasche schon ab 150&nbsp;€ gratis dazu.'), HB)
+                       'Heute legen wir dir schon ab 150&nbsp;€ eine große Flasche gratis dazu – bis 149,90&nbsp;€ Wert.'), HB)
     rows += R(clock(th, '23:59', 'SILVESTER-SPECIAL ENDET HEUTE UM', '#F2D08A'), '0 24px 18px', th).replace(f'background:{th["bg"]}', f'background:{HB}')
     rows += topbtn('Jetzt noch sichern →', L, th, HB)
     rows += _hb(pick('nl-nj3-pick-silv.jpg', 'nj-pick-silv.png', L, 'Nur heute ab 150 €: Retatrutide 20 mg, GHK-Cu 100 mg, Cagrilintid oder GLOW gratis'), HB)
     rows += R(compare(th), '26px 19px 6px', th)
+    rows += R(G.EY('IN 2 MINUTEN ERLEDIGT', th, 'center'), '26px 24px 10px', th)
+    rows += R(steps(th), '0 16px 8px', th)
+    rows += R(info(th, PEN), '20px 24px 4px', th)
     rows += R(btn('Große Flasche aussuchen →', L, th), '22px 22px 8px', th)
     rows += R(P('Bei Vorkasse zählt der Bestelltag: bestellen bis 23:59, überweisen kannst du danach. Solange der Vorrat reicht.', th, 12.5, c=th['mu']), '8px 24px 6px', th)
     rows += R(P('Guten Rutsch – wir sehen uns 2027. 🥂', th, 14.5, c=th['lt']), '10px 24px 28px', th)
