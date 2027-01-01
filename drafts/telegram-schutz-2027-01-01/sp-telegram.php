@@ -135,7 +135,7 @@ function sp_tg_greeting_html($ctx = 'group') {
         . "In jedem Thema findest du oben angepinnte Infos. Bitte nutze vor einer Frage kurz die Suche 🔍, viele Fragen wurden schon beantwortet. Angepinnte Inhalte bitte nicht in andere Gruppen weitergeben.\n"
         . "Moderatoren erkennst du am Titel neben dem Namen. Melde dich bei ihnen, wenn du belästigt, bedroht oder betrogen wirst.\n\n"
         . "<b>7️⃣ Konsequenzen</b>\n"
-        . "Verstöße werden gelöscht und verwarnt, beim dritten Mal folgt der Ausschluss. Bei Werbung für andere Shops, Betrug oder Verkauf gibt es den <b>sofortigen Ausschluss ohne Vorwarnung</b>.\n\n"
+        . "Verstöße werden gelöscht. Beim ersten Mal gibt es einen Hinweis, beim zweiten Mal 24 Stunden Schreibpause, beim dritten Mal den Ausschluss. Hinweise verfallen nach 30 Tagen. Bei Werbung für andere Shops, Betrug oder Verkauf gibt es den <b>sofortigen Ausschluss ohne Vorwarnung</b>. War eine Maßnahme ein Fehler, schreib dem Assistenten <b>/einspruch</b>.\n\n"
         . "Wir wünschen dir einen spannenden Austausch! 🧪\n\n"
         . ($ctx === 'dm'
             ? "👉 <b>Wenn du mit den Regeln einverstanden bist, tippe unten auf den Button – dann bist du sofort drin.</b>"
@@ -231,6 +231,7 @@ function sp_tg_ban_impostor($user, $why) {
     sp_tg_api('banChatMember', ['chat_id' => $gid, 'user_id' => (int) $user['id'], 'revoke_messages' => true]);
     $name = trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? '')) . (!empty($user['username']) ? ' @' . $user['username'] : '');
     sp_tg_modlog('ban', $name, 'Falscher Admin: ' . $why);
+    if (function_exists('sp_tgs_note_ban')) sp_tgs_note_ban((int) $user['id'], 'ban', 'Name wirkt wie Peptrium-Team/Support (' . $why . ')', $name);
 }
 
 /* ---------- Begrüßung im Allgemeinen Chat ---------- */
@@ -640,7 +641,7 @@ function sp_tg_on_join_request($jr) {
     $r = sp_tg_api('sendMessage', [
         'chat_id' => (int) ($jr['user_chat_id'] ?? $uid), 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
         'text' => sp_tg_greeting_html('dm'),
-        'reply_markup' => ['inline_keyboard' => [[['text' => '✅ Regeln gelesen – beitreten', 'callback_data' => 'join']]]],
+        'reply_markup' => ['inline_keyboard' => [[['text' => '✅ Regeln gelesen – beitreten', 'callback_data' => 'join', 'style' => 'success']]]],
     ]);
     sp_tg_log(['ev' => 'joinreq', 'src' => $src, 'dm' => !empty($r['ok']) ? 'ok' : ($r['description'] ?? '?')]);
 }
@@ -672,6 +673,7 @@ function sp_tg_on_callback($cq) {
             $stats[$src] = (int) ($stats[$src] ?? 0) + 1;
             update_option('sp_tg_joinstats', $stats, false);
             if (!empty($r['ok'])) sp_tg_welcome_member($cq['from']);
+            if (function_exists('sp_tgs_apply_tag')) sp_tgs_apply_tag($uid); // Abzeichen Kunde/Stammkunde
             sp_tg_log(['ev' => 'join', 'src' => $src]);
         }
         return;
@@ -1140,6 +1142,7 @@ function sp_tg_moderate($msg) {
     // In "Start & Regeln" und "News" schreiben nur Admins
     if ($thread && in_array($thread, sp_tg_readonly_threads(), true)) {
         sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => $msg['message_id']]);
+        if (function_exists('sp_tgs_hint')) sp_tgs_hint($gid, $uid, $thread, 'readonly');
         return;
     }
 
@@ -1155,6 +1158,7 @@ function sp_tg_moderate($msg) {
     if ($act === '') { sp_tg_maybe_faq($msg); return; }
 
     sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => $msg['message_id']]);
+    if (function_exists('sp_tgs_enforce')) { sp_tgs_enforce($msg, $act, $why, $name, $text, $thread); return; } // Stufen + unsichtbare Hinweise (sp-tg-schutz.php)
     $mention = '<a href="tg://user?id=' . $uid . '">' . esc_html($msg['from']['first_name'] ?? 'Mitglied') . '</a>';
     $reply = ['chat_id' => $gid, 'parse_mode' => 'HTML'];
     if ($thread) $reply['message_thread_id'] = $thread;
@@ -1205,9 +1209,12 @@ function sp_tg_on_feedback($msg, $name) {
         if (!empty($h['ok'])) { sp_tg_api('copyMessage', ['chat_id' => $aid, 'from_chat_id' => $gid, 'message_id' => $msg['message_id']]); $sent++; }
     }
     sp_tg_api('deleteMessage', ['chat_id' => $gid, 'message_id' => $msg['message_id']]);
-    $r = sp_tg_api('sendMessage', ['chat_id' => $gid, 'message_thread_id' => (int) $msg['message_thread_id'], 'parse_mode' => 'HTML',
-        'text' => '✅ Danke, ' . esc_html($msg['from']['first_name'] ?? '') . '! Dein Feedback ist beim Team angekommen.']);
-    if (!empty($r['ok'])) wp_schedule_single_event(time() + 20, 'sp_tg_delete_later', [$gid, (int) $r['result']['message_id']]);
+    $thx = '✅ Danke, ' . esc_html($msg['from']['first_name'] ?? '') . '! Dein Feedback ist beim Team angekommen. Nur du siehst diese Nachricht.';
+    if (function_exists('sp_tgs_eph')) sp_tgs_eph($gid, $uid, $thx, (int) $msg['message_thread_id'], null, 20);
+    else {
+        $r = sp_tg_api('sendMessage', ['chat_id' => $gid, 'message_thread_id' => (int) $msg['message_thread_id'], 'parse_mode' => 'HTML', 'text' => $thx]);
+        if (!empty($r['ok'])) wp_schedule_single_event(time() + 20, 'sp_tg_delete_later', [$gid, (int) $r['result']['message_id']]);
+    }
     sp_tg_log(['ev' => 'feedback', 'dm' => $sent]);
 }
 
@@ -1301,6 +1308,7 @@ function sp_tg_maybe_faq($msg) {
     if (!$in_faq) return; // automatische Erklärungen nur im Thema FAQ
     $key = sp_tg_faq_find($msg['text']);
     if ($key) { sp_tg_faq_send((int) $msg['chat']['id'], $key, $thread, (int) $msg['message_id']); return; }
+    if (function_exists('sp_tgs_eph') && !empty($msg['from']['id']) && empty($msg['sender_chat'])) { sp_tgs_eph((int) $msg['chat']['id'], (int) $msg['from']['id'], sp_tg_faq_nomatch_html(), $thread, null, 120); return; }
     sp_tg_api('sendMessage', ['chat_id' => (int) $msg['chat']['id'], 'message_thread_id' => $thread, 'parse_mode' => 'HTML', 'text' => sp_tg_faq_nomatch_html(),
         'reply_parameters' => ['message_id' => (int) $msg['message_id'], 'allow_sending_without_reply' => true]]);
 }
@@ -1579,7 +1587,7 @@ function sp_tg_privacy_filter($html) {
     if (!is_page(410) || strpos($html, 'Daten von Kindern') === false || strpos($html, 'sp-tg-privacy') !== false) return $html;
     $section = '<h2 class="sp-tg-privacy">Telegram-Community, Kanal und Bot</h2>'
         . '<p>Wir betreiben auf Telegram eine Gruppe („Peptrium Community“), einen Kanal („Peptrium“) und einen Bot (@PeptriumAssistentBot). Anbieter des Dienstes ist Telegram (Telegram FZ-LLC, Dubai, Vereinigte Arabische Emirate). Telegram verarbeitet deine Daten in eigener Verantwortung und auch außerhalb der EU; für die Vereinigten Arabischen Emirate gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Näheres findest du in der Datenschutzerklärung von Telegram (telegram.org/privacy). Die Nutzung ist freiwillig.</p>'
-        . '<p>Wenn du der Gruppe beitrittst oder unserem Bot schreibst, verarbeitet der Bot auf unserem Server: deine Telegram-Nutzer-ID, deinen Vor- und Benutzernamen, den Zeitpunkt des Beitritts und über welchen unserer Einladungslinks du gekommen bist, ob du die Gruppenregeln bestätigt hast, bei Regelverstößen Verwarnungen und Sperren mit Grund und einem kurzen Auszug der Nachricht (höchstens 140 Zeichen) sowie Nachrichten, die du im Thema „Feedback ans Team“ schreibst. Meldest du uns eine verdächtige Privatnachricht, speichern wir die Meldung (deine Telegram-ID, den Absender, soweit Telegram ihn anzeigt, und bis zu 500 Zeichen Text) und leiten sie an unsere Admins weiter. Nachrichten, die du privat an den Bot schickst, werden nur zur Beantwortung verarbeitet und nicht gespeichert. Fragst du über den Bot den Stand deiner Bestellung ab, gleichen wir Bestellnummer, E-Mail-Adresse und Vorname mit der Bestellung ab und speichern die Angaben nicht. Nur wenn du „Updates per Telegram“ aktivierst, speichern wir deine Telegram-ID zusammen mit der Bestellung, bis sie verschickt ist, höchstens 30 Tage. Die Community ist nur für Kunden: Vor dem Beitritt gleichen wir Bestellnummer und Postleitzahl mit der Bestellung ab und speichern danach nur, mit welcher Bestellung dein Telegram-Konto bestätigt wurde. Zweck ist der Betrieb und die Moderation der Gruppe, insbesondere der Schutz vor Spam, Betrug und Werbung; Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>'
+        . '<p>Wenn du der Gruppe beitrittst oder unserem Bot schreibst, verarbeitet der Bot auf unserem Server: deine Telegram-Nutzer-ID, deinen Vor- und Benutzernamen, den Zeitpunkt des Beitritts und über welchen unserer Einladungslinks du gekommen bist, ob du die Gruppenregeln bestätigt hast, bei Regelverstößen Verwarnungen und Sperren mit Grund und einem kurzen Auszug der Nachricht (höchstens 140 Zeichen) sowie Nachrichten, die du im Thema „Feedback ans Team“ schreibst. Bei einer Schreibpause oder Sperre speichern wir Grund, Zeitpunkt, den Nachrichtenauszug und gegebenenfalls deinen Einspruch höchstens 90 Tage. Nach der Kundenprüfung zeigt die Gruppe bei deinem Namen das Abzeichen „Kunde“, ab drei bezahlten Bestellungen „Stammkunde“; dafür zählen wir die Bestellungen zur E-Mail-Adresse der bestätigten Bestellung. Meldest du uns eine verdächtige Privatnachricht, speichern wir die Meldung (deine Telegram-ID, den Absender, soweit Telegram ihn anzeigt, und bis zu 500 Zeichen Text) und leiten sie an unsere Admins weiter. Nachrichten, die du privat an den Bot schickst, werden nur zur Beantwortung verarbeitet und nicht gespeichert. Fragst du über den Bot den Stand deiner Bestellung ab, gleichen wir Bestellnummer, E-Mail-Adresse und Vorname mit der Bestellung ab und speichern die Angaben nicht. Nur wenn du „Updates per Telegram“ aktivierst, speichern wir deine Telegram-ID zusammen mit der Bestellung, bis sie verschickt ist, höchstens 30 Tage. Die Community ist nur für Kunden: Vor dem Beitritt gleichen wir Bestellnummer und Postleitzahl mit der Bestellung ab und speichern danach nur, mit welcher Bestellung dein Telegram-Konto bestätigt wurde. Zweck ist der Betrieb und die Moderation der Gruppe, insbesondere der Schutz vor Spam, Betrug und Werbung; Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>'
         . '<p>Verlässt du die Gruppe, löschen wir deinen Bestätigungs- und Verwarnungsstatus; Sperren wegen schwerer Verstöße speichern wir weiter, damit gesperrte Konten nicht erneut beitreten. Das Moderationsprotokoll umfasst nur die letzten 100 Einträge; die Nachrichtenauszüge darin löschen wir nach 30 Tagen. Feedback-Nachrichten und Meldungen löschen wir nach 90 Tagen. Teile in der Gruppe bitte keine Daten, die du nicht öffentlich machen möchtest – Beiträge sind für alle Mitglieder sichtbar. Für Auskunft, Löschung oder Widerspruch schreib an info@peptrium.com.</p>';
     return str_replace('<h2>Daten von Kindern</h2>', $section . '<h2>Daten von Kindern</h2>', $html);
 }

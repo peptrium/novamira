@@ -115,6 +115,7 @@ function sp_tgs_private($msg) {
     $t = trim((string) ($msg['text'] ?? ''));
     if (!$uid) return false;
 
+    if (sp_tgs_appeal_private($msg)) return true;
     if (preg_match('~^/(impressum)\b~i', $t)) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
             'text' => "<b>Impressum</b>\n\nSTM Prime Holdings LLC\n30 N Gould St, Ste N\nSheridan, WY 82801, USA\n\nE-Mail: info@peptrium.com\nTelegram: @" . SP_TG_SUPPORT . "\n\nVollständig: " . sp_tgs_imp_url()]);
@@ -146,7 +147,7 @@ function sp_tgs_private($msg) {
         sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML',
             'text' => 'Möchtest du diese Nachricht als <b>verdächtig melden</b>? Unser Team prüft sie dann.',
             'reply_parameters' => ['message_id' => (int) $msg['message_id'], 'allow_sending_without_reply' => true],
-            'reply_markup' => ['inline_keyboard' => [[['text' => '🚩 Ja, melden', 'callback_data' => 'rp:m:' . (int) $msg['message_id']], ['text' => 'Nein', 'callback_data' => 'rp:x']]]]]);
+            'reply_markup' => ['inline_keyboard' => [[['text' => '🚩 Ja, melden', 'callback_data' => 'rp:m:' . (int) $msg['message_id'], 'style' => 'danger'], ['text' => 'Nein', 'callback_data' => 'rp:x']]]]]);
         set_transient('sp_tgs_fw_' . $uid . '_' . (int) $msg['message_id'], $msg, HOUR_IN_SECONDS);
         return true;
     }
@@ -187,8 +188,8 @@ function sp_tgs_report_store($msg) {
         . ($sus_id ? ('In der Community: ' . ($in_group ? '<b>ja</b>' : 'nein') . "\n") : '')
         . "\nDie Nachricht folgt darunter.";
     $kb = [];
-    if ($sus_id && $in_group) $kb[] = [['text' => '🚫 In der Community sperren', 'callback_data' => 'rp:b:' . $id]];
-    $kb[] = [['text' => '✓ Erledigt', 'callback_data' => 'rp:d:' . $id]];
+    if ($sus_id && $in_group) $kb[] = [['text' => '🚫 In der Community sperren', 'callback_data' => 'rp:b:' . $id, 'style' => 'danger']];
+    $kb[] = [['text' => '✓ Erledigt', 'callback_data' => 'rp:d:' . $id, 'style' => 'success']];
     $sent = 0;
     if ($gid) {
         $admins = sp_tg_api('getChatAdministrators', ['chat_id' => $gid]);
@@ -240,6 +241,7 @@ function sp_tgs_callback($cq) {
         sp_tgs_report_store($m);
         return;
     }
+    if (preg_match('/^rp:(ua|ur):(\d+)$/', $d, $mm)) { sp_tgs_appeal_callback($cq, $mm[1], (int) $mm[2]); return; }
     // Admin-Knöpfe
     if (preg_match('/^rp:(b|d):([a-f0-9]{10})$/', $d, $mm)) {
         $gid = sp_tg_group_id();
@@ -251,6 +253,7 @@ function sp_tgs_callback($cq) {
                 $res = sp_tg_api('banChatMember', ['chat_id' => $gid, 'user_id' => (int) $r['sus'], 'revoke_messages' => true]);
                 $r['st'] = !empty($res['ok']) ? 'gesperrt' : 'fehler';
                 if (function_exists('sp_tg_modlog')) sp_tg_modlog('ban', $r['sus_name'], 'Gemeldete Privatnachricht (Admin-Entscheidung)', $r['txt']);
+                sp_tgs_note_ban((int) $r['sus'], 'ban', 'Gemeldete Privatnachricht', $r['sus_name'], $r['txt']);
                 $ans(!empty($res['ok']) ? 'Gesperrt ✓' : 'Sperren fehlgeschlagen', empty($res['ok']));
             } else {
                 $r['st'] = 'erledigt';
@@ -286,6 +289,9 @@ add_action('sp_tgs_cleanup', function () {
     $r = (array) get_option('sp_tgs_reports', []);
     $r2 = sp_tgs_reports();
     if (count($r2) !== count($r)) update_option('sp_tgs_reports', $r2, false);
+    $b = (array) get_option('sp_tgs_bans', []);
+    $b2 = sp_tgs_bans();
+    if (count($b2) !== count($b)) update_option('sp_tgs_bans', $b2, false);
 });
 add_action('init', function () {
     if (!wp_next_scheduled('sp_tgs_cleanup')) wp_schedule_event(time() + 600, 'daily', 'sp_tgs_cleanup');
@@ -301,9 +307,263 @@ function sp_tgs_setup_texts() {
     $cur = sp_tg_api('getMyCommands');
     $cmds = (array) ($cur['result'] ?? []);
     $have = array_column($cmds, 'command');
-    foreach ([['melden', 'Verdächtige Privatnachricht melden'], ['impressum', 'Impressum'], ['datenschutz', 'Datenschutz']] as $x) {
+    foreach ([['melden', 'Verdächtige Privatnachricht melden'], ['einspruch', 'Einspruch gegen Sperre'], ['impressum', 'Impressum'], ['datenschutz', 'Datenschutz']] as $x) {
         if (!in_array($x[0], $have, true)) $cmds[] = ['command' => $x[0], 'description' => $x[1]];
     }
     $out['cmds'] = sp_tg_api('setMyCommands', ['commands' => $cmds])['ok'] ?? false;
     return $out;
 }
+
+/* =====================================================================
+ * Phase 2 (2027-01-01): unsichtbare Hinweise, Verwarnsystem mit Verfall,
+ * 24-h-Schreibpause, Einspruch, Abzeichen Kunde/Stammkunde
+ * ===================================================================== */
+
+define('SP_TGS_WARN_DAYS', 30);
+
+/**
+ * Nachricht, die in der Gruppe nur $uid sieht (Bot ist Admin → jederzeit erlaubt).
+ * Fallback (z. B. ältere API-Antwort): öffentlich senden und nach $fallback_ttl Sekunden löschen.
+ */
+function sp_tgs_eph($gid, $uid, $text, $thread = 0, $kb = null, $fallback_ttl = 90) {
+    $p = ['chat_id' => (int) $gid, 'text' => $text, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
+          'ephemeral_message_parameters' => ['receiver_user_id' => (int) $uid]];
+    if ($thread) $p['message_thread_id'] = (int) $thread;
+    if ($kb) $p['reply_markup'] = ['inline_keyboard' => $kb];
+    $r = sp_tg_api('sendMessage', $p);
+    if (!empty($r['ok'])) return true;
+    update_option('sp_tgs_eph_err', ['t' => time(), 'e' => (string) ($r['description'] ?? '?')], false);
+    if ($fallback_ttl <= 0) return false;
+    unset($p['ephemeral_message_parameters']);
+    $p['disable_notification'] = true;
+    $r = sp_tg_api('sendMessage', $p);
+    if (!empty($r['ok'])) wp_schedule_single_event(time() + $fallback_ttl, 'sp_tg_delete_later', [(int) $gid, (int) $r['result']['message_id']]);
+    return false;
+}
+
+/** Kurzer Hinweis, höchstens 1× pro Stunde und Art. */
+function sp_tgs_hint($gid, $uid, $thread, $kind) {
+    $k = 'sp_tgs_h_' . $kind . '_' . (int) $uid;
+    if (get_transient($k)) return;
+    set_transient($k, 1, HOUR_IN_SECONDS);
+    $txt = [
+        'readonly' => 'ℹ️ In diesem Thema schreibt nur das Team. Für Fragen und Austausch nutze bitte den <b>Allgemeinen Chat</b> oder das Thema <b>FAQ</b>.',
+        'media'    => 'ℹ️ In den ersten 24 Stunden kannst du noch keine Bilder, Videos oder Dateien posten. Text geht natürlich sofort.',
+    ][$kind] ?? '';
+    if ($txt !== '') sp_tgs_eph($gid, $uid, $txt, $kind === 'readonly' ? 0 : $thread, null, 60);
+}
+
+/** Verwarnungen: Liste von Zeitpunkten, zählt nur die letzten 30 Tage. */
+function sp_tgs_warn_add($uid) {
+    $w = (array) get_option('sp_tg_warns', []);
+    $list = $w[$uid] ?? [];
+    if (!is_array($list)) $list = array_fill(0, (int) $list, time()); // altes Format (Zahl)
+    $list = array_values(array_filter($list, function ($t) { return $t > time() - SP_TGS_WARN_DAYS * DAY_IN_SECONDS; }));
+    $list[] = time();
+    $w[$uid] = $list;
+    update_option('sp_tg_warns', $w, false);
+    return count($list);
+}
+
+function sp_tgs_warn_clear($uid) {
+    $w = (array) get_option('sp_tg_warns', []);
+    if (isset($w[$uid])) { unset($w[$uid]); update_option('sp_tg_warns', $w, false); }
+}
+
+/** Sperre/Schreibpause merken (für Einspruch), Grund max. 90 Tage. */
+function sp_tgs_note_ban($uid, $kind, $why, $name, $txt = '', $until = 0) {
+    $b = sp_tgs_bans();
+    $b[(int) $uid] = ['t' => time(), 'kind' => $kind, 'why' => $why, 'name' => $name, 'txt' => mb_substr((string) $txt, 0, 140), 'until' => (int) $until, 'appeal' => ''];
+    update_option('sp_tgs_bans', $b, false);
+}
+function sp_tgs_bans() {
+    $b = (array) get_option('sp_tgs_bans', []);
+    return array_filter($b, function ($x) { return is_array($x) && ($x['t'] ?? 0) > time() - 90 * DAY_IN_SECONDS; });
+}
+
+/** Privatnachricht an das betroffene Mitglied (klappt, wenn es den Assistenten schon einmal gestartet hat). */
+function sp_tgs_dm_sanction($uid, $kind, $why) {
+    $head = $kind === 'mute'
+        ? "⏸ <b>Du kannst 24 Stunden nicht in der Peptrium Community schreiben.</b>"
+        : "🚫 <b>Du wurdest aus der Peptrium Community ausgeschlossen.</b>";
+    sp_tg_api('sendMessage', ['chat_id' => (int) $uid, 'parse_mode' => 'HTML', 'link_preview_options' => ['is_disabled' => true],
+        'text' => "$head\n\nGrund: " . esc_html($why) . "\n\nWenn das ein Fehler war, schreib mir <b>/einspruch</b> und erklär kurz, was passiert ist. Ein Mensch aus dem Team schaut sich das an.\n\nRegeln nachlesen: /regeln"]);
+}
+
+/**
+ * Durchsetzen (aus sp_tg_moderate, nachdem die Nachricht gelöscht wurde).
+ * Stufen: Hinweis 1/3 → 24 h Schreibpause (2/3) → Ausschluss (3/3). Sofort-Bann bleibt für Abwerben/fremde Shops.
+ */
+function sp_tgs_enforce($msg, $act, $why, $name, $text, $thread) {
+    $gid = (int) $msg['chat']['id'];
+    $uid = (int) $msg['from']['id'];
+    if ($act === 'delete') {
+        sp_tg_modlog('delete', $name, $why, $text);
+        if (strpos($why, 'Medien') !== false) sp_tgs_hint($gid, $uid, $thread, 'media');
+        return;
+    }
+    if ($act === 'warn') {
+        $n = sp_tgs_warn_add($uid);
+        $hint = sp_tgs_warn_hint($why);
+        if ($hint === '') $hint = $why === 'Fremder Link' ? 'Fremde Links sind hier nicht erlaubt. Erlaubt sind peptrium.com und Fachquellen wie PubMed.'
+            : ($why === 'Weitergeleiteter Beitrag' ? 'Weitergeleitete Beiträge anderer Kanäle sind hier nicht erlaubt.' : 'Bitte beachte die Regeln im Thema „Start &amp; Regeln“.');
+        if ($n <= 1) {
+            sp_tgs_eph($gid, $uid, "⚠️ Deine Nachricht wurde entfernt. $hint\n\n<i>Hinweis 1 von 3 · Hinweise verfallen nach " . SP_TGS_WARN_DAYS . " Tagen.</i>", $thread);
+            sp_tg_modlog('warn', $name, "$why (1/3)", $text);
+            return;
+        }
+        if ($n === 2) {
+            $until = time() + DAY_IN_SECONDS;
+            $no = ['can_send_messages' => false, 'can_send_audios' => false, 'can_send_documents' => false, 'can_send_photos' => false, 'can_send_videos' => false, 'can_send_video_notes' => false, 'can_send_voice_notes' => false, 'can_send_polls' => false, 'can_send_other_messages' => false, 'can_add_web_page_previews' => false, 'can_react_to_messages' => true];
+            sp_tg_api('restrictChatMember', ['chat_id' => $gid, 'user_id' => $uid, 'permissions' => $no, 'use_independent_chat_permissions' => true, 'until_date' => $until]);
+            sp_tgs_eph($gid, $uid, "⏸ Deine Nachricht wurde entfernt. $hint\n\n<b>Verwarnung 2 von 3:</b> Du kannst 24 Stunden nicht schreiben. Beim nächsten Verstoß folgt der Ausschluss.", $thread);
+            sp_tgs_note_ban($uid, 'mute', $why, $name, $text, $until);
+            sp_tgs_dm_sanction($uid, 'mute', $why);
+            sp_tg_modlog('mute', $name, "$why (2/3, 24 h)", $text);
+            return;
+        }
+        $why .= ' (3. Verwarnung)';
+    }
+    // Ausschluss
+    sp_tg_api('banChatMember', ['chat_id' => $gid, 'user_id' => $uid, 'revoke_messages' => true]);
+    $p = ['chat_id' => $gid, 'parse_mode' => 'HTML', 'disable_notification' => true, 'text' => "🚫 Ein Mitglied wurde ausgeschlossen: " . esc_html($why) . "."];
+    if ($thread) $p['message_thread_id'] = $thread;
+    $r = sp_tg_api('sendMessage', $p);
+    if (!empty($r['ok'])) wp_schedule_single_event(time() + 90, 'sp_tg_delete_later', [$gid, (int) $r['result']['message_id']]);
+    sp_tg_modlog('ban', $name, $why, $text);
+    sp_tgs_note_ban($uid, 'ban', $why, $name, $text);
+    sp_tgs_dm_sanction($uid, 'ban', $why);
+}
+
+/* ---------- Einspruch ---------- */
+
+/** Privatchat: /einspruch. true = behandelt. */
+function sp_tgs_appeal_private($msg) {
+    $chat = (int) $msg['chat']['id'];
+    $uid = (int) ($msg['from']['id'] ?? 0);
+    $t = trim((string) ($msg['text'] ?? ''));
+    $waiting = (bool) get_transient('sp_tgs_ap_' . $uid);
+    $is_cmd = (bool) preg_match('~^/einspruch\b~i', $t);
+    if (!$is_cmd && !$waiting) return false;
+    if ($waiting && $t !== '' && strpos($t, '/') === 0 && !$is_cmd) { delete_transient('sp_tgs_ap_' . $uid); return false; }
+    $bans = sp_tgs_bans();
+    $b = $bans[$uid] ?? null;
+    if (!$b) {
+        delete_transient('sp_tgs_ap_' . $uid);
+        sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => 'Für dein Konto liegt gerade keine Sperre oder Schreibpause vor. 👍']);
+        return true;
+    }
+    if ($b['kind'] === 'mute' && $b['until'] && $b['until'] < time()) {
+        delete_transient('sp_tgs_ap_' . $uid);
+        sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => 'Deine Schreibpause ist schon abgelaufen, du kannst wieder schreiben. 👍']);
+        return true;
+    }
+    if (!empty($b['appeal'])) {
+        delete_transient('sp_tgs_ap_' . $uid);
+        sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => 'Dein Einspruch liegt dem Team schon vor. Du bekommst hier eine Antwort, sobald jemand ihn geprüft hat.']);
+        return true;
+    }
+    $reason = trim(preg_replace('~^/einspruch(@\w+)?~i', '', $t));
+    if ($reason === '') {
+        set_transient('sp_tgs_ap_' . $uid, 1, 30 * MINUTE_IN_SECONDS);
+        sp_tg_api('sendMessage', ['chat_id' => $chat, 'parse_mode' => 'HTML', 'text' => "⚖️ <b>Einspruch</b>\n\nGrund der Maßnahme: " . esc_html($b['why']) . "\n\nSchreib mir in einer Nachricht, warum das ein Fehler war. Ein Mensch aus dem Team prüft das."]);
+        return true;
+    }
+    delete_transient('sp_tgs_ap_' . $uid);
+    $bans[$uid]['appeal'] = mb_substr($reason, 0, 800);
+    $bans[$uid]['appeal_t'] = time();
+    update_option('sp_tgs_bans', $bans, false);
+    $gid = sp_tg_group_id();
+    $head = "⚖️ <b>Einspruch</b> von <a href=\"tg://user?id=$uid\">" . esc_html($b['name'] ?: 'Mitglied') . "</a>\n\n"
+        . 'Maßnahme: ' . ($b['kind'] === 'mute' ? '24 h Schreibpause' : 'Ausschluss') . ' am ' . wp_date('d.m. H:i', $b['t']) . "\n"
+        . 'Grund: ' . esc_html($b['why']) . "\n"
+        . ($b['txt'] !== '' ? 'Nachricht: <i>' . esc_html($b['txt']) . "</i>\n" : '')
+        . "\nBegründung: " . esc_html($bans[$uid]['appeal']);
+    $kb = [[['text' => '✅ Aufheben', 'callback_data' => 'rp:ua:' . $uid, 'style' => 'success'], ['text' => '❌ Ablehnen', 'callback_data' => 'rp:ur:' . $uid, 'style' => 'danger']]];
+    $admins = sp_tg_api('getChatAdministrators', ['chat_id' => $gid]);
+    foreach ((array) ($admins['result'] ?? []) as $a) {
+        if (!empty($a['user']['is_bot'])) continue;
+        sp_tg_api('sendMessage', ['chat_id' => (int) $a['user']['id'], 'parse_mode' => 'HTML', 'text' => $head, 'reply_markup' => ['inline_keyboard' => $kb]]);
+    }
+    sp_tg_api('sendMessage', ['chat_id' => $chat, 'text' => '✅ Danke, dein Einspruch ist beim Team. Du bekommst hier eine Antwort.']);
+    return true;
+}
+
+/** Admin-Knöpfe zum Einspruch (aus sp_tgs_callback). */
+function sp_tgs_appeal_callback($cq, $what, $target) {
+    $gid = sp_tg_group_id();
+    $uid = (int) $cq['from']['id'];
+    $ans = function ($txt, $alert = false) use ($cq) { sp_tg_api('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => $txt, 'show_alert' => $alert]); };
+    if (!$gid || !sp_tg_is_admin($gid, $uid)) { $ans('Nur für Admins.', true); return; }
+    $bans = (array) get_option('sp_tgs_bans', []);
+    $b = $bans[$target] ?? null;
+    if (!$b) { $ans('Schon erledigt.'); return; }
+    if ($what === 'ua') {
+        if ($b['kind'] === 'mute') {
+            sp_tg_api('restrictChatMember', ['chat_id' => $gid, 'user_id' => $target, 'permissions' => sp_tg_default_perms(), 'use_independent_chat_permissions' => true]);
+            $txt = "✅ Dein Einspruch war erfolgreich. Du kannst wieder in der Peptrium Community schreiben.";
+        } else {
+            sp_tg_api('unbanChatMember', ['chat_id' => $gid, 'user_id' => $target, 'only_if_banned' => true]);
+            $links = (array) get_option('sp_tg_links', []);
+            $txt = "✅ Dein Einspruch war erfolgreich, die Sperre ist aufgehoben." . (!empty($links['g_direkt']) ? "\n\nHier kannst du wieder beitreten: " . $links['g_direkt'] : '');
+        }
+        sp_tgs_warn_clear($target);
+        unset($bans[$target]);
+        sp_tg_modlog('unban', $b['name'], 'Einspruch angenommen');
+        $label = '✅ Aufgehoben';
+    } else {
+        $bans[$target]['appeal'] = $bans[$target]['appeal'] . ' [abgelehnt]';
+        $txt = "Dein Einspruch wurde geprüft. Die Maßnahme bleibt leider bestehen.";
+        sp_tg_modlog('appeal', $b['name'], 'Einspruch abgelehnt');
+        $label = '❌ Abgelehnt';
+    }
+    update_option('sp_tgs_bans', $bans, false);
+    sp_tg_api('sendMessage', ['chat_id' => $target, 'text' => $txt, 'link_preview_options' => ['is_disabled' => true]]);
+    sp_tg_api('editMessageReplyMarkup', ['chat_id' => (int) $cq['message']['chat']['id'], 'message_id' => (int) $cq['message']['message_id'], 'reply_markup' => ['inline_keyboard' => [[['text' => $label, 'callback_data' => 'rp:n']]]]]);
+    $ans($label);
+}
+
+/* ---------- Abzeichen Kunde / Stammkunde ---------- */
+
+/** Abzeichen aus der bestätigten Bestellung: ab 3 bezahlten Bestellungen "Stammkunde", sonst "Kunde". */
+function sp_tgs_tag_for($uid) {
+    $ok = (array) get_option('sp_tgk_ok', []);
+    $oid = (int) ($ok[(int) $uid]['o'] ?? 0);
+    if (!$oid || !function_exists('wc_get_order')) return '';
+    $o = wc_get_order($oid);
+    if (!$o) return 'Kunde';
+    $email = strtolower((string) $o->get_billing_email());
+    if ($email === '') return 'Kunde';
+    $ids = wc_get_orders(['billing_email' => $email, 'status' => ['processing', 'completed'], 'limit' => 20, 'return' => 'ids']);
+    $n = 0;
+    foreach ($ids as $id) { $x = wc_get_order($id); if ($x && !$x->get_meta('_sp_is_test')) $n++; }
+    return $n >= 3 ? 'Stammkunde' : 'Kunde';
+}
+
+function sp_tgs_apply_tag($uid) {
+    $gid = sp_tg_group_id();
+    if (!$gid || sp_tg_is_admin($gid, $uid)) return '';
+    $tag = sp_tgs_tag_for($uid);
+    if ($tag === '') return '';
+    $tags = (array) get_option('sp_tgs_tags', []);
+    if (($tags[$uid] ?? '') === $tag) return $tag;
+    $r = sp_tg_api('setChatMemberTag', ['chat_id' => $gid, 'user_id' => (int) $uid, 'tag' => $tag]);
+    if (!empty($r['ok'])) { $tags[$uid] = $tag; update_option('sp_tgs_tags', $tags, false); return $tag; }
+    return 'fehler: ' . ($r['description'] ?? '?');
+}
+
+/** Täglich: Abzeichen aktualisieren (z. B. Kunde → Stammkunde nach der 3. Bestellung). */
+add_action('sp_tgs_cleanup', function () {
+    if (!function_exists('sp_tg_group_id') || !sp_tg_group_id()) return;
+    $gid = sp_tg_group_id();
+    foreach (array_keys((array) get_option('sp_tgk_ok', [])) as $uid) {
+        $m = sp_tg_api('getChatMember', ['chat_id' => $gid, 'user_id' => (int) $uid]);
+        if (!in_array($m['result']['status'] ?? '', ['member', 'restricted'], true)) continue;
+        sp_tgs_apply_tag((int) $uid);
+    }
+    // abgelaufene Schreibpausen aus der Liste nehmen
+    $b = (array) get_option('sp_tgs_bans', []);
+    $ch = false;
+    foreach ($b as $k => $x) if (($x['kind'] ?? '') === 'mute' && !empty($x['until']) && $x['until'] < time() - DAY_IN_SECONDS && empty($x['appeal'])) { unset($b[$k]); $ch = true; }
+    if ($ch) update_option('sp_tgs_bans', $b, false);
+}, 20);
